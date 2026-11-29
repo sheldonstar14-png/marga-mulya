@@ -41,5 +41,5 @@ $latLaut = $lat + 0.05; // titik perairan sekitar 5 km di utara desa
     <p><b>Waktu terbaik berkunjung:</b> <?= e(setting('waktu_kunjung')) ?> <a href="/wisata">Lihat destinasi</a>.</p>
   </div>
   <?php endif; ?>
-  <p class="wx-src" style="margin-top:16px">Sumber data: Open-Meteo (prakiraan cuaca dan Marine API, lisensi CC BY 4.0). Tanpa sinyal, halaman ini menampilkan salinan terakhir yang pernah dibuka.</p>
+  <p class="wx-src" style="margin-top:16px">Sumber data: Open-Meteo (prakiraan cuaca dan Marine API, lisensi CC BY 4.0).</p>
 </div>

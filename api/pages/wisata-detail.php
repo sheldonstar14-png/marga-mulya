@@ -49,7 +49,7 @@ require __DIR__ . '/../inc/header.php';
         <h3>Aksesibilitas</h3>
         <div class="akses-label"><?php foreach (label_akses($w) as [$kelas, $teks]): ?><span class="<?= $kelas ?>"><?= e($teks) ?></span><?php endforeach; ?></div>
         <?php if ($w['catatan_akses']): ?><p class="small" style="margin:8px 0 0"><?= e($w['catatan_akses']) ?></p><?php endif; ?>
-        <p class="small muted" style="margin:6px 0 0">Butuh bantuan khusus, misalnya pendamping atau kursi roda? Hubungi WhatsApp desa sebelum datang, atau tulis di permohonan izin kunjungan rombongan.</p>
+        <p class="small muted" style="margin:6px 0 0">Butuh bantuan khusus, misalnya pendamping atau kursi roda? Sebutkan saat menghubungi WhatsApp desa sebelum datang.</p>
       </div>
 
       <?php if ($daftarUlasan): ?>
@@ -84,9 +84,10 @@ require __DIR__ . '/../inc/header.php';
       </div>
       <div class="panel datang-box">
         <h3>Mau datang?</h3>
-        <p class="small">Perorangan dan keluarga cukup datang langsung di jam buka. Rombongan 10 orang atau lebih, KKN, dan penelitian ajukan izin kunjungan dulu supaya pemandu disiapkan.</p>
-        <a class="btn btn-main btn-penuh" href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Ajukan izin kunjungan rombongan</a>
+        <p class="small"><?= e(teks('teks_rombongan')) ?></p>
+        <a class="btn btn-main btn-penuh" href="<?= e(wa_link(setting('wa'), str_replace('{wisata}', $namaW, teks('wa_rombongan')))) ?>" target="_blank" rel="noopener">Kabari pengelola untuk rombongan</a>
         <a class="btn btn-ghost btn-penuh" href="<?= e(wa_link(setting('wa'), 'Halo ' . setting('nama_desa') . ', saya ingin bertanya tentang kunjungan ke ' . $namaW . '.')) ?>" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+        <p class="small muted" style="margin:8px 0 0"><?= e(teks('teks_izin_khusus')) ?> <a href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Ajukan di sini</a>.</p>
       </div>
       <a class="btn btn-ghost" style="margin-top:10px;width:100%" href="<?= e($linkArah) ?>" target="_blank" rel="noopener">Petunjuk arah di Google Maps</a>
       <?php if ($w['gmaps_ulasan']): ?><p class="small" style="text-align:center;margin:8px 0 0"><a href="<?= e($w['gmaps_ulasan']) ?>" target="_blank" rel="noopener">Lihat ulasan di Google Maps</a></p><?php endif; ?>

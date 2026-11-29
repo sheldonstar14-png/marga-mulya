@@ -10,7 +10,7 @@ $lihatSurat = boleh($admin, 'surat');
 $lihatAspirasi = boleh($admin, 'aspirasi');
 
 $suratBulan = $lihatSurat ? (int) q1('SELECT COUNT(*) AS n FROM surat WHERE dibuat_pada >= ?', [$awalBulan])['n'] : 0;
-$izinBulan = $lihatSurat ? (int) q1("SELECT COUNT(*) AS n FROM surat WHERE layanan_nama LIKE 'Izin kunjungan%' AND dibuat_pada >= ?", [$awalBulan])['n'] : 0;
+$izinBulan = $lihatSurat ? (int) q1("SELECT COUNT(*) AS n FROM surat WHERE layanan_nama LIKE 'Izin%' AND dibuat_pada >= ?", [$awalBulan])['n'] : 0;
 $suratTerbaru = $lihatSurat ? q('SELECT kode, layanan_nama, status, dibuat_pada FROM surat ORDER BY id DESC LIMIT 5') : [];
 $aspirasiTerbuka = $lihatAspirasi ? (int) q1("SELECT COUNT(*) AS n FROM aspirasi WHERE status IN ('Diterima', 'Diproses')")['n'] : 0;
 $aspirasiTerbaru = $lihatAspirasi ? q('SELECT kode, kategori, status, isi FROM aspirasi ORDER BY id DESC LIMIT 5') : [];
@@ -25,7 +25,7 @@ require __DIR__ . '/../../inc/admin-header.php';
 // Tugas hari ini: semua hal yang menunggu tindakan, diambil dari angka di menu
 $labelTugas = [
     'aspirasi' => ['aspirasi atau pertanyaan warga baru', '/admin/aspirasi?status=Diterima'],
-    'surat' => ['pengajuan surat atau izin kunjungan baru', '/admin/surat'],
+    'surat' => ['pengajuan surat atau izin baru', '/admin/surat'],
     'pengajuanumkm' => ['produk UMKM menunggu ditinjau', '/admin/pengajuanumkm'],
     'loker' => ['peluang kerja menunggu diperiksa', '/admin/loker?status=Menunggu'],
     'ulasanumkm' => ['ulasan UMKM menunggu diperiksa', '/admin/ulasanumkm'],
@@ -49,7 +49,7 @@ $tugas = array_filter($labelTugas, fn($k) => !empty($badge[$k]), ARRAY_FILTER_US
 <div class="stat-mini">
   <?php if ($lihatSurat): ?>
     <div><b><?= $suratBulan ?></b><span>pengajuan surat</span></div>
-    <div><b><?= $izinBulan ?></b><span>izin kunjungan, KKN, penelitian</span></div>
+    <div><b><?= $izinBulan ?></b><span>izin KKN dan penelitian</span></div>
   <?php endif; ?>
   <?php if ($lihatAspirasi): ?><div><b><?= $aspirasiTerbuka ?></b><span>aspirasi masih terbuka</span></div><?php endif; ?>
   <div><b><?= $jumlahUmkm ?></b><span>produk UMKM tampil</span></div>

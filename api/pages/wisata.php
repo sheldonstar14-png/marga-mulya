@@ -23,7 +23,7 @@ require __DIR__ . '/../inc/header.php';
 ?>
 <div class="wrap page-title">
   <h1>Wisata dan budaya</h1>
-  <p><?= e(teks('intro_wisata')) ?> Rombongan, KKN, dan penelitian <a href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">mengajukan izin kunjungan</a> dulu.</p>
+  <p><?= e(teks('intro_wisata')) ?></p>
 </div>
 <div class="wrap sec" style="padding-top:22px">
   <?php if (count($jenisWisata) > 1): ?>
@@ -80,13 +80,14 @@ require __DIR__ . '/../inc/header.php';
       <div class="etik-kartu"><h3><?= e($grupEtik) ?></h3><ul class="etik"><?php foreach ($aturan as $a): ?><li><?= e($a) ?></li><?php endforeach; ?></ul></div>
     <?php endforeach; ?>
   </div>
-  <?php if ($etikKhusus): ?>
-  <div class="etik-rombongan">
+  <div class="etik-rombongan" id="rombongan">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 3-4s3 1.5 3 4"/></svg>
-    <p><b>Datang rombongan, KKN, atau penelitian?</b> <?= e(implode(' ', $etikKhusus)) ?></p>
-    <a class="btn btn-navy btn-sm" href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Ajukan izin kunjungan</a>
+    <p><b>Datang rombongan?</b> <?= e(teks('teks_rombongan')) ?> <?= e(teks('teks_izin_khusus')) ?></p>
+    <div class="etik-aksi">
+      <a class="btn btn-navy btn-sm" href="<?= e(wa_link(setting('wa'), str_replace('{wisata}', 'wisata desa', teks('wa_rombongan')))) ?>" target="_blank" rel="noopener">Kabari pengelola lewat WhatsApp</a>
+      <a class="btn btn-ghost btn-sm" href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Izin KKN atau penelitian</a>
+    </div>
   </div>
-  <?php endif; ?>
 </div></section>
 
 <div class="sec sec-putih"><div class="wrap">

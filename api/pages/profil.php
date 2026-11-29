@@ -127,7 +127,7 @@ require __DIR__ . '/../inc/header.php';
   <div class="prinsip-grid">
     <article class="prinsip">
       <h3>Inovatif, tetap sederhana</h3>
-      <p>Surat online, asisten desa bermenu yang jawabannya disusun petugas, dan peta yang menyorot zona rob saat siaga cuaca. Semua nyaman di HP dan tetap bisa dibuka tanpa sinyal setelah dipasang.</p>
+      <p>Surat online, asisten desa bermenu yang jawabannya disusun petugas, dan peta yang menyorot zona rob saat siaga cuaca. Semua nyaman dibuka dari HP.</p>
       <a href="/data-desa?grup=Layanan+surat">Coba surat online</a>
     </article>
     <article class="prinsip">

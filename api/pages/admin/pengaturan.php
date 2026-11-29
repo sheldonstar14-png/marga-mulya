@@ -58,6 +58,9 @@ $grup = [
             'intro_kontak' => ['Teks pembuka halaman Kontak', 'area'],
             'profil_ajakan' => ['Ajakan ikut kegiatan di halaman Profil', 'area'],
             'batas_utara' => ['Batas utara desa (angka ringkas di beranda)', 'text'],
+            'teks_rombongan' => ['Keterangan datang rombongan (halaman Wisata)', 'area'],
+            'teks_izin_khusus' => ['Keterangan kegiatan yang perlu surat izin', 'text'],
+            'wa_rombongan' => ['Contoh pesan WhatsApp rombongan ({wisata} diganti nama tujuan)', 'area'],
             'eko_judul' => ['Judul bagian lingkungan di beranda', 'text'],
             'eko_teks' => ['Teks pembuka bagian lingkungan', 'area'],
             'eko_catatan' => ['Catatan kecil di bawah kartu lingkungan', 'text'],
@@ -99,7 +102,7 @@ $bagianPengaturan = [
     'Kontak dan lokasi'    => ['alamat', 'jam_layanan', 'email', 'wa', 'lat', 'lng', 'gmaps_mymaps'],
     'Wisata dan pengunjung' => ['kode_etik_lengkap', 'kode_etik_umum', 'waktu_kunjung'],
     'Teks keterangan (ilustrasi dan lomba)' => ['label_status', 'teks_foto_beranda', 'label_foto', 'semua_foto_ilustrasi', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'catatan_logo'],
-    'Teks halaman' => ['intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'],
+    'Teks halaman' => ['intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'teks_rombongan', 'teks_izin_khusus', 'wa_rombongan', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'],
     'Data, sumber, dan kredit' => ['catatan_data', 'referensi_data_nama', 'referensi_data_url', 'kredit_foto'],
     'Privasi dan laporan'  => ['email_laporan', 'simpan_data_hari', 'kontak_privasi', 'kata_terlarang'],
 ];
@@ -114,7 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $baru = [];
     foreach ($g['kunci'] as $kunci => [$label]) {
         $baru[$kunci] = trim((string) ($_POST[$kunci] ?? ''));
-        if ($baru[$kunci] === '' && !in_array($kunci, ['kredit_foto', 'email_laporan', 'foto_hero', 'foto_kades', 'referensi_data_url', 'referensi_data_nama', 'foto_hero_sumber', 'foto_hero_url', 'foto_kades_sumber', 'catatan_logo', 'gmaps_mymaps', 'label_status', 'kode_etik_umum', 'waktu_kunjung', 'sambutan_kades', 'sambutan_ilustrasi', 'teks_foto_beranda', 'label_foto', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'], true)) $errors[] = "\"$label\" wajib diisi.";
+        if ($baru[$kunci] === '' && !in_array($kunci, ['kredit_foto', 'email_laporan', 'foto_hero', 'foto_kades', 'referensi_data_url', 'referensi_data_nama', 'foto_hero_sumber', 'foto_hero_url', 'foto_kades_sumber', 'catatan_logo', 'gmaps_mymaps', 'label_status', 'kode_etik_umum', 'waktu_kunjung', 'sambutan_kades', 'sambutan_ilustrasi', 'teks_foto_beranda', 'label_foto', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'teks_rombongan', 'teks_izin_khusus', 'wa_rombongan', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'], true)) $errors[] = "\"$label\" wajib diisi.";
     }
     if (isset($baru['wa'])) $baru['wa'] = nomor_wa($baru['wa']);
     foreach ($g['kunci'] as $kunci => [, $jenisK]) if ($jenisK === 'cek') $baru[$kunci] = !empty($_POST[$kunci]) ? '1' : '0';

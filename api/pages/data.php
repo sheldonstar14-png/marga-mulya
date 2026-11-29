@@ -40,8 +40,8 @@ if (!isset($grupData[$grup]) && !in_array($grup, $grupKhusus, true)) {
 if ($grup === 'Layanan surat') {
     $layanan = q('SELECT * FROM layanan WHERE aktif = 1 ORDER BY urutan, id');
     $pilihLayanan = (int) ($_GET['l'] ?? ($layanan[0]['id'] ?? 0));
-    // ?izin=1: langsung pilih layanan izin kunjungan rombongan, KKN, atau penelitian
-    if (!empty($_GET['izin'])) foreach ($layanan as $l) if (stripos($l['nama'], 'izin kunjungan') === 0) $pilihLayanan = (int) $l['id'];
+    // ?izin=1: langsung pilih layanan izin KKN, penelitian, atau pengambilan gambar
+    if (!empty($_GET['izin'])) foreach ($layanan as $l) if (stripos($l['nama'], 'izin') === 0) { $pilihLayanan = (int) $l['id']; break; }
 } elseif ($grup === 'Kesehatan') {
     $posyandu = q("SELECT id, judul, tanggal, jam, tempat FROM agenda WHERE judul LIKE '%osyandu%' AND tanggal >= ? ORDER BY tanggal LIMIT 3", [date('Y-m-d')]);
 }

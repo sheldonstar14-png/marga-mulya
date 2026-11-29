@@ -1,18 +1,17 @@
 </main>
 <footer class="kaki">
-  <div class="kaki-ilu" aria-hidden="true"><img src="/assets/img/panorama-lebar.svg" alt="" loading="lazy" width="2400" height="240"></div>
   <div class="kaki-badan">
     <div class="wrap kaki-isi">
       <div class="kaki-identitas">
         <a class="brand brand-kaki" href="/"><span class="brand-kotak"><img class="brand-logo" src="/assets/img/logo-mark.png?v=2" alt="" width="64" height="35" loading="lazy"></span><span class="brand-teks"><b><?= e(str_replace('Desa ', '', setting('nama_desa'))) ?></b><small><?= e(nama_kabupaten()) ?></small></span></a>
         <p><?= e(teks('teks_kaki')) ?></p>
-        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Pasang di HP, bisa dibuka tanpa sinyal</button>
+        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M12 8v8M8 12h8"/></svg>Buat pintasan di HP</button>
       </div>
       <div>
         <h3>Layanan warga</h3>
         <ul class="kaki-tautan">
           <li><a href="/data-desa?grup=Layanan+surat">Pengajuan surat</a></li>
-          <li><a href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Izin kunjungan, KKN, penelitian</a></li>
+          <li><a href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Izin KKN dan penelitian</a></li>
           <li><a href="/data-desa?grup=Pantau+bansos">Bantuan sosial</a></li>
           <li><a href="/kontak#aspirasi">Aspirasi dan pertanyaan</a></li>
           <li><a href="/kontak#darurat">Nomor darurat</a></li>
@@ -68,10 +67,10 @@
   </div>
 </dialog>
 <dialog class="kredit-dialog pasang-dialog" id="pasangDialog" aria-labelledby="judulPasang">
-  <div class="kredit-kepala"><h2 id="judulPasang">Pasang website desa di HP</h2><button type="button" class="btn btn-ghost btn-sm" data-tutup aria-label="Tutup">&times;</button></div>
+  <div class="kredit-kepala"><h2 id="judulPasang">Buat pintasan website desa di HP</h2><button type="button" class="btn btn-ghost btn-sm" data-tutup aria-label="Tutup">&times;</button></div>
   <div class="kredit-isi">
     <div class="pasang-ios" hidden>
-      <p>Di iPhone atau iPad, pemasangan dilakukan lewat <b>Safari</b>:</p>
+      <p>Di iPhone atau iPad, lewat <b>Safari</b>:</p>
       <ol class="pasang-langkah">
         <li>Buka website ini di Safari (bukan di aplikasi WhatsApp atau Instagram).</li>
         <li>Tekan tombol <b>Bagikan</b> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="ikon Bagikan" role="img" style="display:inline;vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg> di bagian bawah layar.</li>
@@ -82,11 +81,11 @@
       <p>Di HP Android dengan Chrome:</p>
       <ol class="pasang-langkah">
         <li>Tekan tombol menu <b>&#8942;</b> di kanan atas.</li>
-        <li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li>
-        <li>Ikon desa muncul di layar HP seperti aplikasi biasa.</li>
+        <li>Pilih <b>Tambahkan ke layar utama</b>, lalu pilih <b>Buat pintasan</b>.</li>
+        <li>Ikon desa muncul di layar HP. Tekan ikon itu untuk langsung membuka website desa.</li>
       </ol>
     </div>
-    <p class="hint">Setelah dipasang, beranda, layanan surat, nomor darurat, dan halaman yang pernah kamu buka tetap bisa dibaca saat sinyal hilang.</p>
+    <p class="hint">Pintasan ini bukan aplikasi. Fungsinya sama seperti bookmark: website tetap dibuka di browser HP dan tetap memerlukan internet.</p>
   </div>
 </dialog>
 <script>
@@ -126,14 +125,14 @@
     <button type="button" id="asistenAwal">Menu awal</button>
   </div>
 </section>
-<script src="/assets/js/akses.js?v=12s"></script>
+<script src="/assets/js/akses.js?v=12x"></script>
 <script src="/assets/js/asisten.js?v=12s"></script>
 <script src="/assets/js/peta.js?v=12s3" defer></script>
 <?php if (!empty($pakaiCuaca)):
   // Destinasi yang tetap nyaman saat hujan, dipakai saran cuaca (centang di CMS > Wisata)
   $wisataHujan = array_map(fn($w) => ['nama' => $w['nama'], 'url' => '/wisata/' . $w['slug']], q('SELECT nama, slug FROM wisata WHERE aktif = 1 AND saat_hujan = 1 ORDER BY id')); ?>
 <script>window.WISATA_HUJAN = <?= json_encode($wisataHujan, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;</script>
-<script src="/assets/js/cuaca.js?v=12s3"></script>
+<script src="/assets/js/cuaca.js?v=12y"></script>
 <?php endif; ?>
 <?= $scriptHalaman ?? '' ?>
 <?php if (function_exists('gerbang_aktif') && gerbang_aktif()): ?>

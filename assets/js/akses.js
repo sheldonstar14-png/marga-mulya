@@ -1,45 +1,30 @@
 // =========================================================
-// PWA (Fase 12s): pasang di HP Android dan iPhone, simpan halaman untuk dibuka tanpa sinyal,
-// penanda offline, dan form yang menunggu sinyal.
+// Pintasan di HP (12x): panduan menambahkan pintasan website ke layar utama HP.
+// Bukan aplikasi dan tidak menyimpan halaman untuk dibuka tanpa sinyal (fitur offline dihapus di 12x).
+// Form tetap tidak dikirim saat sinyal hilang, supaya isian tidak hilang.
 // Aksesibilitas bawaan di semua halaman: huruf 18px, kontras AA, area sentuh 48px,
 // dan ramah pembaca layar HP (TalkBack/VoiceOver).
 // =========================================================
 (function () {
   const tombolPasang = document.getElementById('pasangBtn');
   const dialog = document.getElementById('pasangDialog');
-  const terpasang = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  let tawaran = null;
 
-  // Sudah dibuka sebagai aplikasi: tombol pasang tidak perlu
-  if (terpasang && tombolPasang) tombolPasang.hidden = true;
-
-  // Android/Chrome: browser menawarkan pemasangan langsung
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); tawaran = e; });
-  window.addEventListener('appinstalled', () => { if (tombolPasang) tombolPasang.hidden = true; });
-
-  if (tombolPasang) tombolPasang.addEventListener('click', async () => {
-    if (tawaran) {
-      tawaran.prompt(); const pilihan = await tawaran.userChoice; tawaran = null;
-      if (pilihan.outcome === 'accepted') tombolPasang.hidden = true;
-      return;
-    }
-    // iPhone, iPad, atau browser lain: tampilkan langkah pemasangan manual
+  if (tombolPasang) tombolPasang.addEventListener('click', () => {
+    // Tampilkan langkah membuat pintasan sesuai jenis HP
     if (!dialog || !dialog.showModal) return;
     dialog.querySelector('.pasang-ios').hidden = !iOS;
     dialog.querySelector('.pasang-lain').hidden = iOS;
     dialog.showModal();
   });
 
-  // Simpan halaman untuk dibuka tanpa sinyal
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  // Fitur offline lama dihapus: lepas service worker dan salinan halaman yang pernah tersimpan di HP pengunjung
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
   }
+  if (window.caches && caches.keys) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
 
-  // Penanda offline + form tidak dikirim saat offline (isian tetap tersimpan di layar)
-  const penanda = document.getElementById('penandaOffline');
-  const aturOffline = () => { if (penanda) penanda.hidden = navigator.onLine; };
-  window.addEventListener('online', aturOffline); window.addEventListener('offline', aturOffline); aturOffline();
+  // Form tidak dikirim saat sinyal hilang (isian tetap di layar)
   document.addEventListener('submit', e => {
     const f = e.target;
     if (navigator.onLine || (f.method || '').toLowerCase() === 'get' && f.closest('#cariForm')) return;

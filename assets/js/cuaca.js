@@ -1,3 +1,9 @@
+// 12y: permintaan cuaca dibatasi 12 detik, supaya tulisan "Memuat" tidak tampil selamanya saat layanan cuaca lambat
+function ambilBatas(url, ms = 12000) {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const t = ctrl ? setTimeout(() => ctrl.abort(), ms) : null;
+  return fetch(url, ctrl ? { signal: ctrl.signal } : {}).finally(() => { if (t) clearTimeout(t); });
+}
 // =========================================================
 // CUACA: prakiraan dari Open-Meteo (gratis, tanpa API key).
 // Dipakai di Beranda, Detail Wisata, dan Reservasi.
@@ -13,7 +19,7 @@
         '&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m' +
         '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max' +
         '&timezone=Asia%2FJakarta&forecast_days=16';
-      cache[kunci] = fetch(url)
+      cache[kunci] = ambilBatas(url)
         .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(j => ({
           sekarang: { suhu: Math.round(j.current.temperature_2m), kode: j.current.weather_code, angin: Math.round(j.current.wind_speed_10m || 0), lembap: Math.round(j.current.relative_humidity_2m || 0) },
@@ -168,7 +174,7 @@
     if (!cacheLaut[kunci]) {
       const url = 'https://marine-api.open-meteo.com/v1/marine?latitude=' + lat + '&longitude=' + lng +
         '&current=wave_height&daily=wave_height_max,wave_period_max&timezone=Asia%2FJakarta&forecast_days=4';
-      cacheLaut[kunci] = fetch(url)
+      cacheLaut[kunci] = ambilBatas(url)
         .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(j => {
           if (!j.daily || j.daily.wave_height_max.every(v => v === null)) throw new Error('tidak ada data laut');

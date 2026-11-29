@@ -16,7 +16,7 @@ $daftarMenu = [
     'layanan'   => ['Layanan', '/data-desa?grup=Layanan+surat', [
         ['Ajukan surat online', '/data-desa?grup=Layanan+surat#surat'],
         ['Alur pengajuan surat', '/data-desa?grup=Layanan+surat#alur'],
-        ['Izin kunjungan, KKN, penelitian', '/data-desa?grup=Layanan+surat&izin=1#surat'],
+        ['Izin KKN dan penelitian', '/data-desa?grup=Layanan+surat&izin=1#surat'],
         ['Bantuan sosial', '/data-desa?grup=Pantau+bansos'],
         ['Aspirasi dan pertanyaan', '/kontak#aspirasi'],
     ]],
@@ -67,18 +67,20 @@ $panah = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
   <meta property="og:type" content="website">
   <meta property="og:title" content="<?= e($judul) ?>">
   <meta property="og:description" content="<?= e(setting('hero_teks')) ?>">
+  <meta property="og:site_name" content="<?= e(setting('nama_desa')) ?>">
+  <meta property="og:image" content="<?= e(url_dasar()) ?>/assets/img/og-desa.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
   <link rel="manifest" href="/manifest.webmanifest">
   <!-- iPhone dan iPad: bisa dipasang lewat Safari > Bagikan > Tambah ke Layar Utama -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="<?= e(str_replace('Desa ', '', setting('nama_desa'))) ?>">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=12w">
+  <link rel="stylesheet" href="/assets/css/style.css?v=12y">
 </head>
 <body class="publik">
 <a class="skip" href="#isi">Langsung ke isi halaman</a>
@@ -114,5 +116,4 @@ $panah = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
     <button class="menu-btn" aria-expanded="false" aria-controls="nav" id="menuBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
   </div>
 </header>
-<div class="penanda-offline" id="penandaOffline" hidden role="status"><b>Kamu sedang offline.</b> Yang tampil adalah salinan tersimpan. Form tidak bisa dikirim sampai sinyal kembali. <a href="/kontak#darurat">Nomor darurat</a></div>
 <main id="isi">

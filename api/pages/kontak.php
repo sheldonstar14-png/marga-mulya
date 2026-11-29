@@ -133,7 +133,7 @@ require __DIR__ . '/../inc/header.php';
 <section class="wrap darurat-a" id="darurat" aria-labelledby="judul-darurat">
   <div class="darurat-kepala">
     <h2 id="judul-darurat">Nomor darurat</h2>
-    <p>Tekan kartu untuk langsung menelepon dari HP. Nomor 112 bebas pulsa untuk semua keadaan darurat. Halaman ini tetap bisa dibuka tanpa internet setelah website dipasang di HP.</p>
+    <p>Tekan kartu untuk langsung menelepon dari HP. Nomor 112 bebas pulsa untuk semua keadaan darurat.</p>
   </div>
   <div class="darurat-kartu">
     <?php foreach ($darurat as $d): ?>
@@ -342,7 +342,7 @@ require __DIR__ . '/../inc/header.php';
   <p class="muted" style="max-width:70ch">Kami mengikuti Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi: data diambil secukupnya, dipakai sesuai tujuan, dan kamu berhak mengaturnya.</p>
   <div class="grid g3 privasi-poin">
     <div class="panel"><h3>Data yang kami simpan</h3><ul class="small">
-      <li>Pengajuan surat dan izin kunjungan: nama, WhatsApp, email (opsional), dan keperluan.</li>
+      <li>Pengajuan surat dan izin: nama, WhatsApp, email (opsional), dan keperluan.</li>
       <li>Aspirasi dan pertanyaan: nama dan kontak (boleh tanpa nama untuk aspirasi), serta foto laporan kalau dilampirkan.</li>
       <li>Relawan gotong royong: nama dan WhatsApp, dihapus 30 hari setelah kegiatan.</li>
       <li>Kami tidak meminta KTP, KK, atau NIK lewat website.</li></ul></div>

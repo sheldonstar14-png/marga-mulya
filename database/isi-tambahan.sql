@@ -430,3 +430,45 @@ INSERT IGNORE INTO lingkungan (id, judul, isi, ikon, tautan, info, info_teks, ak
 -- Menu Asisten Desa: alamat halaman Cuaca dan Kerja yang baru
 UPDATE asisten_menu SET tautan = '/data-desa?grup=Cuaca' WHERE tautan = '/cuaca';
 UPDATE asisten_menu SET tautan = '/umkm?bagian=kerja' WHERE tautan = '/kerja';
+
+-- ---------- Tambahan 12x: fitur offline dihapus, "Pasang di HP" menjadi "Buat pintasan di HP" ----------
+-- Hanya mengubah teks bawaan lama. Kalau tim sudah mengubahnya sendiri, tidak disentuh.
+UPDATE asisten_menu SET judul = 'Buat pintasan website di HP', jawaban = 'Android: buka menu Chrome (titik tiga di kanan atas), pilih Tambahkan ke layar utama, lalu Buat pintasan.\niPhone: buka di Safari, tekan tombol Bagikan, lalu pilih Tambah ke Layar Utama.\nPintasan hanya membuka website desa di browser HP, jadi tetap memerlukan internet.' WHERE id = 75 AND judul = 'Pasang website di HP (bisa tanpa sinyal)';
+UPDATE berita SET isi = REPLACE(isi, ' Nomor ini juga tersimpan di halaman Kontak dan tetap bisa dibuka tanpa sinyal setelah website dipasang di HP.', ' Nomor ini juga tersimpan di halaman Kontak.') WHERE id = 201;
+
+-- ---------- Tambahan 12y: kunjungan rombongan tanpa surat izin, nama desa seragam ----------
+-- Wisatawan dan rombongan wisata tidak perlu izin. Surat izin hanya untuk KKN, penelitian, dan pengambilan gambar komersial.
+UPDATE layanan SET nama = 'Izin KKN, penelitian, atau pengambilan gambar',
+  syarat = 'Surat permohonan dari kampus, lembaga, atau instansi yang ditujukan kepada Kepala Desa\nDaftar nama anggota tim beserta satu penanggung jawab\nRencana kegiatan: tujuan, tanggal, lokasi, dan jumlah orang\nProgram kerja KKN, kerangka penelitian, atau rencana pengambilan gambar\nSurat rekomendasi penelitian dari Kesbangpol bila diminta kampus atau instansi\nKartu identitas penanggung jawab ditunjukkan saat datang, tidak perlu diunggah',
+  biaya = 'Gratis',
+  keterangan = 'Ajukan paling lambat 7 hari sebelum kegiatan. Wisatawan dan rombongan wisata tidak perlu surat izin; rombongan besar cukup mengabari pengelola lewat WhatsApp.'
+  WHERE nama = 'Izin kunjungan rombongan, KKN, atau penelitian';
+UPDATE asisten_menu SET judul = 'Izin KKN, penelitian, atau pengambilan gambar',
+  jawaban = 'Mahasiswa KKN, peneliti, dan tim pengambilan gambar komersial mengajukan izin lewat layanan surat paling lambat 7 hari sebelum kegiatan.\nSiapkan surat permohonan dari kampus atau instansi, daftar anggota tim, dan rencana kegiatan.'
+  WHERE id = 13 AND judul = 'Izin kunjungan rombongan, KKN, atau penelitian';
+UPDATE asisten_menu SET judul = 'Datang rombongan', tautan = '/wisata#rombongan', label_tautan = 'Lihat cara datang rombongan',
+  jawaban = 'Rombongan wisata bisa langsung datang tanpa surat izin. Rombongan besar, misalnya 20 orang ke atas atau datang dengan bus, sebaiknya mengabari pengelola lewat WhatsApp supaya parkir dan pemandu disiapkan.'
+  WHERE id = 35 AND judul = 'Datang rombongan, KKN, atau penelitian';
+UPDATE pengaturan SET nilai = REPLACE(nilai, 'Rombongan, KKN, dan penelitian|Rombongan 10 orang atau lebih, KKN, dan penelitian mengajukan izin kunjungan lewat layanan surat paling lambat 7 hari sebelumnya.', 'Rombongan|Rombongan besar sebaiknya mengabari pengelola lewat WhatsApp sebelum datang.') WHERE kunci = 'kode_etik_lengkap';
+UPDATE pengaturan SET nilai = 'Ajukan surat keterangan dan izin KKN atau penelitian dari HP, lacak prosesnya, lalu cukup sekali datang ke kantor desa untuk tanda tangan.' WHERE kunci = 'intro_surat' AND nilai = 'Ajukan surat keterangan dan izin kunjungan dari HP, lacak prosesnya, lalu cukup sekali datang ke kantor desa untuk tanda tangan.';
+UPDATE pengaturan SET nilai = REPLACE(nilai, 'Pengunjung perorangan dan keluarga cukup datang langsung.', 'Semua pengunjung bisa langsung datang tanpa surat izin.') WHERE kunci = 'intro_wisata';
+INSERT IGNORE INTO pengaturan (kunci, nilai) VALUES
+('teks_rombongan', 'Pengunjung perorangan, keluarga, dan rombongan wisata bisa langsung datang tanpa surat izin. Rombongan besar, misalnya 20 orang ke atas atau datang dengan bus, sebaiknya mengabari pengelola lebih dulu supaya parkir dan pemandu bisa disiapkan.'),
+('teks_izin_khusus', 'Surat izin dari desa hanya diperlukan untuk KKN, penelitian, dan pengambilan gambar untuk keperluan komersial.'),
+('wa_rombongan', 'Halo pengelola wisata {desa}, kami rombongan dari (nama sekolah atau komunitas). Rencana datang tanggal (tanggal) ke {wisata}, sekitar (jumlah) orang, naik (bus, elf, atau motor). Kami (perlu atau tidak perlu) pemandu.');
+-- Nama desa di tampilan diseragamkan menjadi "Marga Mulya" (profil ringkas tetap menyebut ejaan BPS "Margamulya")
+UPDATE wisata SET nama = REPLACE(nama, 'Margamulya', 'Marga Mulya') WHERE nama LIKE '%Margamulya%';
+UPDATE wisata SET deskripsi = REPLACE(deskripsi, 'Margamulya', 'Marga Mulya') WHERE deskripsi LIKE '%Margamulya%';
+UPDATE umkm SET deskripsi = REPLACE(deskripsi, 'Margamulya', 'Marga Mulya') WHERE deskripsi LIKE '%Margamulya%';
+UPDATE agenda SET tempat = REPLACE(tempat, 'Margamulya', 'Marga Mulya') WHERE tempat LIKE '%Margamulya%';
+UPDATE berita SET judul = REPLACE(judul, 'Margamulya', 'Marga Mulya') WHERE judul LIKE '%Margamulya%';
+UPDATE berita SET isi = REPLACE(isi, 'Margamulya', 'Marga Mulya') WHERE isi LIKE '%Margamulya%';
+UPDATE galeri SET judul = REPLACE(judul, 'Margamulya', 'Marga Mulya') WHERE judul LIKE '%Margamulya%';
+UPDATE pembangunan SET lokasi = REPLACE(lokasi, 'Margamulya', 'Marga Mulya') WHERE lokasi LIKE '%Margamulya%';
+UPDATE fasilitas SET nama = REPLACE(nama, 'Margamulya', 'Marga Mulya') WHERE nama LIKE '%Margamulya%';
+UPDATE fasilitas SET alamat = REPLACE(alamat, 'Margamulya', 'Marga Mulya') WHERE alamat LIKE '%Margamulya%';
+UPDATE loker SET lokasi = REPLACE(lokasi, 'Margamulya', 'Marga Mulya') WHERE lokasi LIKE '%Margamulya%';
+UPDATE loker SET syarat = REPLACE(syarat, 'Margamulya', 'Marga Mulya') WHERE syarat LIKE '%Margamulya%';
+UPDATE budaya SET judul = REPLACE(judul, 'Margamulya', 'Marga Mulya') WHERE judul LIKE '%Margamulya%';
+UPDATE budaya SET isi = REPLACE(isi, 'Margamulya', 'Marga Mulya') WHERE isi LIKE '%Margamulya%';
+UPDATE pengaturan SET nilai = REPLACE(nilai, 'Margamulya', 'Marga Mulya') WHERE kunci IN ('alamat', 'sejarah', 'info_bank_sampah') AND nilai LIKE '%Margamulya%';

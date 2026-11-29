@@ -15,8 +15,8 @@ function data_laporan(string $bulan): array
     $awalLalu = $bulanLalu . '-01';
     $akhirLalu = date('Y-m-t', strtotime($awalLalu));
     // Kunjungan rombongan kini diajukan lewat layanan surat "Izin kunjungan" (12s)
-    $izinKunjungan = (int) q1("SELECT COUNT(*) AS n FROM surat WHERE layanan_nama LIKE 'Izin kunjungan%' AND dibuat_pada BETWEEN ? AND ?", [$awal . ' 00:00:00', $akhir . ' 23:59:59'])['n'];
-    $izinLalu = (int) q1("SELECT COUNT(*) AS n FROM surat WHERE layanan_nama LIKE 'Izin kunjungan%' AND dibuat_pada BETWEEN ? AND ?", [$awalLalu . ' 00:00:00', $akhirLalu . ' 23:59:59'])['n'];
+    $izinKunjungan = (int) q1("SELECT COUNT(*) AS n FROM surat WHERE layanan_nama LIKE 'Izin%' AND dibuat_pada BETWEEN ? AND ?", [$awal . ' 00:00:00', $akhir . ' 23:59:59'])['n'];
+    $izinLalu = (int) q1("SELECT COUNT(*) AS n FROM surat WHERE layanan_nama LIKE 'Izin%' AND dibuat_pada BETWEEN ? AND ?", [$awalLalu . ' 00:00:00', $akhirLalu . ' 23:59:59'])['n'];
     $ulasan = q1('SELECT COUNT(*) AS n, AVG(bintang) AS rata FROM ulasan_umkm WHERE dibuat_pada BETWEEN ? AND ?', [$awal . ' 00:00:00', $akhir . ' 23:59:59']);
 
     // Layanan warga
@@ -54,7 +54,7 @@ function data_laporan(string $bulan): array
 function catatan_laporan(array $d): array
 {
     $c = [];
-    if ($d['izinKunjungan'] > 0) $c[] = "Ada {$d['izinKunjungan']} permohonan izin kunjungan rombongan, KKN, atau penelitian bulan ini (bulan lalu {$d['izinLalu']}).";
+    if ($d['izinKunjungan'] > 0) $c[] = "Ada {$d['izinKunjungan']} permohonan izin KKN, penelitian, atau pengambilan gambar bulan ini (bulan lalu {$d['izinLalu']}).";
     if ($d['aspirasiLama'] > 0) $c[] = "Ada {$d['aspirasiLama']} aspirasi warga yang lebih dari 3 hari belum ditanggapi.";
     if (($d['suratBelum'] ?? 0) > 0) $c[] = "Ada {$d['suratBelum']} pengajuan surat online yang belum siap.";
     if (($d['aduBansos'] ?? 0) > 0) $c[] = "Ada {$d['aduBansos']} laporan atau usulan warga soal penerima bansos. Bahas di musyawarah desa berikutnya.";
@@ -101,7 +101,7 @@ function html_laporan(array $d): string
 
     $h .= '<table style="width:100%;border-collapse:collapse"><tr>'
         . $kotak('Pengajuan surat online', (string) $jumlahSurat, $d['suratBelum'] . ' belum siap (semua bulan)')
-        . $kotak('Izin kunjungan dan penelitian', (string) $d['izinKunjungan'], 'bulan lalu ' . $d['izinLalu'])
+        . $kotak('Izin KKN dan penelitian', (string) $d['izinKunjungan'], 'bulan lalu ' . $d['izinLalu'])
         . $kotak('Aspirasi warga masuk', (string) $jumlahAspirasi, $d['aspirasiSelesai'] . ' selesai bulan ini')
         . '</tr></table>';
 

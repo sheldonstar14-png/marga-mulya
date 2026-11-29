@@ -18,7 +18,8 @@ if (gerbang_periksa($path)) {
     return;
 }
 
-// ---------- Aplikasi web (PWA): service worker dan manifest, bukan halaman ----------
+// ---------- Manifest untuk ikon pintasan di HP (display: browser, bukan aplikasi) ----------
+// sw.js hanya membersihkan service worker lama (fitur offline dihapus di 12x)
 if ($path === 'sw.js') {
     header('Content-Type: application/javascript; charset=utf-8');
     header('Cache-Control: no-cache');
@@ -32,14 +33,8 @@ if ($path === 'manifest.webmanifest') {
     echo json_encode([
         'name' => $namaApp, 'short_name' => mb_strimwidth(str_replace('Desa ', '', $namaApp), 0, 12, ''),
         'description' => 'Wisata, layanan warga, dan informasi ' . $namaApp,
-        'lang' => 'id', 'start_url' => '/?pwa=1', 'scope' => '/', 'display' => 'standalone',
+        'lang' => 'id', 'start_url' => '/', 'scope' => '/', 'display' => 'browser',
         'background_color' => '#F4F7F9', 'theme_color' => '#0B3C5D',
-        // Pintasan saat ikon aplikasi ditekan lama (Android)
-        'shortcuts' => [
-            ['name' => 'Ajukan surat', 'url' => '/data-desa?grup=Layanan+surat#surat'],
-            ['name' => 'Nomor darurat', 'url' => '/kontak#darurat'],
-            ['name' => 'Cuaca darat dan laut', 'url' => '/data-desa?grup=Cuaca'],
-        ],
         'icons' => [
             ['src' => '/assets/img/ikon-192.png', 'sizes' => '192x192', 'type' => 'image/png'],
             ['src' => '/assets/img/ikon-512.png', 'sizes' => '512x512', 'type' => 'image/png'],
@@ -66,7 +61,7 @@ $rute = [
     'laporan-otomatis' => 'laporan-otomatis', // bukan halaman: dipanggil Vercel Cron tiap tanggal 1
 ];
 
-// Fitur kunjungan rombongan dihentikan (12s): alamat lama diarahkan ke layanan izin kunjungan
+// Fitur reservasi dihentikan (12s): alamat lama diarahkan ke keterangan datang rombongan di halaman Wisata
 // 12w: Cuaca dan Kerja kini bagian dari halaman lain (batas 10 halaman publik); alamat lama tetap jalan
 if ($depan === 'cuaca') {
     redirect('/data-desa?grup=Cuaca#cuaca');
@@ -76,7 +71,7 @@ if ($depan === 'kerja') {
     redirect('/umkm?' . http_build_query(['bagian' => 'kerja'] + $sisa));
 }
 if ($depan === 'reservasi' || $depan === 'kuota') {
-    redirect('/data-desa?grup=Layanan+surat&izin=1#surat');
+    redirect('/wisata#rombongan');
 }
 if ($depan === 'admin') {
     $halaman = 'admin/index';   // semua alamat /admin/... diatur oleh pages/admin/index.php
