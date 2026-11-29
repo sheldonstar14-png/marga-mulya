@@ -73,7 +73,7 @@ $panah = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/favicon.png" type="image/png">
   <link rel="manifest" href="/manifest.webmanifest">
-  <!-- iPhone dan iPad: bisa dipasang lewat Safari > Bagikan > Tambah ke Layar Utama -->
+  <!-- Ikon pintasan di layar utama iPhone dan iPad -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="<?= e(str_replace('Desa ', '', setting('nama_desa'))) ?>">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">

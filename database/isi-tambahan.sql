@@ -472,3 +472,6 @@ UPDATE loker SET syarat = REPLACE(syarat, 'Margamulya', 'Marga Mulya') WHERE sya
 UPDATE budaya SET judul = REPLACE(judul, 'Margamulya', 'Marga Mulya') WHERE judul LIKE '%Margamulya%';
 UPDATE budaya SET isi = REPLACE(isi, 'Margamulya', 'Marga Mulya') WHERE isi LIKE '%Margamulya%';
 UPDATE pengaturan SET nilai = REPLACE(nilai, 'Margamulya', 'Marga Mulya') WHERE kunci IN ('alamat', 'sejarah', 'info_bank_sampah') AND nilai LIKE '%Margamulya%';
+UPDATE budaya SET isi = REPLACE(isi, 'Pengunjung rombongan bisa meminta pertunjukan singkat lewat izin kunjungan.', 'Rombongan bisa meminta pertunjukan singkat dengan mengabari pengelola lewat WhatsApp.') WHERE isi LIKE '%lewat izin kunjungan%';
+-- Tanya-jawab lama tentang reservasi (fitur sudah dihapus) dinonaktifkan
+UPDATE faq SET aktif = 0 WHERE jawaban LIKE '%reservasi%';

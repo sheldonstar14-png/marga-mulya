@@ -101,7 +101,7 @@ $bagianPengaturan = [
     'Beranda'              => ['hero_judul', 'hero_teks', 'foto_hero', 'foto_hero_sumber', 'foto_hero_url'],
     'Kontak dan lokasi'    => ['alamat', 'jam_layanan', 'email', 'wa', 'lat', 'lng', 'gmaps_mymaps'],
     'Wisata dan pengunjung' => ['kode_etik_lengkap', 'kode_etik_umum', 'waktu_kunjung'],
-    'Teks keterangan (ilustrasi dan lomba)' => ['label_status', 'teks_foto_beranda', 'label_foto', 'semua_foto_ilustrasi', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'catatan_logo'],
+    'Teks keterangan (ilustrasi)' => ['label_status', 'teks_foto_beranda', 'label_foto', 'semua_foto_ilustrasi', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'catatan_logo'],
     'Teks halaman' => ['intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'teks_rombongan', 'teks_izin_khusus', 'wa_rombongan', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'],
     'Data, sumber, dan kredit' => ['catatan_data', 'referensi_data_nama', 'referensi_data_url', 'kredit_foto'],
     'Privasi dan laporan'  => ['email_laporan', 'simpan_data_hari', 'kontak_privasi', 'kata_terlarang'],
@@ -172,8 +172,8 @@ $adaError = (bool) $errors;
       <?php elseif ($jenis === 'saklar'): ?>
         <fieldset class="saklar-privat">
           <legend><?= e($label) ?></legend>
-          <label class="saklar-opsi"><input type="radio" name="<?= $kunci ?>" value="0" <?= $nilai !== '1' ? 'checked' : '' ?>><span><b>Terbuka untuk publik</b><small>Siapa pun bisa membuka website. <b>Wajib dipilih sebelum dikirim ke panitia.</b></small></span></label>
-          <label class="saklar-opsi saklar-privat-1"><input type="radio" name="<?= $kunci ?>" value="1" <?= $nilai === '1' ? 'checked' : '' ?>><span><b>Privat, hanya tim</b><small>Website hanya bisa dibuka tim yang login. Untuk masa pengembangan.</small></span></label>
+          <label class="saklar-opsi"><input type="radio" name="<?= $kunci ?>" value="0" <?= $nilai !== '1' ? 'checked' : '' ?>><span><b>Terbuka untuk publik</b><small>Siapa pun bisa membuka website.</small></span></label>
+          <label class="saklar-opsi saklar-privat-1"><input type="radio" name="<?= $kunci ?>" value="1" <?= $nilai === '1' ? 'checked' : '' ?>><span><b>Privat, hanya petugas</b><small>Website hanya bisa dibuka petugas yang sudah masuk ke CMS, misalnya saat isi website sedang disiapkan.</small></span></label>
         </fieldset>
       <?php else: ?>
       <label for="k-<?= $kunci ?>"><?= e($label) ?></label>

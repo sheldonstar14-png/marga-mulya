@@ -150,7 +150,7 @@ $CRUD = [
 
     'kreditfoto' => [
         'judul' => 'Sumber & kredit foto', 'satu' => 'sumber', 'tabel' => 'kredit_foto', 'urut' => 'urutan, id',
-        'catatan' => 'Daftar ini tampil saat pengunjung menekan "Sumber dan kredit" di bagian bawah website. Wajib diisi untuk setiap foto atau data yang bukan milik tim, sesuai aturan lomba tentang atribusi aset.',
+        'catatan' => 'Daftar ini tampil saat pengunjung menekan "Sumber dan kredit" di bagian bawah website. Isi untuk setiap foto atau data yang bukan milik desa, supaya pemiliknya tercantum dengan jelas.',
         'kolom' => ['judul' => 'Judul', 'pembuat' => 'Pembuat', 'lisensi' => 'Lisensi', 'urutan' => 'Urutan'],
         'field' => [
             ['judul', 'Judul foto atau aset', 'text', ['wajib' => true, 'maks' => 150, 'contoh' => 'Perahu nelayan di Pantai Pasir Putih']],
@@ -373,7 +373,7 @@ $CRUD += [
             ['wa', 'Nomor WhatsApp pemberi kerja (kosongkan untuk lowongan resmi)', 'text', ['maks' => 20]],
             ['tautan', 'Link sumber resmi (wajib untuk lowongan resmi)', 'text', ['maks' => 255, 'contoh' => 'https://karirhub.kemnaker.go.id/...']],
             ['batas', 'Batas pendaftaran', 'date', ['wajib' => true]],
-            ['ilustrasi', 'Ilustrasi (contoh untuk lomba)', 'check', []],
+            ['ilustrasi', 'Tandai sebagai ilustrasi (contoh)', 'check', []],
         ],
         'baru' => ['status' => 'Tayang', 'jenis' => 'Lowongan resmi', 'waktu_kerja' => 'Kontrak', 'kebutuhan' => 1, 'ilustrasi' => 0],
         'cekSimpan' => function (array $data, ?int $id, array $admin): ?string {

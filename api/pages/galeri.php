@@ -40,7 +40,7 @@ require __DIR__ . '/../inc/header.php';
 </div>
 
 <dialog class="lb" id="lightbox" aria-label="Foto galeri">
-  <img id="lbFoto" src="" alt="">
+  <img id="lbFoto" alt="">
   <div class="lb-foot"><span id="lbJudul"></span><button class="btn btn-main btn-sm" id="lbTutup" type="button">Tutup</button></div>
 </dialog>
 
