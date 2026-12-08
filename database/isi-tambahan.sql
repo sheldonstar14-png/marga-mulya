@@ -475,3 +475,32 @@ UPDATE pengaturan SET nilai = REPLACE(nilai, 'Margamulya', 'Marga Mulya') WHERE 
 UPDATE budaya SET isi = REPLACE(isi, 'Pengunjung rombongan bisa meminta pertunjukan singkat lewat izin kunjungan.', 'Rombongan bisa meminta pertunjukan singkat dengan mengabari pengelola lewat WhatsApp.') WHERE isi LIKE '%lewat izin kunjungan%';
 -- Tanya-jawab lama tentang reservasi (fitur sudah dihapus) dinonaktifkan
 UPDATE faq SET aktif = 0 WHERE jawaban LIKE '%reservasi%';
+
+-- =========================================================
+-- 12z: perbaikan setelah masukan juri babak penyisihan
+-- Aman dijalankan ulang. Teks hanya diganti bila masih sama dengan teks bawaan lama,
+-- jadi tulisan yang sudah diubah tim lewat CMS tidak tertimpa.
+-- =========================================================
+
+-- 1. Jenis surat yang namanya kembar: sisakan satu (id terkecil), sisanya dinonaktifkan
+UPDATE layanan SET aktif = 0 WHERE id IN (SELECT id FROM (SELECT l2.id FROM layanan l1 JOIN layanan l2 ON TRIM(LOWER(l1.nama)) = TRIM(LOWER(l2.nama)) AND l2.id > l1.id WHERE l1.aktif = 1) AS kembar);
+
+-- 2. Nama perangkat desa yang masih berupa isian contoh diganti nama karangan bertanda ilustrasi
+UPDATE aparat SET nama = 'Ahmad Fauzi (nama ilustrasi)' WHERE nama = 'Nama sekretaris (ilustrasi)';
+UPDATE aparat SET nama = 'Siti Nurhaliza (nama ilustrasi)' WHERE nama = 'Nama kaur keuangan (ilustrasi)';
+UPDATE aparat SET nama = 'Rudi Hartono (nama ilustrasi)' WHERE nama = 'Nama kaur perencanaan (ilustrasi)';
+UPDATE aparat SET nama = 'Dedi Supriadi (nama ilustrasi)' WHERE nama = 'Nama kasi pemerintahan (ilustrasi)';
+UPDATE aparat SET nama = 'Nur Aini (nama ilustrasi)' WHERE nama = 'Nama kasi pelayanan (ilustrasi)';
+
+-- 3. Teks halaman yang dipersingkat (hanya bila belum diubah tim)
+UPDATE pengaturan SET nilai = 'Hubungi petugas desa, cek jam layanan, dan simpan nomor darurat yang bisa langsung ditelepon dari HP.' WHERE kunci = 'intro_kontak' AND nilai = 'Hubungi petugas desa, sampaikan aspirasi atau pengaduan, dan simpan nomor darurat yang bisa langsung ditelepon dari HP.';
+UPDATE pengaturan SET nilai = 'Foto di website ini adalah foto ilustrasi dari sumber lain, karena dokumentasi {desa} di internet masih sedikit. Hak cipta tetap milik pemiliknya, dan petugas bisa menggantinya dengan foto asli lewat CMS.' WHERE kunci = 'teks_foto_ilustrasi' AND nilai = 'Foto di website ini adalah foto ilustrasi. Dokumentasi {desa} belum banyak tersedia di internet, jadi kami memakai foto dari sumber lain untuk menggambarkan suasana desa pesisir. Hak cipta tetap milik pemilik foto, dan setiap foto bisa diganti dokumentasi asli desa lewat CMS.';
+UPDATE pengaturan SET nilai = 'Pengunjung dan rombongan wisata bisa langsung datang tanpa surat izin. Rombongan besar (20 orang ke atas atau naik bus) sebaiknya mengabari pengelola dulu supaya parkir dan pemandu siap.' WHERE kunci = 'teks_rombongan' AND nilai = 'Pengunjung perorangan, keluarga, dan rombongan wisata bisa langsung datang tanpa surat izin. Rombongan besar, misalnya 20 orang ke atas atau datang dengan bus, sebaiknya mengabari pengelola lebih dulu supaya parkir dan pemandu bisa disiapkan.';
+UPDATE pengaturan SET nilai = 'Pantai, mangrove, kampung nelayan, sawah, kerajinan, dan kuliner warga. Semua pengunjung bisa langsung datang tanpa surat izin.' WHERE kunci = 'intro_wisata' AND nilai = 'Dari pantai, mangrove, dan kampung nelayan sampai sawah, kerajinan batok kelapa, tradisi, dan kuliner warga. Semua pengunjung bisa langsung datang tanpa surat izin.';
+UPDATE pengaturan SET nilai = 'Desa pesisir di utara Kabupaten Tangerang. Urus layanan warga, atau kenali pantai, mangrove, dan produk buatan warga.' WHERE kunci = 'hero_teks' AND nilai = 'Desa tepi laut di utara Kabupaten Tangerang. Warganya nelayan, petani, dan pengrajin. Urus keperluan warga, atau kenali pantai, mangrove, dan produk buatan warga kami.';
+UPDATE pengaturan SET nilai = 'Data kependudukan, pemerintahan, pendidikan, kesehatan, permukiman, perikanan, pertanian, ekonomi, dan infrastruktur {desa}, ditambah prakiraan cuaca darat dan laut.' WHERE kunci = 'intro_data' AND nilai = 'Data kependudukan, pemerintahan, pendidikan, kesehatan, permukiman, perikanan, pertanian, ekonomi, dan infrastruktur {desa}, ditambah layanan surat, bantuan sosial, anggaran, pembangunan, dan cuaca.';
+
+-- 4. Aspirasi pindah dari halaman Kontak ke Informasi desa > Layanan dan keterbukaan > Aspirasi
+UPDATE asisten_menu SET tautan = REPLACE(tautan, '/kontak?kategori=', '/data-desa?grup=Aspirasi&kategori=') WHERE tautan LIKE '/kontak?kategori=%';
+UPDATE asisten_menu SET tautan = '/data-desa?grup=Aspirasi#aspirasi' WHERE tautan = '/kontak#aspirasi';
+UPDATE asisten_menu SET tautan = '/data-desa?grup=Aspirasi#papan' WHERE tautan = '/kontak#papan';

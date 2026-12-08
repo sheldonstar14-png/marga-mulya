@@ -13,7 +13,7 @@
           <li><a href="/data-desa?grup=Layanan+surat">Pengajuan surat</a></li>
           <li><a href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Izin KKN dan penelitian</a></li>
           <li><a href="/data-desa?grup=Pantau+bansos">Bantuan sosial</a></li>
-          <li><a href="/kontak#aspirasi">Aspirasi dan pertanyaan</a></li>
+          <li><a href="/data-desa?grup=Aspirasi#aspirasi">Aspirasi dan pertanyaan</a></li>
           <li><a href="/kontak#darurat">Nomor darurat</a></li>
         </ul>
       </div>
@@ -125,7 +125,7 @@
     <button type="button" id="asistenAwal">Menu awal</button>
   </div>
 </section>
-<script src="/assets/js/akses.js?v=12x"></script>
+<script src="/assets/js/akses.js?v=12z"></script>
 <script src="/assets/js/asisten.js?v=12s"></script>
 <script src="/assets/js/peta.js?v=12s3" defer></script>
 <?php if (!empty($pakaiCuaca)):

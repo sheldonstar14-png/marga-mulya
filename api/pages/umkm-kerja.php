@@ -78,7 +78,7 @@ require __DIR__ . '/../inc/header.php';
 <div class="wrap sec" style="padding-top:22px">
   <div class="loker-waspada" role="note">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
-    <p><b>Lowongan asli tidak pernah memungut biaya.</b> Jangan transfer uang untuk "biaya administrasi", seragam, atau pelatihan. Website desa tidak menerima lamaran atau CV; hubungi pemberi kerja langsung. Menemukan yang mencurigakan? <a href="/kontak?kategori=Pertanyaan#aspirasi">Laporkan lewat Aspirasi</a>.</p>
+    <p><b>Lowongan asli tidak pernah memungut biaya.</b> Jangan transfer uang untuk "biaya administrasi", seragam, atau pelatihan. Website desa tidak menerima lamaran atau CV; hubungi pemberi kerja langsung. Menemukan yang mencurigakan? <a href="/data-desa?grup=Aspirasi&amp;kategori=Pertanyaan#aspirasi">Laporkan lewat Aspirasi</a>.</p>
   </div>
 
   <div class="loker-alat">

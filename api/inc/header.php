@@ -18,7 +18,7 @@ $daftarMenu = [
         ['Alur pengajuan surat', '/data-desa?grup=Layanan+surat#alur'],
         ['Izin KKN dan penelitian', '/data-desa?grup=Layanan+surat&izin=1#surat'],
         ['Bantuan sosial', '/data-desa?grup=Pantau+bansos'],
-        ['Aspirasi dan pertanyaan', '/kontak#aspirasi'],
+        ['Aspirasi dan pertanyaan', '/data-desa?grup=Aspirasi#aspirasi'],
     ]],
     'data-desa' => ['Informasi', '/data-desa', [
         ['Data desa', '/data-desa'],
@@ -47,7 +47,7 @@ $daftarMenu = [
 // Menu aktif: tab layanan dan bansos di halaman Informasi dihitung sebagai "Layanan"
 $grupBuka = (string) ($_GET['grup'] ?? '');
 $menuAktif = match (true) {
-    $menu === 'data-desa' && in_array($grupBuka, ['Layanan surat', 'Pantau bansos'], true) => 'layanan',
+    $menu === 'data-desa' && in_array($grupBuka, ['Layanan surat', 'Pantau bansos', 'Aspirasi'], true) => 'layanan',
     $menu === 'galeri' => 'agenda',
     $menu === 'cuaca' => 'data-desa',
     $menu === 'kerja' => 'umkm',
@@ -80,7 +80,7 @@ $panah = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=12y">
+  <link rel="stylesheet" href="/assets/css/style.css?v=12z">
 </head>
 <body class="publik">
 <a class="skip" href="#isi">Langsung ke isi halaman</a>

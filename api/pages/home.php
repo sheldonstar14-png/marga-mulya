@@ -42,8 +42,8 @@ $sdgEko = sdg_daftar(teks('eko_sdg'));
 $indeksCari = [
     ['Ajukan surat dari rumah', 'surat sktm domisili usaha pengantar nikah keterangan', '/data-desa?grup=Layanan+surat#surat'],
     ['Cek penerima bantuan sosial', 'bansos bantuan blt penerima cek', '/data-desa?grup=Pantau+bansos#cek-bansos'],
-    ['Kirim aspirasi atau laporan', 'aspirasi lapor pengaduan keluhan jalan rusak lampu', '/kontak#aspirasi'],
-    ['Papan aspirasi warga', 'aspirasi perkembangan status laporan', '/kontak#papan'],
+    ['Kirim aspirasi atau laporan', 'aspirasi lapor pengaduan keluhan jalan rusak lampu', '/data-desa?grup=Aspirasi#aspirasi'],
+    ['Papan aspirasi warga', 'aspirasi perkembangan status laporan', '/data-desa?grup=Aspirasi#papan'],
     ['Nomor darurat', 'darurat polisi ambulans pemadam kebakaran 112 sar', '/kontak#darurat'],
     ['Izin KKN, penelitian, atau pengambilan gambar', 'kkn penelitian riset skripsi izin syuting foto komersial', '/data-desa?grup=Layanan+surat&izin=1#surat'],
     ['Datang rombongan wisata', 'rombongan sekolah study tour bus reservasi pesan kunjungan pemandu', '/wisata#rombongan'],
@@ -51,7 +51,7 @@ $indeksCari = [
     ['Cuaca darat dan gelombang laut', 'cuaca hujan gelombang laut angin melaut nelayan petani jemur gabah', '/data-desa?grup=Cuaca'],
     ['Budaya dan kesenian', 'budaya kesenian sedekah laut marawis gambang kromong silat kuliner', '/wisata#budaya'],
     ['Kode etik pengunjung', 'aturan etika pengunjung sampah foto', '/wisata#kode-etik'],
-    ['Pertanyaan kepada petugas desa', 'tanya pertanyaan petugas bertanya', '/kontak?kategori=Pertanyaan#aspirasi'],
+    ['Pertanyaan kepada petugas desa', 'tanya pertanyaan petugas bertanya', '/data-desa?grup=Aspirasi&kategori=Pertanyaan#aspirasi'],
     ['Agama dan tempat ibadah', 'agama masjid musala gereja vihara ibadah', '/data-desa?grup=Penduduk'],
     ['Anggaran desa (APBDes)', 'apbdes anggaran dana desa belanja transparansi', '/data-desa?grup=Transparansi'],
     ['Pembangunan desa', 'pembangunan proyek jalan tambatan', '/data-desa?grup=Pembangunan'],
@@ -80,7 +80,7 @@ $posNama = mb_stripos($judulHero, $namaDesa);
 $aksesCepat = [
     ['Ajukan surat', '/data-desa?grup=Layanan+surat#surat', '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'],
     ['Bantuan sosial', '/data-desa?grup=Pantau+bansos', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>'],
-    ['Aspirasi dan pertanyaan', '/kontak#aspirasi', '<path d="M4 5h16v11H9l-5 4z"/>'],
+    ['Aspirasi dan pertanyaan', '/data-desa?grup=Aspirasi#aspirasi', '<path d="M4 5h16v11H9l-5 4z"/>'],
     ['Anggaran desa', '/data-desa?grup=Transparansi', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
     ['Kerja dan pelatihan', '/umkm?bagian=kerja', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
     ['Nomor darurat', '/kontak#darurat', '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', 'tile-darurat'],

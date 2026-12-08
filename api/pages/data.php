@@ -27,7 +27,10 @@ if ($lainnya) {
 // Kategori yang belum ada isinya tidak ditampilkan
 $adaIsi = array_flip(array_column(q('SELECT DISTINCT kategori FROM statistik'), 'kategori'));
 foreach ($grupData as $g => $k) { $grupData[$g] = array_values(array_filter($k, fn($x) => isset($adaIsi[$x]))); if (!$grupData[$g]) unset($grupData[$g]); }
-$grupKhusus = ['Layanan surat', 'Pantau bansos', 'Transparansi', 'Pembangunan', 'Cuaca'];
+// 12z: dua kelompok terpisah (masukan juri): Layanan dan keterbukaan / Data desa (statistik + cuaca)
+$grupLayanan = ['Layanan surat', 'Aspirasi', 'Pantau bansos', 'Transparansi', 'Pembangunan'];
+$grupKhusus = array_merge($grupLayanan, ['Cuaca']);
+$labelGrup = ['Layanan surat' => 'Layanan surat', 'Aspirasi' => 'Aspirasi dan pengaduan', 'Pantau bansos' => 'Bantuan sosial', 'Transparansi' => 'Anggaran (APBDes)', 'Pembangunan' => 'Pembangunan', 'Cuaca' => 'Cuaca darat dan laut'];
 if (($_GET['grup'] ?? '') === 'Program bantuan') $_GET['grup'] = 'Pantau bansos'; // alamat lama tetap jalan
 if (($_GET['grup'] ?? '') === 'Pertanian') $_GET['grup'] = 'Perikanan dan pertanian';
 if (($_GET['grup'] ?? '') === 'Bank sampah') $_GET['grup'] = 'Wilayah dan permukiman'; // fitur bank sampah dihentikan
@@ -36,9 +39,20 @@ if (!isset($grupData[$grup]) && !in_array($grup, $grupKhusus, true)) {
     $grup = 'Penduduk';
 }
 
+$bagianLayanan = in_array($grup, $grupLayanan, true);
+// Aspirasi: logika form dan papan (dulu di halaman Kontak) dijalankan sebelum header karena bisa redirect
+if ($grup === 'Aspirasi') require __DIR__ . '/aspirasi-logika.php';
+
 // ---------- Data untuk tab khusus ----------
 if ($grup === 'Layanan surat') {
     $layanan = q('SELECT * FROM layanan WHERE aktif = 1 ORDER BY urutan, id');
+    // 12z: nama layanan yang kembar hanya ditampilkan sekali (masukan juri: pilihan jenis surat berulang)
+    $namaDilihat = [];
+    $layanan = array_values(array_filter($layanan, function ($l) use (&$namaDilihat) {
+        $kunci = mb_strtolower(trim($l['nama']));
+        if (isset($namaDilihat[$kunci])) return false;
+        return $namaDilihat[$kunci] = true;
+    }));
     $pilihLayanan = (int) ($_GET['l'] ?? ($layanan[0]['id'] ?? 0));
     // ?izin=1: langsung pilih layanan izin KKN, penelitian, atau pengambilan gambar
     if (!empty($_GET['izin'])) foreach ($layanan as $l) if (stripos($l['nama'], 'izin') === 0) { $pilihLayanan = (int) $l['id']; break; }
@@ -153,22 +167,19 @@ require __DIR__ . '/../inc/header.php';
 $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencanaan' => 'Dibatalkan'];
 ?>
 <div class="wrap page-title">
-  <?php $kepalaGrup = ['Layanan surat' => ['Layanan surat', 'intro_surat'], 'Pantau bansos' => ['Bantuan sosial', 'intro_bansos'], 'Cuaca' => ['Cuaca darat dan laut', 'intro_cuaca']][$grup] ?? ['Informasi desa', 'intro_data']; ?>
+  <?php $kepalaGrup = ['Layanan surat' => ['Layanan surat', 'intro_surat'], 'Aspirasi' => ['Aspirasi dan pengaduan', 'intro_aspirasi'], 'Pantau bansos' => ['Bantuan sosial', 'intro_bansos'], 'Cuaca' => ['Cuaca darat dan laut', 'intro_cuaca']][$grup] ?? ($bagianLayanan ? ['Layanan dan keterbukaan', 'intro_layanan'] : ['Data desa', 'intro_data']); ?>
   <h1><?= e($kepalaGrup[0]) ?></h1>
   <p><?= e(teks($kepalaGrup[1])) ?></p>
 </div>
 <div class="wrap sec" style="padding-top:16px">
   <div class="tab-info">
-    <nav class="tab-baris" aria-label="Layanan dan keterbukaan">
-      <span class="chips-label">Layanan dan keterbukaan</span><div class="chips">
-      <?php foreach ($grupKhusus as $g): ?>
-        <a class="chip chip-khusus <?= $g === $grup ? 'on' : '' ?>" href="/data-desa?grup=<?= urlencode($g) ?>" <?= $g === $grup ? 'aria-current="page"' : '' ?>><?= e(['Transparansi' => 'Anggaran (APBDes)', 'Cuaca' => 'Cuaca darat dan laut'][$g] ?? $g) ?></a>
-      <?php endforeach; ?>
-    </div></nav>
-    <nav class="tab-baris" aria-label="Data desa">
-      <span class="chips-label">Data desa</span><div class="chips">
-      <?php foreach (array_keys($grupData) as $g): ?>
-        <a class="chip <?= $g === $grup ? 'on' : '' ?>" href="/data-desa?grup=<?= urlencode($g) ?>" <?= $g === $grup ? 'aria-current="page"' : '' ?>><?= e($g) ?></a>
+    <nav class="bagian-info" aria-label="Pilih bagian">
+      <a class="<?= $bagianLayanan ? 'on' : '' ?>" href="/data-desa?grup=Layanan+surat"<?= $bagianLayanan ? ' aria-current="true"' : '' ?>><b>Layanan dan keterbukaan</b><span>Surat, aspirasi, bansos, anggaran, pembangunan</span></a>
+      <a class="<?= $bagianLayanan ? '' : 'on' ?>" href="/data-desa?grup=Penduduk"<?= $bagianLayanan ? '' : ' aria-current="true"' ?>><b>Data desa</b><span>Statistik penduduk, wilayah, ekonomi, dan cuaca</span></a>
+    </nav>
+    <nav class="tab-baris" aria-label="<?= $bagianLayanan ? 'Layanan dan keterbukaan' : 'Data desa' ?>"><div class="chips">
+      <?php foreach ($bagianLayanan ? $grupLayanan : array_merge(array_keys($grupData), ['Cuaca']) as $g): ?>
+        <a class="chip <?= $g === $grup ? 'on' : '' ?>" href="/data-desa?grup=<?= urlencode($g) ?>" <?= $g === $grup ? 'aria-current="page"' : '' ?>><?= e($labelGrup[$g] ?? $g) ?></a>
       <?php endforeach; ?>
     </div></nav>
   </div>
@@ -225,6 +236,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       </dl>
       <?php if ($l['keterangan']): ?><p class="small muted" style="margin:0 0 12px"><?= e($l['keterangan']) ?></p><?php endif; ?>
       <div class="actions">
+        <a class="btn btn-main btn-sm" href="#surat">Ajukan surat ini online</a>
         <a class="btn btn-wa btn-sm" href="https://wa.me/?text=<?= rawurlencode($teksWa) ?>" target="_blank" rel="noopener">Simpan daftar ke WhatsApp</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">Cetak</button>
         <a class="btn btn-ghost btn-sm" href="<?= e(wa_link(setting('wa'), 'Halo ' . setting('nama_desa') . ', saya ingin bertanya tentang ' . $l['nama'] . '.')) ?>" target="_blank" rel="noopener">Tanya petugas</a>
@@ -241,7 +253,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       <input type="hidden" name="aksi" value="surat">
       <?php if ($errorSurat): ?><div class="alert alert-err" role="alert"><b>Pengajuan belum terkirim:</b><ul><?php foreach ($errorSurat as $er): ?><li><?= e($er) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
       <div class="field"><label for="s-layanan">Jenis surat</label>
-        <select id="s-layanan" name="layanan_id"><?php foreach ($layanan ?? [] as $l): ?><option value="<?= (int) $l['id'] ?>" <?= (string) $l['id'] === $isiSurat['layanan_id'] ? 'selected' : '' ?>><?= e($l['nama']) ?></option><?php endforeach; ?></select></div>
+        <select id="s-layanan" name="layanan_id"><?php foreach ($layanan ?? [] as $l): ?><option value="<?= (int) $l['id'] ?>" <?= (int) $l['id'] === (int) ($isiSurat['layanan_id'] ?: $pilihLayanan) ? 'selected' : '' ?>><?= e($l['nama']) ?></option><?php endforeach; ?></select></div>
       <div class="field"><label for="s-nama">Nama sesuai KTP</label><input id="s-nama" name="nama" value="<?= e($isiSurat['nama']) ?>" maxlength="150" required autocomplete="name"></div>
       <div class="grid g2" style="gap:12px">
         <div class="field"><label for="s-wa">WhatsApp</label><input id="s-wa" name="wa" value="<?= e($isiSurat['wa']) ?>" inputmode="tel" required placeholder="08xxxxxxxxxx"></div>
@@ -311,6 +323,9 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
     </div>
   </div>
 
+<?php elseif ($grup === 'Aspirasi'): ?>
+  <?php require __DIR__ . '/bagian-aspirasi.php'; ?>
+
 <?php elseif ($grup === 'Cuaca'): ?>
   <?php require __DIR__ . '/bagian-cuaca.php'; ?>
 
@@ -339,7 +354,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
         </div>
       <?php endforeach; ?>
     </div>
-    <p class="hint">Bagian batang yang berwarna biru tua menunjukkan anggaran yang sudah terpakai atau diterima; sisanya yang abu-abu muda belum terealisasi. Ada pertanyaan soal anggaran? Sampaikan lewat <a href="/kontak#aspirasi">aspirasi warga</a>.</p>
+    <p class="hint">Bagian batang yang berwarna biru tua menunjukkan anggaran yang sudah terpakai atau diterima; sisanya yang abu-abu muda belum terealisasi. Ada pertanyaan soal anggaran? Sampaikan lewat <a href="/data-desa?grup=Aspirasi#aspirasi">aspirasi warga</a>.</p>
   <?php endif; ?>
 
 <?php elseif ($grup === 'Pembangunan'): ?>
@@ -457,8 +472,8 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       <h3>Ada yang salah sasaran?</h3>
       <p class="small">Penerima bantuan ditetapkan lewat musyawarah desa. Warga berhak memberi masukan kalau ada yang tidak layak menerima, atau keluarga yang layak tapi belum terdaftar.</p>
       <div class="actions" style="flex-direction:column;align-items:stretch">
-        <a class="btn btn-main" href="/kontak?kategori=Bansos#aspirasi">Laporkan salah sasaran</a>
-        <a class="btn btn-ghost" href="/kontak?kategori=Bansos#aspirasi">Usulkan keluarga yang layak</a>
+        <a class="btn btn-main" href="/data-desa?grup=Aspirasi&amp;kategori=Bansos#aspirasi">Laporkan salah sasaran</a>
+        <a class="btn btn-ghost" href="/data-desa?grup=Aspirasi&amp;kategori=Bansos#aspirasi">Usulkan keluarga yang layak</a>
       </div>
       <p class="hint">Laporan boleh dikirim tanpa nama. Kamu mendapat kode ADU- untuk melacak tindak lanjutnya.</p>
     </div>
@@ -494,7 +509,8 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
 <?php endif; ?>
 </div>
 <?php
-$scriptHalaman = ($tiketAntre && $tiketAntre['status'] === 'Menunggu' ? '<script>setTimeout(function(){location.reload()},30000)</script>' : '') . <<<'JS'
+$scriptHalaman = ($tiketAntre && $tiketAntre['status'] === 'Menunggu' ? '<script>setTimeout(function(){location.reload()},30000)</script>' : '')
+    . ($grup === 'Aspirasi' ? '<script src="/assets/js/foto-lapor.js" defer></script><script>(function(){const c=document.getElementById("a-anonim"),k=document.getElementById("a-identitas");if(!c||!k)return;const a=()=>{k.hidden=c.checked};c.addEventListener("change",a);a();})();</script>' : '') . <<<'JS'
 <script>
 // Pemandu layanan: tampilkan satu layanan yang dipilih, hitung dokumen yang sudah siap
 (function () {
@@ -502,7 +518,10 @@ $scriptHalaman = ($tiketAntre && $tiketAntre['status'] === 'Menunggu' ? '<script
   if (!pilih) return;
   const kartu = document.querySelectorAll('.layanan-kartu');
   const tampil = () => kartu.forEach(k => { k.hidden = k.dataset.layanan !== pilih.value; });
-  pilih.addEventListener('change', () => { tampil(); history.replaceState(null, '', '?grup=Layanan+surat&l=' + pilih.value); });
+  const formJenis = document.getElementById('s-layanan');
+  pilih.addEventListener('change', () => { tampil(); if (formJenis) formJenis.value = pilih.value; history.replaceState(null, '', '?grup=Layanan+surat&l=' + pilih.value); });
+  // Jenis surat di form mengikuti keperluan yang dipilih, dan sebaliknya, supaya tidak memilih dua kali
+  if (formJenis) formJenis.addEventListener('change', () => { pilih.value = formJenis.value; tampil(); });
   tampil();
   kartu.forEach(k => {
     const cek = k.querySelectorAll('.syarat-cek');

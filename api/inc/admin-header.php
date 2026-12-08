@@ -8,14 +8,15 @@ $jumlahUlasanUmkm = boleh($admin, 'ulasanumkm') ? (int) q1('SELECT COUNT(*) AS n
 $jumlahAjuUmkm = 0;
 try { $jumlahAjuUmkm = boleh($admin, 'pengajuanumkm') ? (int) q1("SELECT COUNT(*) AS n FROM pengajuan_umkm WHERE status = 'Menunggu'")['n'] : 0; } catch (Throwable $e) {}
 $jumlahSuratBaru = boleh($admin, 'surat') ? (int) q1("SELECT COUNT(*) AS n FROM surat WHERE status = 'Diterima'")['n'] : 0;
+// 12z: menu dikelompokkan menurut pekerjaan petugas, setiap kelompok bisa dibuka-tutup (masukan juri: menu terlalu banyak)
 $grupMenu = [
-    'Layanan'   => ['dashboard' => 'Dashboard', 'aspirasi' => 'Aspirasi & pertanyaan', 'surat' => 'Pengajuan surat & izin', 'layanan' => 'Jenis surat & syarat', 'asisten' => 'Asisten desa (menu)'],
-    'Konten'    => ['wisata' => 'Wisata', 'budaya' => 'Budaya', 'umkm' => 'UMKM', 'pengajuanumkm' => 'Pengajuan produk UMKM', 'ulasanumkm' => 'Ulasan UMKM', 'loker' => 'Kerja & pelatihan', 'agenda' => 'Agenda', 'relawan' => 'Relawan gotong royong', 'survei' => 'Survei kepuasan', 'berita' => 'Berita', 'galeri' => 'Galeri', 'kreditfoto' => 'Sumber & kredit foto'],
-    'Data desa' => ['statistik' => 'Statistik desa', 'profil' => 'Profil desa', 'aparat' => 'Perangkat desa', 'lembaga' => 'Lembaga desa', 'lingkungan' => 'Lingkungan pesisir', 'fasilitas' => 'Fasilitas umum', 'zona' => 'Zona rawan bencana', 'darurat' => 'Nomor darurat'],
-    'Laporan' => ['laporan' => 'Laporan bulanan'],
-    'Transparansi' => ['apbdes' => 'APBDes', 'pembangunan' => 'Pembangunan', 'bantuan' => 'Program bantuan', 'bansos' => 'Penerima bansos'],
+    'Tugas harian'          => ['dashboard' => 'Dashboard', 'surat' => 'Pengajuan surat & izin', 'aspirasi' => 'Aspirasi & pertanyaan', 'pengajuanumkm' => 'Pengajuan produk UMKM', 'loker' => 'Kerja & pelatihan', 'relawan' => 'Relawan gotong royong'],
+    'Konten website'        => ['berita' => 'Berita', 'agenda' => 'Agenda', 'wisata' => 'Wisata', 'budaya' => 'Budaya', 'umkm' => 'UMKM', 'galeri' => 'Galeri', 'lingkungan' => 'Lingkungan pesisir'],
+    'Data desa'             => ['statistik' => 'Statistik desa', 'profil' => 'Profil desa', 'aparat' => 'Perangkat desa', 'lembaga' => 'Lembaga desa', 'fasilitas' => 'Fasilitas umum', 'zona' => 'Zona rawan bencana', 'darurat' => 'Nomor darurat'],
+    'Keterbukaan'           => ['apbdes' => 'APBDes', 'pembangunan' => 'Pembangunan', 'bantuan' => 'Program bantuan', 'bansos' => 'Penerima bansos'],
+    'Pengaturan layanan'    => ['layanan' => 'Jenis surat & syarat', 'asisten' => 'Asisten desa (menu)', 'ulasanumkm' => 'Ulasan UMKM', 'survei' => 'Survei kepuasan', 'kreditfoto' => 'Sumber & kredit foto'],
+    'Laporan dan sistem'    => ['laporan' => 'Laporan bulanan', 'akun' => 'Akun admin', 'pengaturan' => 'Pengaturan'],
 ];
-$grupMenu['Sistem'] = ['akun' => 'Akun admin', 'pengaturan' => 'Pengaturan'];
 // Sembunyikan menu yang tidak boleh dibuka akun ini
 foreach ($grupMenu as $namaGrupMenu => $isiGrupMenu) {
     $grupMenu[$namaGrupMenu] = array_filter($isiGrupMenu, fn($kunciMenu) => boleh($admin, $kunciMenu), ARRAY_FILTER_USE_KEY);
@@ -37,7 +38,7 @@ $badge = ['loker' => $jumlahLoker, 'aspirasi' => $jumlahAspirasiBaru, 'surat' =>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=12y">
+  <link rel="stylesheet" href="/assets/css/style.css?v=12z">
 </head>
 <body class="cms">
 <?php
@@ -63,13 +64,17 @@ foreach ($grupMenu as $isiGrupMenu) if (isset($isiGrupMenu[$menuAdmin ?? ''])) $
     </div>
     <label class="sr-only" for="cariMenuCms">Cari menu</label>
     <input type="search" class="side-cari" id="cariMenuCms" placeholder="Cari menu, misalnya UMKM" autocomplete="off">
-    <?php foreach ($grupMenu as $namaGrupMenu => $isiGrupMenu): ?>
-      <h4><?= e($namaGrupMenu) ?></h4>
-      <?php foreach ($isiGrupMenu as $alamatMenu => $labelMenu): ?>
-        <a class="side-link <?= ($menuAdmin ?? '') === $alamatMenu ? 'on' : '' ?>" href="/admin/<?= $alamatMenu ?>">
-          <span><?= e($labelMenu) ?></span><?php if (!empty($badge[$alamatMenu])): ?><span class="badge"><?= $badge[$alamatMenu] ?></span><?php endif; ?>
-        </a>
-      <?php endforeach; ?>
+    <?php $grupPertama = array_key_first($grupMenu); foreach ($grupMenu as $namaGrupMenu => $isiGrupMenu):
+      $grupAktif = isset($isiGrupMenu[$menuAdmin ?? '']) || $namaGrupMenu === $grupPertama;
+      $badgeGrup = array_sum(array_intersect_key($badge, $isiGrupMenu)); ?>
+      <details class="side-grup"<?= $grupAktif ? ' open' : '' ?>>
+        <summary><span><?= e($namaGrupMenu) ?></span><?php if ($badgeGrup): ?><span class="badge"><?= $badgeGrup ?></span><?php endif; ?><svg class="side-panah" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <?php foreach ($isiGrupMenu as $alamatMenu => $labelMenu): ?>
+          <a class="side-link <?= ($menuAdmin ?? '') === $alamatMenu ? 'on' : '' ?>" href="/admin/<?= $alamatMenu ?>">
+            <span><?= e($labelMenu) ?></span><?php if (!empty($badge[$alamatMenu])): ?><span class="badge"><?= $badge[$alamatMenu] ?></span><?php endif; ?>
+          </a>
+        <?php endforeach; ?>
+      </details>
     <?php endforeach; ?>
     <h4>Akun</h4>
     <a class="side-link" href="/" target="_blank" rel="noopener"><span>Lihat website</span></a>

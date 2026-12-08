@@ -14,10 +14,12 @@
   if (cariMenu) cariMenu.addEventListener('input', () => {
     const k = cariMenu.value.trim().toLowerCase();
     menu.querySelectorAll('.side-link').forEach(a => { a.hidden = k !== '' && !a.textContent.toLowerCase().includes(k); });
-    menu.querySelectorAll('h4').forEach(h => {
-      let n = h.nextElementSibling, ada = false;
-      while (n && n.tagName !== 'H4') { if (n.classList.contains('side-link') && !n.hidden) ada = true; n = n.nextElementSibling; }
-      h.hidden = !ada;
+    // 12z: kelompok menu bisa dibuka-tutup; saat mencari, kelompok yang berisi hasil dibuka
+    menu.querySelectorAll('details.side-grup').forEach(g => {
+      if (g.dataset.awal === undefined) g.dataset.awal = g.open ? '1' : '0';
+      const ada = [...g.querySelectorAll('.side-link')].some(a => !a.hidden);
+      g.hidden = !ada;
+      g.open = k !== '' ? ada : g.dataset.awal === '1';
     });
   });
 
@@ -148,3 +150,6 @@ if (peran && kotakAkses) {
   const aktif = document.querySelector('.side-link.on');
   if (aktif && window.innerWidth <= 820) aktif.parentElement.scrollLeft = aktif.offsetLeft - 40;
 })();
+
+// 12z: alamat dengan #bagian (misalnya #teks-halaman) langsung membuka bagian Pengaturan itu
+(() => { const h = location.hash.slice(1); if (!h) return; const d = document.getElementById(h); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView({ block: 'start' }); } })();

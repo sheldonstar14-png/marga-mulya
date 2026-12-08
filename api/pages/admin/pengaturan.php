@@ -38,7 +38,9 @@ $grup = [
             'teks_angka_ilustrasi' => ['Keterangan di atas grafik yang angkanya ilustrasi', 'text'],
             'teks_kaki' => ['Teks tentang website di kaki halaman', 'area'],
             'teks_hak_cipta' => ['Kalimat di samping hak cipta (paling bawah)', 'text'],
-            'intro_data' => ['Teks pembuka halaman Informasi desa', 'area'],
+            'intro_layanan' => ['Teks pembuka bagian Layanan dan keterbukaan', 'area'],
+            'intro_aspirasi' => ['Teks pembuka tab Aspirasi dan pengaduan', 'area'],
+            'intro_data' => ['Teks pembuka bagian Data desa', 'area'],
             'intro_surat' => ['Teks pembuka tab Layanan surat', 'area'],
             'intro_bansos' => ['Teks pembuka tab Bantuan sosial', 'area'],
             'intro_cuaca' => ['Teks pembuka tab Cuaca', 'area'],
@@ -102,7 +104,7 @@ $bagianPengaturan = [
     'Kontak dan lokasi'    => ['alamat', 'jam_layanan', 'email', 'wa', 'lat', 'lng', 'gmaps_mymaps'],
     'Wisata dan pengunjung' => ['kode_etik_lengkap', 'kode_etik_umum', 'waktu_kunjung'],
     'Teks keterangan (ilustrasi)' => ['label_status', 'teks_foto_beranda', 'label_foto', 'semua_foto_ilustrasi', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'catatan_logo'],
-    'Teks halaman' => ['intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'teks_rombongan', 'teks_izin_khusus', 'wa_rombongan', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'],
+    'Teks halaman' => ['intro_layanan', 'intro_aspirasi', 'intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'teks_rombongan', 'teks_izin_khusus', 'wa_rombongan', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'],
     'Data, sumber, dan kredit' => ['catatan_data', 'referensi_data_nama', 'referensi_data_url', 'kredit_foto'],
     'Privasi dan laporan'  => ['email_laporan', 'simpan_data_hari', 'kontak_privasi', 'kata_terlarang'],
 ];
@@ -162,7 +164,7 @@ $adaError = (bool) $errors;
 <form method="post" action="/admin/<?= $sub ?>" style="max-width:760px" class="form-bagian">
   <?= csrf_field() ?>
   <?php $nomorBagian = 0; foreach ($bagianTampil as $namaBagian => $kunciBagian): $nomorBagian++; ?>
-  <details class="panel bagian-form" <?= $nomorBagian === 1 || $adaError || count($bagianTampil) === 1 ? 'open' : '' ?>>
+  <details class="panel bagian-form" id="<?= e(strtolower(preg_replace('/[^a-z0-9]+/i', '-', $namaBagian))) ?>" <?= $nomorBagian === 1 || $adaError || count($bagianTampil) === 1 ? 'open' : '' ?>>
     <summary><?= e($namaBagian) ?></summary>
   <?php foreach ($kunciBagian as $kunci): if (!isset($g['kunci'][$kunci])) continue; [$label, $jenis] = $g['kunci'][$kunci];
     $nilai = $_POST[$kunci] ?? str_replace('\n', "\n", setting($kunci) !== '' ? setting($kunci) : (TEKS_BAWAAN[$kunci] ?? '')); ?>

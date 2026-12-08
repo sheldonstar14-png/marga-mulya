@@ -103,7 +103,7 @@ function email_aspirasi(string $kode): true|string
     if (!$a || $a['email'] === '') {
         return 'aspirasi ini tidak punya alamat email';
     }
-    $link = url_dasar() . '/kontak?adu=' . urlencode($a['kode']) . '#aspirasi';
+    $link = url_dasar() . '/data-desa?grup=Aspirasi&adu=' . urlencode($a['kode']) . '#aspirasi';
     $tombol = '<p><a href="' . e($link) . '" style="display:inline-block;background:#F08A5D;color:#0E1B24;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:999px">Lihat perkembangan</a></p>';
     $kalimat = [
         'Diterima' => 'Aspirasimu sudah kami terima dan akan ditinjau petugas desa.',

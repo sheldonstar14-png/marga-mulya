@@ -1913,3 +1913,32 @@ h3 .tanda-ilus{margin-left:6px;vertical-align:3px}
 .hilang-akses{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:18px}
 .hilang-akses a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700;text-decoration:none;color:var(--navy)}
 .hilang-akses a:hover{border-color:var(--toska)}
+
+/* 12z: kelompok menu CMS yang bisa dibuka-tutup, pintasan dashboard */
+.side-grup{margin:2px 0}
+.side-grup>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;color:#B9CAD6;font:700 .8rem var(--body);padding:10px 10px 6px;border-radius:8px}
+.side-grup>summary::-webkit-details-marker{display:none}
+.side-grup>summary span:first-child{flex:1}
+.side-grup>summary:hover{color:#fff}
+.side-panah{flex:none;transition:transform .15s}
+.side-grup[open]>summary .side-panah{transform:rotate(180deg)}
+.side-grup[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.side-panah{transition:none}}
+.pintasan-cms{display:flex;flex-wrap:wrap;gap:10px}
+/* 12z: halaman Informasi desa dibagi dua bagian yang jelas */
+.bagian-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.bagian-info a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink)}
+.bagian-info a b{font-size:1.05rem;color:var(--navy)}
+.bagian-info a span{font-size:.88rem;color:var(--muted)}
+.bagian-info a.on{border:2px solid var(--navy);background:#EEF4F8}
+.bagian-info a:hover{border-color:var(--toska)}
+@media (max-width:560px){.bagian-info{grid-template-columns:1fr}.bagian-info a{padding:12px 14px}}
+.aspirasi-pindah{max-width:760px}
+.privasi-lipat>summary{cursor:pointer;list-style:none;display:block;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.privasi-lipat>summary::-webkit-details-marker{display:none}
+.privasi-lipat>summary h2{margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.privasi-lipat>summary h2::after{content:"";width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.privasi-lipat[open]>summary h2::after{transform:rotate(-135deg)}
+.privasi-lipat[open]>summary{margin-bottom:16px}
+.tab-info .bagian-info + .tab-baris{grid-template-columns:1fr}
+@media (min-width:761px){body.cms .side{min-height:100vh;align-self:stretch}}

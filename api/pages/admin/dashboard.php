@@ -78,10 +78,20 @@ $tugas = array_filter($labelTugas, fn($k) => !empty($badge[$k]), ARRAY_FILTER_US
   <?php endif; ?>
 </div>
 
-<h3 class="judul-ringkas" style="margin-top:22px">Menu yang bisa kamu kelola</h3>
-<div class="stat-row">
-  <?php foreach (akses_admin($admin) as $kunciMenu): if (!isset(MENU_PETUGAS[$kunciMenu])) continue; ?>
-    <a class="stat" style="text-decoration:none;color:inherit" href="/admin/<?= $kunciMenu ?>"><span>Buka menu</span><b style="font-size:1.15rem"><?= e(MENU_PETUGAS[$kunciMenu]) ?></b></a>
-  <?php endforeach; ?>
+<?php
+// 12z: bukan lagi daftar semua menu (sudah ada di samping), hanya pintasan pekerjaan yang paling sering
+$pintasan = array_filter([
+    ['berita', 'Tulis berita baru', '/admin/berita?aksi=tambah'],
+    ['agenda', 'Tambah agenda kegiatan', '/admin/agenda?aksi=tambah'],
+    ['umkm', 'Tambah produk UMKM', '/admin/umkm?aksi=tambah'],
+    ['galeri', 'Unggah foto galeri', '/admin/galeri?aksi=tambah'],
+    ['pengaturan', 'Ubah teks halaman', '/admin/pengaturan#teks-halaman'],
+], fn($p) => boleh($admin, $p[0]));
+if ($pintasan): ?>
+<h3 class="judul-ringkas" style="margin-top:22px">Pintasan</h3>
+<div class="pintasan-cms">
+  <?php foreach ($pintasan as [$k, $label, $url]): ?><a class="btn btn-ghost" href="<?= e($url) ?>"><?= e($label) ?></a><?php endforeach; ?>
+  <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">Lihat website</a>
 </div>
+<?php endif; ?>
 <?php require __DIR__ . '/../../inc/admin-footer.php'; ?>

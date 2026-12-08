@@ -38,3 +38,15 @@
     pesan.scrollIntoView({ block: 'center' });
   }, true);
 })();
+
+// 12z: tautan #privasi langsung membuka bagian privasi yang dilipat
+(function () {
+  const buka = () => {
+    if (!location.hash) return;
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    const d = t.matches('details') ? t : (t.querySelector(':scope > .wrap > details') || t.closest('details'));
+    if (d) d.open = true;
+  };
+  buka(); window.addEventListener('hashchange', buka);
+})();

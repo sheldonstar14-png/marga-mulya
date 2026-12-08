@@ -63,6 +63,10 @@ $rute = [
 
 // Fitur reservasi dihentikan (12s): alamat lama diarahkan ke keterangan datang rombongan di halaman Wisata
 // 12w: Cuaca dan Kerja kini bagian dari halaman lain (batas 10 halaman publik); alamat lama tetap jalan
+// 12z: aspirasi pindah dari Kontak ke Informasi desa; tautan lama (misalnya kode lacak di email) tetap jalan
+if ($depan === 'kontak' && (isset($_GET['adu']) || isset($_GET['papan']) || isset($_GET['kategori'])) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    redirect('/data-desa?' . http_build_query(['grup' => 'Aspirasi'] + array_intersect_key($_GET, array_flip(['adu', 'papan', 'kat', 'hal', 'kategori']))) . '#aspirasi');
+}
 if ($depan === 'cuaca') {
     redirect('/data-desa?grup=Cuaca#cuaca');
 }
