@@ -148,12 +148,12 @@ require __DIR__ . '/../inc/header.php';
 <?php endif; ?>
 <?php if (aktif('profil_prinsip')): ?>
 <section class="sec" aria-labelledby="judul-prinsip"><div class="wrap">
-  <div class="sec-head"><h2 id="judul-prinsip">Prinsip website desa ini</h2><p>Dibuat supaya teknologi membantu semua warga, bukan hanya yang sudah terbiasa dengan internet.</p></div>
+  <div class="sec-head"><h2 id="judul-prinsip">Prinsip website desa ini</h2><p>Dibuat agar teknologi membantu semua warga, bukan hanya yang sudah terbiasa dengan internet.</p></div>
   <div class="prinsip-grid">
     <article class="prinsip">
       <h3>Inovatif, tetap sederhana</h3>
-      <p>Surat online, asisten desa bermenu yang jawabannya disusun petugas, dan peta yang menyorot zona rob saat siaga cuaca. Semua nyaman dibuka dari HP.</p>
-      <a href="/data-desa?grup=Layanan+surat">Coba surat online</a>
+      <p>Surat online, asisten desa bermenu yang jawabannya disusun petugas, dan peta yang menyorot zona rob saat siaga cuaca. Semua nyaman dibuka dari ponsel.</p>
+      <a href="/data-desa?grup=Layanan+surat">Ajukan surat secara online</a>
     </article>
     <article class="prinsip">
       <h3>Tumbuh bersama</h3>

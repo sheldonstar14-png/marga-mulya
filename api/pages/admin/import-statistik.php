@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $kepala = array_map(fn($k) => strtolower(trim((string) $k)), fgetcsv($fh, 0, $pemisah) ?: []);
         $posisi = array_flip($kepala);
         if (!isset($posisi['kategori'], $posisi['label'], $posisi['nilai'], $posisi['satuan'])) {
-            $errorFile = 'Baris pertama file harus berisi judul kolom: kategori, label, nilai, satuan (urutan boleh ada). Unduh template di bawah supaya formatnya pas.';
+            $errorFile = 'Baris pertama file harus berisi judul kolom: kategori, label, nilai, satuan (urutan boleh ada). Unduh template di bawah agar formatnya pas.';
         } else {
             $pratinjau = [];
             $nomor = 1;
@@ -161,7 +161,7 @@ require __DIR__ . '/../../inc/admin-header.php';
         <a class="btn btn-dark btn-sm" href="/admin/import-statistik?unduh=titikkoma">Unduh untuk Excel (Indonesia)</a>
         <a class="btn btn-ghost btn-sm" href="/admin/import-statistik?unduh=koma">Unduh CSV biasa</a>
       </div>
-      <p class="hint">Kolom: <b>kategori</b>, <b>label</b>, <b>nilai</b>, <b>satuan</b>, <b>urutan</b>. Angka desimal boleh pakai koma (8,4). Kategori baru otomatis muncul di halaman Data Desa.</p>
+      <p class="hint">Kolom: <b>kategori</b>, <b>label</b>, <b>nilai</b>, <b>satuan</b>, <b>urutan</b>. Angka desimal boleh menggunakan koma (8,4). Kategori baru otomatis muncul di halaman Data Desa.</p>
     </div>
     <div class="panel">
       <h3>2. Unggah file</h3>
@@ -170,7 +170,7 @@ require __DIR__ . '/../../inc/admin-header.php';
         <div class="field"><label for="berkas">File CSV</label><input id="berkas" name="berkas" type="file" accept=".csv,text/csv" required></div>
         <button class="btn btn-main" type="submit">Lihat pratinjau</button>
       </form>
-      <p class="hint">Belum ada yang tersimpan sampai kamu menekan tombol Simpan di halaman pratinjau. Di Excel, pilih File &rarr; Save As &rarr; CSV.</p>
+      <p class="hint">Belum ada yang tersimpan sampai Anda menekan tombol Simpan di halaman pratinjau. Di Excel, pilih File &rarr; Save As &rarr; CSV.</p>
     </div>
   </div>
 <?php endif; ?>

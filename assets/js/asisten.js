@@ -59,7 +59,7 @@
       daftar.appendChild(b);
     });
     const wa = el('a', 'asisten-wa'); wa.href = d.wa; wa.target = '_blank'; wa.rel = 'noopener';
-    wa.appendChild(el('i', '', String(d.pilihan.length + 1))); wa.appendChild(el('span', '', 'Tidak ada di pilihan? Tanya petugas lewat WhatsApp'));
+    wa.appendChild(el('i', '', String(d.pilihan.length + 1))); wa.appendChild(el('span', '', 'Tidak ada di pilihan? Tanya petugas melalui WhatsApp'));
     daftar.appendChild(wa);
     isi.appendChild(daftar);
     isi.scrollTop = 0;
@@ -71,7 +71,7 @@
     fetch('/asisten?id=' + id)
       .then(r => r.json())
       .then(tampil)
-      .catch(() => { isi.innerHTML = ''; isi.appendChild(paragraf('Maaf, asisten belum bisa dimuat. Periksa koneksi internet, atau buka halaman Kontak.')); })
+      .catch(() => { isi.innerHTML = ''; isi.appendChild(paragraf('Maaf, asisten belum dapat dimuat. Periksa koneksi internet, atau buka halaman Kontak.')); })
       .finally(() => isi.removeAttribute('aria-busy'));
   }
 })();

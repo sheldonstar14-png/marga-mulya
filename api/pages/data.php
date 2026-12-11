@@ -102,7 +102,7 @@ if ($grup === 'Layanan surat' && $_SERVER['REQUEST_METHOD'] === 'POST' && ($_POS
         if (!empty($_POST['website'])) $errorSurat[] = 'Pengajuan tidak dapat diproses.';
         if (!$lay) $errorSurat[] = 'Pilih jenis surat dari daftar.';
         if (mb_strlen($isiSurat['nama']) < 2 || mb_strlen($isiSurat['nama']) > 150) $errorSurat[] = 'Isi nama sesuai KTP (2 sampai 150 huruf).';
-        if (strlen($wa) < 10 || strlen($wa) > 15) $errorSurat[] = 'Isi nomor WhatsApp 10 sampai 15 digit, supaya petugas bisa mengabari.';
+        if (strlen($wa) < 10 || strlen($wa) > 15) $errorSurat[] = 'Isi nomor WhatsApp 10 sampai 15 digit, agar petugas dapat memberi tahu.';
         if ($isiSurat['email'] !== '' && !filter_var($isiSurat['email'], FILTER_VALIDATE_EMAIL)) $errorSurat[] = 'Alamat email belum benar.';
         if (mb_strlen($isiSurat['keperluan']) < 5 || mb_strlen($isiSurat['keperluan']) > 255) $errorSurat[] = 'Tulis keperluan surat (5 sampai 255 huruf).';
         if (empty($_POST['setuju_data'])) $errorSurat[] = 'Centang persetujuan penggunaan data.';
@@ -186,17 +186,17 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
   <?php endif; ?>
   <section class="alur" id="alur" aria-labelledby="judul-alur">
     <h2 class="sub-judul" id="judul-alur">Alur pengajuan surat</h2>
-    <p class="muted" style="max-width:70ch">Cukup sekali datang ke kantor desa. Semua langkah di bawah bisa dilakukan dari HP, kecuali tanda tangan dan mengambil surat.</p>
+    <p class="muted" style="max-width:70ch">Cukup sekali datang ke kantor desa. Semua langkah di bawah dapat dilakukan dari ponsel, kecuali tanda tangan dan mengambil surat.</p>
     <ol class="alur-langkah">
-      <li><b>Pilih surat dan siapkan dokumen</b><span>Pilih keperluanmu di bawah, lalu centang dokumen yang sudah siap.</span></li>
-      <li><b>Isi form online</b><span>Nama, WhatsApp, dan keperluan. Tanpa unggah KTP atau KK. Kamu mendapat kode SRT-.</span></li>
+      <li><b>Pilih surat dan siapkan dokumen</b><span>Pilih keperluan Anda di bawah, lalu centang dokumen yang sudah siap.</span></li>
+      <li><b>Isi form online</b><span>Nama, WhatsApp, dan keperluan. Tanpa unggah KTP atau KK. Anda mendapat kode SRT-.</span></li>
       <li><b>Petugas menyiapkan surat</b><span>Biasanya 1 hari kerja. Kabar perkembangan dikirim ke WhatsApp atau email.</span></li>
       <li><b>Status "Siap diambil"</b><span>Datang di jam layanan membawa dokumen asli. Pindai QR antrean di meja layanan.</span></li>
-      <li><b>Tanda tangan dan selesai</b><span>Surat diserahkan. Beri penilaian supaya layanan desa makin baik.</span></li>
+      <li><b>Tanda tangan dan selesai</b><span>Surat diserahkan. Beri penilaian agar layanan desa makin baik.</span></li>
     </ol>
   </section>
-  <h2 class="sub-judul">Mau mengurus apa?</h2>
-  <p class="muted" style="max-width:70ch">Pilih keperluanmu untuk melihat dokumen yang harus dibawa. Centang yang sudah siap, supaya cukup sekali datang ke kantor desa. Tidak perlu mengunggah KTP atau KK di sini.</p>
+  <h2 class="sub-judul">Ingin mengurus apa?</h2>
+  <p class="muted" style="max-width:70ch">Pilih keperluan Anda untuk melihat dokumen yang harus dibawa. Centang yang sudah siap, agar cukup sekali datang ke kantor desa. Tidak perlu mengunggah KTP atau KK di sini.</p>
   <?php if (!$layanan): ?><p class="muted">Daftar layanan belum diisi.</p><?php else: ?>
   <div class="field" style="max-width:420px">
     <label for="pilih-layanan">Keperluan</label>
@@ -229,13 +229,13 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       </div>
     </article>
   <?php endforeach; ?>
-  <p class="hint">Syarat bisa berubah sesuai aturan terbaru. Kalau ragu, tanyakan dulu lewat WhatsApp desa.</p>
+  <p class="hint">Syarat dapat berubah sesuai aturan terbaru. Jika ragu, tanyakan terlebih dahulu melalui WhatsApp desa.</p>
   <?php endif; ?>
 
   <div class="split" id="surat" style="margin-top:28px">
     <form class="panel" method="post" action="/data-desa?grup=Layanan+surat#surat">
       <h3>Ajukan surat online</h3>
-      <p class="small muted">Petugas menyiapkan suratmu lebih dulu. Kamu tinggal datang membawa dokumen asli saat surat siap diambil. NIK dan foto KTP tidak diminta lewat website.</p>
+      <p class="small muted">Petugas menyiapkan surat Anda terlebih dahulu. Anda cukup datang membawa dokumen asli saat surat siap diambil. NIK dan foto KTP tidak diminta melalui website.</p>
       <input type="hidden" name="aksi" value="surat">
       <?php if ($errorSurat): ?><div class="alert alert-err" role="alert"><b>Pengajuan belum terkirim:</b><ul><?php foreach ($errorSurat as $er): ?><li><?= e($er) ?></li><?php endforeach; ?></ul></div><?php endif; ?>
       <div class="field"><label for="s-layanan">Jenis surat</label>
@@ -246,7 +246,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
         <div class="field"><label for="s-email">Email (opsional)</label><input id="s-email" name="email" type="email" value="<?= e($isiSurat['email']) ?>" maxlength="150"></div>
       </div>
       <div class="field"><label for="s-perlu">Untuk keperluan apa?</label><input id="s-perlu" name="keperluan" value="<?= e($isiSurat['keperluan']) ?>" maxlength="255" required placeholder="Contoh: melamar kerja, daftar sekolah"></div>
-      <label class="cek-setuju"><input type="checkbox" name="setuju_data" value="1" required> <span>Saya setuju nama dan kontak dipakai untuk mengurus surat ini, sesuai <a href="/kontak#privasi">kebijakan privasi</a>.</span></label>
+      <label class="cek-setuju"><input type="checkbox" name="setuju_data" value="1" required> <span>Saya setuju nama dan kontak digunakan untuk mengurus surat ini, sesuai <a href="/kontak#privasi">kebijakan privasi</a>.</span></label>
       <div class="hp" aria-hidden="true"><label for="website4">Jangan diisi</label><input id="website4" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-main" type="submit">Kirim pengajuan</button>
     </form>
@@ -283,13 +283,13 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       <h3>Antrean di kantor desa</h3>
       <?php if ($tiketAntre): $depan = (int) q1("SELECT COUNT(*) AS n FROM antrean WHERE tanggal = ? AND status = 'Menunggu' AND nomor < ?", [date('Y-m-d'), $tiketAntre['nomor']])['n']; ?>
         <div class="antre-tiket" role="status">
-          <span>Nomor antreanmu</span><b><?= sprintf('%03d', (int) $tiketAntre['nomor']) ?></b>
+          <span>Nomor antrean Anda</span><b><?= sprintf('%03d', (int) $tiketAntre['nomor']) ?></b>
           <small><?= e($tiketAntre['keperluan']) ?></small>
           <p style="margin:8px 0 0"><?= match ($tiketAntre['status']) {
-              'Menunggu' => $depan ? "Ada $depan orang di depanmu. Halaman ini diperbarui otomatis." : 'Kamu yang berikutnya. Bersiap di dekat meja layanan.',
-              'Dipanggil' => 'Giliranmu sekarang. Silakan ke meja layanan.',
+              'Menunggu' => $depan ? "Ada $depan orang di depan Anda. Halaman ini diperbarui otomatis." : 'Anda yang berikutnya. Bersiap di dekat meja layanan.',
+              'Dipanggil' => 'Giliran Anda sekarang. Silakan ke meja layanan.',
               'Selesai' => 'Layanan selesai. Terima kasih.',
-              default => 'Nomor ini dilewati. Ambil nomor baru kalau masih perlu dilayani.',
+              default => 'Nomor ini dilewati. Ambil nomor baru jika masih perlu dilayani.',
           } ?></p>
         </div>
       <?php elseif ($qrSah): ?>
@@ -304,7 +304,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
         </form>
       <?php else: ?>
         <?php if ($errorAntre): ?><div class="alert alert-err" role="alert"><?= e($errorAntre) ?></div><?php endif; ?>
-        <p class="small" style="margin:0">Datang ke kantor desa, lalu pindai QR di meja layanan untuk mengambil nomor antrean dari HP. Kamu bisa duduk menunggu tanpa berdiri di depan loket.</p>
+        <p class="small" style="margin:0">Datang ke kantor desa, lalu pindai QR di meja layanan untuk mengambil nomor antrean dari ponsel. Anda dapat duduk menunggu tanpa berdiri di depan loket.</p>
       <?php endif; ?>
     </div>
   </div>
@@ -330,7 +330,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       <div class="panel"><h3>Anggaran dan realisasi belanja <?= $tahun ?></h3>
       <?= grafik_html(['jenis' => 'bar', 'judul' => 'Anggaran dan realisasi belanja ' . $tahun, 'label' => array_column($belanjaG, 'uraian'),
           'seri' => [['nama' => 'Anggaran', 'data' => array_map(fn($p) => (float) $p['anggaran'], $belanjaG)], ['nama' => 'Realisasi', 'data' => array_map(fn($p) => (float) $p['realisasi'], $belanjaG)]],
-          'satuan' => 'Rp', 'mendatar' => true], 'APBDes ' . setting('nama_desa') . ' tahun ' . $tahun . ', diisi petugas desa lewat CMS') ?>
+          'satuan' => 'Rp', 'mendatar' => true], 'APBDes ' . setting('nama_desa') . ' tahun ' . $tahun . ', diisi petugas desa melalui CMS') ?>
       </div>
     <?php endif; ?>
     <div class="grid g2">
@@ -348,7 +348,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
         </div>
       <?php endforeach; ?>
     </div>
-    <p class="hint">Bagian batang yang berwarna biru tua menunjukkan anggaran yang sudah terpakai atau diterima; sisanya yang abu-abu muda belum terealisasi. Ada pertanyaan soal anggaran? Sampaikan lewat <a href="/data-desa?grup=Aspirasi#aspirasi">aspirasi warga</a>.</p>
+    <p class="hint">Bagian batang yang berwarna biru tua menunjukkan anggaran yang sudah terpakai atau diterima; sisanya yang abu-abu muda belum terealisasi. Ada pertanyaan soal anggaran? Sampaikan melalui <a href="/data-desa?grup=Aspirasi#aspirasi">aspirasi warga</a>.</p>
   <?php endif; ?>
 
 <?php elseif ($grup === 'Pembangunan'): ?>
@@ -356,7 +356,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
   <?php if ($proyek && aktif('tampil_grafik')): $proyekG = array_slice($proyek, 0, 10); ?>
     <div class="panel"><h3>Progres pekerjaan</h3>
     <?= grafik_html(['jenis' => 'bar', 'judul' => 'Progres pembangunan', 'label' => array_map(fn($p) => $p['nama'] . ' (' . $p['tahun'] . ')', $proyekG),
-        'seri' => [['nama' => 'Progres', 'data' => array_map(fn($p) => (int) $p['progres'], $proyekG)]], 'satuan' => '%', 'maks' => 100, 'mendatar' => true], 'Laporan pembangunan ' . setting('nama_desa') . ', diisi petugas desa lewat CMS') ?>
+        'seri' => [['nama' => 'Progres', 'data' => array_map(fn($p) => (int) $p['progres'], $proyekG)]], 'satuan' => '%', 'maks' => 100, 'mendatar' => true], 'Laporan pembangunan ' . setting('nama_desa') . ', diisi petugas desa melalui CMS') ?>
     </div>
   <?php endif; ?>
   <?php if ($proyek): ?>
@@ -388,70 +388,79 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
   </div>
 
 <?php elseif ($grup === 'Pantau bansos'): ?>
-  <h2 class="sub-judul">Pantau bantuan sosial</h2>
-  <p class="muted" style="max-width:70ch">Siapa pun bisa memantau apakah bantuan sudah tersalur. Warga juga bisa mengecek status dirinya, dan melaporkan kalau ada yang salah sasaran. Nama penerima di website selalu disamarkan; daftar lengkap ditempel di papan pengumuman kantor desa.</p>
-
-  <ol class="alur-langkah alur-bansos" aria-label="Alur bantuan sosial di desa">
-    <li><b>Usulan</b><span>Warga, RT, atau kader mengusulkan keluarga yang layak.</span></li>
-    <li><b>Musyawarah desa</b><span>Usulan dibahas terbuka dan dicocokkan dengan DTKS.</span></li>
-    <li><b>Penetapan</b><span>Daftar penerima diumumkan di papan kantor desa.</span></li>
-    <li><b>Penyaluran</b><span>Bantuan disalurkan per tahap dan dicatat di sini.</span></li>
-    <li><b>Pantau dan lapor</b><span>Siapa pun bisa memantau dan melaporkan salah sasaran.</span></li>
-  </ol>
+  <h2 class="sub-judul">Program bantuan sosial</h2>
+  <p class="muted" style="max-width:70ch">Pilih program untuk melihat penjelasan, syarat, dan cara mendaftar. Nama penerima selalu disamarkan.</p>
+  <details class="bansos-alur"><summary>Bagaimana penerima bantuan ditetapkan?</summary>
+    <ol class="alur-langkah alur-bansos" aria-label="Alur bantuan sosial di desa">
+      <li><b>Usulan</b><span>Warga, RT, atau kader mengusulkan keluarga yang layak.</span></li>
+      <li><b>Musyawarah desa</b><span>Usulan dibahas secara terbuka dan dicocokkan dengan DTKS.</span></li>
+      <li><b>Penetapan</b><span>Daftar penerima diumumkan di papan kantor desa.</span></li>
+      <li><b>Penyaluran</b><span>Bantuan disalurkan per tahap dan dicatat di halaman ini.</span></li>
+      <li><b>Pemantauan</b><span>Siapa pun dapat memantau dan melaporkan bantuan yang salah sasaran.</span></li>
+    </ol>
+  </details>
   <?php if ($katProgram): ?>
   <nav class="chips" aria-label="Jenis program bantuan">
     <a class="chip <?= $pilihKat === '' ? 'on' : '' ?>" href="/data-desa?grup=Pantau+bansos#program">Semua program</a>
     <?php foreach ($katProgram as $kp): ?><a class="chip <?= $pilihKat === $kp ? 'on' : '' ?>" href="/data-desa?grup=Pantau+bansos&amp;program=<?= urlencode($kp) ?>#program"><?= e($kp) ?></a><?php endforeach; ?>
   </nav>
   <?php endif; ?>
-  <div class="grid g2" style="margin-bottom:22px" id="program">
+  <div class="bansos-daftar" id="program">
     <?php foreach ($program as $b): $rb = ringkas_bansos($b); [$namaProg, $ilusProg] = pisah_ilustrasi($b['nama']); $ilusProg = $ilusProg || !empty($b['ilustrasi']); ?>
-      <article class="panel bansos-prog" id="program-<?= (int) $b['id'] ?>">
-        <div class="head-row" style="margin-bottom:8px"><span class="tag"><?= e($b['penyelenggara']) ?></span><?= tanda_ilustrasi($ilusProg) ?><?php if ($b['selesai']): ?><span class="status st-Selesai">Program selesai</span><?php endif; ?></div>
-        <h3 style="margin:0 0 4px"><?= e($namaProg) ?></h3>
-        <p class="small muted" style="margin:0 0 10px">Untuk: <?= e($b['sasaran']) ?></p>
-        <?php if (!empty($b['deskripsi'])): ?><p class="small" style="margin:0 0 10px"><?= e($b['deskripsi']) ?></p><?php endif; ?>
-        <?php if (!empty($b['manfaat'])): ?><p class="bansos-manfaat"><b>Manfaat:</b> <?= e($b['manfaat']) ?></p><?php endif; ?>
-        <?= sdg_lencana($b['sdg'] ?? null) ?>
-        <?php if ($rb['total'] > 0): ?>
-          <div class="bansos-angka">
-            <div><b><?= $rb['total'] ?></b><span>penerima terdaftar<?= (int) $b['kuota'] ? ' dari kuota ' . (int) $b['kuota'] : '' ?></span></div>
-            <?php $jalan = max(array_keys(array_filter($rb['tahap'])) ?: [1]); ?>
-            <div><b><?= persen_id((float) $rb['tahap'][$jalan], (float) $rb['total']) ?>%</b><span>tersalur di tahap <?= $jalan ?> dari <?= count($rb['tahap']) ?></span></div>
-          </div>
-          <?php foreach ($rb['tahap'] as $t => $n): $pr = persen((float) $n, (float) $rb['total']); ?>
-            <div class="anggaran-row">
-              <div class="anggaran-atas"><span>Tahap <?= $t ?></span><b><?= $n ?> dari <?= $rb['total'] ?> tersalur</b></div>
-              <div class="bar-track" role="img" aria-label="Tahap <?= $t ?> tersalur <?= str_replace('.', ',', (string) $pr) ?> persen"><div class="bar-fill" style="width:<?= $pr ?>%"></div></div>
+      <details class="bansos-baris" id="program-<?= (int) $b['id'] ?>">
+        <summary>
+          <span class="bb-kepala">
+            <span class="bb-tag"><?= e($b['kategori'] ?: 'Bantuan') ?></span>
+            <b><?= e($namaProg) ?></b><?= tanda_ilustrasi($ilusProg) ?><?php if ($b['selesai']): ?> <span class="status st-Selesai">Selesai</span><?php endif; ?>
+          </span>
+          <span class="bb-untuk">Untuk: <?= e($b['sasaran']) ?></span>
+          <svg class="bb-panah" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="bb-isi">
+          <?php if (!empty($b['deskripsi'])): ?><p><?= e($b['deskripsi']) ?></p><?php endif; ?>
+          <dl class="bb-info">
+            <?php if (!empty($b['manfaat'])): ?><div><dt>Manfaat</dt><dd><?= e($b['manfaat']) ?></dd></div><?php endif; ?>
+            <div><dt>Penyelenggara</dt><dd><?= e($b['penyelenggara']) ?></dd></div>
+            <?php if (!empty($b['jadwal'])): ?><div><dt>Jadwal</dt><dd><?= e($b['jadwal']) ?></dd></div><?php endif; ?>
+            <?php if (!empty($b['cara_daftar'])): ?><div><dt>Cara mendaftar</dt><dd><?= e($b['cara_daftar']) ?></dd></div><?php endif; ?>
+          </dl>
+          <?php $syaratB = per_baris($b['syarat']); if ($syaratB): ?>
+            <p class="bb-sub">Syarat</p>
+            <ul class="bb-syarat"><?php foreach ($syaratB as $x): ?><li><?= e($x) ?></li><?php endforeach; ?></ul>
+          <?php endif; ?>
+          <?php if ($rb['total'] > 0): $jalan = max(array_keys(array_filter($rb['tahap'])) ?: [1]); ?>
+            <p class="bb-sub">Penyaluran</p>
+            <div class="bansos-angka">
+              <div><b><?= $rb['total'] ?></b><span>penerima terdaftar<?= (int) $b['kuota'] ? ' dari kuota ' . (int) $b['kuota'] : '' ?></span></div>
+              <div><b><?= persen_id((float) $rb['tahap'][$jalan], (float) $rb['total']) ?>%</b><span>tersalur pada tahap <?= $jalan ?> dari <?= count($rb['tahap']) ?></span></div>
             </div>
-          <?php endforeach; ?>
-          <p class="small" style="margin:12px 0 4px"><b>Penerima per RT</b></p>
-          <div class="rt-chips"><?php foreach ($rb['per_rt'] as $r): ?><span>RT <?= e($r['rt']) ?>: <b><?= (int) $r['n'] ?></b></span><?php endforeach; ?></div>
-        <?php elseif (!empty($b['tautan'])): ?>
-          <p class="small muted">Daftar penerima program ini ditetapkan pemerintah pusat. Cek kepesertaan lewat situs resminya.</p>
-        <?php else: ?>
-          <p class="small muted">Daftar penerima belum diumumkan.</p>
-        <?php endif; ?>
-        <?php if (!empty($b['tautan'])): ?><p style="margin:8px 0 0"><a class="small" href="<?= e($b['tautan']) ?>" target="_blank" rel="noopener">Cek di situs resmi (<?= e(parse_url($b['tautan'], PHP_URL_HOST)) ?>)</a></p><?php endif; ?>
-        <details class="bansos-detail"><summary>Syarat, jadwal, dan cara daftar</summary>
-          <ul class="small" style="margin:8px 0;padding-left:18px"><?php foreach (per_baris($b['syarat']) as $x): ?><li><?= e($x) ?></li><?php endforeach; ?></ul>
-          <p class="small" style="margin:0 0 6px"><b>Jadwal:</b> <?= e($b['jadwal']) ?></p>
-          <p class="small" style="margin:0"><b>Cara daftar:</b> <?= e($b['cara_daftar']) ?></p>
-        </details>
-      </article>
+            <?php foreach ($rb['tahap'] as $t => $n): $pr = persen((float) $n, (float) $rb['total']); ?>
+              <div class="anggaran-row">
+                <div class="anggaran-atas"><span>Tahap <?= $t ?></span><b><?= $n ?> dari <?= $rb['total'] ?> tersalur</b></div>
+                <div class="bar-track" role="img" aria-label="Tahap <?= $t ?> tersalur <?= str_replace('.', ',', (string) $pr) ?> persen"><div class="bar-fill" style="width:<?= $pr ?>%"></div></div>
+              </div>
+            <?php endforeach; ?>
+            <div class="rt-chips" style="margin-top:10px"><?php foreach ($rb['per_rt'] as $r): ?><span>RT <?= e($r['rt']) ?>: <b><?= (int) $r['n'] ?></b></span><?php endforeach; ?></div>
+          <?php elseif (!empty($b['tautan'])): ?>
+            <p class="small muted">Daftar penerima program ini ditetapkan oleh pemerintah pusat.</p>
+          <?php endif; ?>
+          <?php if (!empty($b['tautan'])): ?><p style="margin:10px 0 0"><a class="btn btn-ghost btn-sm" href="<?= e($b['tautan']) ?>" target="_blank" rel="noopener">Periksa kepesertaan di situs resmi</a></p><?php endif; ?>
+          <?= sdg_lencana($b['sdg'] ?? null) ?>
+        </div>
+      </details>
     <?php endforeach; ?>
     <?php if (!$program): ?><p class="muted">Belum ada program bantuan yang dibuka.</p><?php endif; ?>
   </div>
 
   <div class="split" id="cek-bansos">
     <div class="panel">
-      <h3>Cek status penerima</h3>
+      <h3>Periksa status penerima</h3>
       <p class="small muted">Tulis nama lengkap sesuai KTP dan pilih RT. Tidak perlu NIK.</p>
       <form method="get" action="/data-desa#cek-bansos" class="grid" style="grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:end">
         <input type="hidden" name="grup" value="Pantau bansos">
         <div><label for="cb-nama">Nama lengkap</label><input id="cb-nama" name="nama" value="<?= e($cekNama) ?>" maxlength="150" autocomplete="name" required></div>
         <div><label for="cb-rt">RT</label><input id="cb-rt" name="rt" value="<?= e($cekRt) ?>" inputmode="numeric" maxlength="3" placeholder="03" required></div>
-        <button class="btn btn-dark" type="submit" style="grid-column:1/-1">Cek status</button>
+        <button class="btn btn-dark" type="submit" style="grid-column:1/-1">Periksa status</button>
       </form>
       <?php if ($hasilCek === 'kurang'): ?>
         <div class="alert alert-err" role="alert" style="margin-top:14px">Isi nama lengkap (minimal 3 huruf) dan nomor RT.</div>
@@ -465,17 +474,17 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
           </div>
         <?php endforeach; ?>
       <?php elseif (is_array($hasilCek)): ?>
-        <div class="alert alert-err" role="status" style="margin-top:14px">Nama itu tidak ada di daftar penerima RT <?= e($cekRt) ?>. Periksa ejaannya. Kalau keluargamu merasa layak, ajukan usulan di samping.</div>
+        <div class="alert alert-err" role="status" style="margin-top:14px">Nama itu tidak ada di daftar penerima RT <?= e($cekRt) ?>. Periksa ejaannya. Jika keluarga Anda merasa layak, ajukan usulan di samping.</div>
       <?php endif; ?>
     </div>
     <div class="panel">
       <h3>Ada yang salah sasaran?</h3>
-      <p class="small">Penerima bantuan ditetapkan lewat musyawarah desa. Warga berhak memberi masukan kalau ada yang tidak layak menerima, atau keluarga yang layak tapi belum terdaftar.</p>
+      <p class="small">Penerima bantuan ditetapkan melalui musyawarah desa. Warga berhak memberi masukan jika ada yang tidak layak menerima, atau keluarga yang layak tapi belum terdaftar.</p>
       <div class="actions" style="flex-direction:column;align-items:stretch">
         <a class="btn btn-main" href="/data-desa?grup=Aspirasi&amp;kategori=Bansos#aspirasi">Laporkan salah sasaran</a>
         <a class="btn btn-ghost" href="/data-desa?grup=Aspirasi&amp;kategori=Bansos#aspirasi">Usulkan keluarga yang layak</a>
       </div>
-      <p class="hint">Laporan boleh dikirim tanpa nama. Kamu mendapat kode ADU- untuk melacak tindak lanjutnya.</p>
+      <p class="hint">Laporan boleh dikirim tanpa nama. Anda mendapat kode ADU- untuk melacak tindak lanjutnya.</p>
     </div>
   </div>
 
@@ -483,7 +492,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
   <?php if ($grup === 'Kesehatan' && !empty($posyandu)): ?>
     <div class="panel posyandu-box" style="margin-bottom:16px">
       <h3>Jadwal posyandu terdekat</h3>
-      <p class="small muted" style="margin-top:0">Simpan ke kalender HP supaya tidak lupa membawa balita menimbang dan imunisasi.</p>
+      <p class="small muted" style="margin-top:0">Simpan ke kalender ponsel agar tidak lupa membawa balita menimbang dan imunisasi.</p>
       <?php foreach ($posyandu as $a): ?>
         <div class="posyandu-baris">
           <div><?php [$jdlPos, $ilusPos] = pisah_ilustrasi($a['judul']); ?><b><?= e($jdlPos) ?></b> <?= tanda_ilustrasi($ilusPos) ?><br><span class="small muted"><?= tgl($a['tanggal'], 'hari') ?>, <?= e($a['jam']) ?>, <?= e($a['tempat']) ?></span></div>
@@ -505,7 +514,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
   <div class="catatan-data">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
     <div><p style="margin:0 0 8px"><?= e(setting('catatan_data')) ?></p>
-    <a class="unduh" href="/unduh-data" download>Unduh semua data statistik (CSV, bisa dibuka di Excel)</a>
+    <a class="unduh" href="/unduh-data" download>Unduh semua data statistik (CSV, dapat dibuka di Excel)</a>
     <?= tautan_referensi() ?></div>
   </div>
 <?php endif; ?>

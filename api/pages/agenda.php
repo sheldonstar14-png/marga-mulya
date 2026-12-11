@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aksi'] ?? '') === 'relawan
     $ag = q1('SELECT a.*, (SELECT COUNT(*) FROM relawan r WHERE r.agenda_id = a.id) AS ikut FROM agenda a WHERE a.id = ? AND a.relawan_kuota > 0 AND a.tanggal >= ?', [(int) $isiRelawan['agenda'], date('Y-m-d')]);
     $waR = preg_replace('/\D/', '', $isiRelawan['wa']);
     if (!empty($_POST['website']) || !$ag) $errorRelawan[] = 'Pendaftaran untuk kegiatan ini sudah ditutup.';
-    elseif ((int) $ag['ikut'] >= (int) $ag['relawan_kuota']) $errorRelawan[] = 'Kuota relawan sudah penuh. Terima kasih atas niat baiknya, kamu tetap boleh datang membantu.';
+    elseif ((int) $ag['ikut'] >= (int) $ag['relawan_kuota']) $errorRelawan[] = 'Kuota relawan sudah penuh. Terima kasih atas niat baiknya, Anda tetap boleh datang membantu.';
     if (mb_strlen($isiRelawan['nama']) < 2 || mb_strlen($isiRelawan['nama']) > 60) $errorRelawan[] = 'Isi nama 2 sampai 60 huruf (boleh nama kelompok).';
     if (!preg_match('/^(0|62)8\d{7,11}$/', $waR)) $errorRelawan[] = 'Nomor WhatsApp belum benar. Contoh: 081234567890.';
     if (mb_strlen($isiRelawan['asal']) > 60) $errorRelawan[] = 'Asal maksimal 60 huruf.';
@@ -81,7 +81,7 @@ require __DIR__ . '/../inc/header.php';
   <div class="kolom-agenda">
     <h2>Agenda kegiatan</h2>
     <details class="cara-baca" style="margin-bottom:14px"><summary>Cara ikut jadi relawan</summary>
-      <ol class="small" style="margin:8px 0 0;padding-left:1.2em"><li>Pilih kegiatan yang punya tombol <b>Saya ikut</b>.</li><li>Isi nama dan WhatsApp, pilih bantuan yang bisa kamu berikan.</li><li>Panitia mengabari lewat WhatsApp sehari sebelum kegiatan. Simpan jadwalnya ke kalender HP.</li><li>Datang tepat waktu dengan perlengkapan yang disebutkan. Pengunjung dari luar desa juga boleh ikut.</li></ol>
+      <ol class="small" style="margin:8px 0 0;padding-left:1.2em"><li>Pilih kegiatan yang punya tombol <b>Saya ikut</b>.</li><li>Isi nama dan WhatsApp, pilih bantuan yang dapat Anda berikan.</li><li>Panitia memberi tahu melalui WhatsApp sehari sebelum kegiatan. Simpan jadwalnya ke kalender ponsel.</li><li>Datang tepat waktu dengan perlengkapan yang disebutkan. Pengunjung dari luar desa juga boleh ikut.</li></ol>
     </details>
     <div class="agd-daftar">
       <?php $hariPendek = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']; foreach ($agenda as $a): [$jdlAg, $ilusAg] = pisah_ilustrasi($a['judul']); $tA = strtotime($a['tanggal']); ?>
@@ -95,7 +95,7 @@ require __DIR__ . '/../inc/header.php';
               <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg><?= e($a['tempat']) ?></li>
             </ul>
             <p class="agd-teks"><?= e($a['isi']) ?></p>
-            <p class="agd-aksi"><a href="/agenda?ics=<?= (int) $a['id'] ?>">Tambah ke kalender HP</a><?= tanda_ilustrasi($ilusAg) ?></p>
+            <p class="agd-aksi"><a href="/agenda?ics=<?= (int) $a['id'] ?>">Tambah ke kalender ponsel</a><?= tanda_ilustrasi($ilusAg) ?></p>
             <?php if ((int) $a['relawan_kuota'] > 0):
               $kuotaR = (int) $a['relawan_kuota']; $ikutR = (int) $a['ikut']; $penuh = $ikutR >= $kuotaR;
               $formIni = (int) $isiRelawan['agenda'] === (int) $a['id']; ?>
@@ -104,9 +104,9 @@ require __DIR__ . '/../inc/header.php';
                 <?php if (!empty($a['perlengkapan'])): ?><p class="small" style="margin:4px 0 8px"><b>Bawa:</b> <?= e($a['perlengkapan']) ?></p><?php endif; ?>
                 <div class="bar-track" role="img" aria-label="<?= $ikutR ?> dari <?= $kuotaR ?> relawan"><div class="bar-fill" style="width:<?= min(100, round($ikutR / $kuotaR * 100)) ?>%"></div></div>
                 <?php if ($ikutBaru === (int) $a['id']): ?>
-                  <div class="alert alert-ok" role="status" style="margin:10px 0 0">Terima kasih sudah ikut! Panitia akan mengabari lewat WhatsApp sehari sebelum kegiatan. Jangan lupa <a href="/agenda?ics=<?= (int) $a['id'] ?>">simpan ke kalender HP</a>.</div>
+                  <div class="alert alert-ok" role="status" style="margin:10px 0 0">Terima kasih sudah ikut! Panitia akan memberi tahu melalui WhatsApp sehari sebelum kegiatan. Jangan lupa <a href="/agenda?ics=<?= (int) $a['id'] ?>">simpan ke kalender ponsel</a>.</div>
                 <?php elseif ($penuh): ?>
-                  <p class="small muted" style="margin:8px 0 0">Kuota relawan sudah penuh. Kamu tetap boleh datang membantu.</p>
+                  <p class="small muted" style="margin:8px 0 0">Kuota relawan sudah penuh. Anda tetap boleh datang membantu.</p>
                 <?php else: ?>
                   <details class="relawan-form" <?= $formIni && $errorRelawan ? 'open' : '' ?>>
                     <summary class="btn btn-main btn-sm">Saya ikut</summary>
@@ -118,10 +118,10 @@ require __DIR__ . '/../inc/header.php';
                         <div class="field"><label for="rn-<?= (int) $a['id'] ?>">Nama atau nama kelompok</label><input id="rn-<?= (int) $a['id'] ?>" name="nama" required maxlength="60" value="<?= $formIni ? e($isiRelawan['nama']) : '' ?>" autocomplete="name"></div>
                         <div class="field"><label for="rw-<?= (int) $a['id'] ?>">Nomor WhatsApp</label><input id="rw-<?= (int) $a['id'] ?>" name="wa" required inputmode="tel" maxlength="20" placeholder="0812..." value="<?= $formIni ? e($isiRelawan['wa']) : '' ?>" autocomplete="tel"></div>
                       </div>
-                      <div class="field"><label for="rp-<?= (int) $a['id'] ?>">Bisa membantu sebagai (opsional)</label><select id="rp-<?= (int) $a['id'] ?>" name="peran"><option value="">Apa saja yang dibutuhkan</option><?php foreach ($PERAN_RELAWAN as $pr): ?><option <?= $formIni && $isiRelawan['peran'] === $pr ? 'selected' : '' ?>><?= e($pr) ?></option><?php endforeach; ?></select></div>
+                      <div class="field"><label for="rp-<?= (int) $a['id'] ?>">Dapat membantu sebagai (opsional)</label><select id="rp-<?= (int) $a['id'] ?>" name="peran"><option value="">Apa saja yang dibutuhkan</option><?php foreach ($PERAN_RELAWAN as $pr): ?><option <?= $formIni && $isiRelawan['peran'] === $pr ? 'selected' : '' ?>><?= e($pr) ?></option><?php endforeach; ?></select></div>
                       <div class="field"><label for="ra-<?= (int) $a['id'] ?>">Asal (opsional)</label><input id="ra-<?= (int) $a['id'] ?>" name="asal" maxlength="60" placeholder="Contoh: RT 03, Karang Taruna, atau pengunjung" value="<?= $formIni ? e($isiRelawan['asal']) : '' ?>"></div>
                       <button class="btn btn-dark btn-sm" type="submit">Daftar jadi relawan</button>
-                      <p class="small muted" style="margin:8px 0 0">Nomor hanya dipakai panitia untuk mengabari kegiatan ini, lalu dihapus 30 hari setelah kegiatan.</p>
+                      <p class="small muted" style="margin:8px 0 0">Nomor hanya digunakan panitia untuk memberi tahu kegiatan ini, lalu dihapus 30 hari setelah kegiatan.</p>
                     </form>
                   </details>
                 <?php endif; ?>
@@ -152,7 +152,7 @@ require __DIR__ . '/../inc/header.php';
             <?php if (count($paragraf) > 1): ?>
               <details class="berita-lanjut"><summary>Baca selengkapnya<span class="sr-only">: <?= e($jdlB) ?></span></summary>
                 <?php foreach (array_slice($paragraf, 1) as $pr): ?><?= $pr ?><?php endforeach; ?>
-                <p class="small"><a href="<?= e(wa_link('', $jdlB . ' - ' . url_dasar() . '/agenda#berita-' . (int) $b['id'])) ?>" target="_blank" rel="noopener">Bagikan lewat WhatsApp</a></p>
+                <p class="small"><a href="<?= e(wa_link('', $jdlB . ' - ' . url_dasar() . '/agenda#berita-' . (int) $b['id'])) ?>" target="_blank" rel="noopener">Bagikan melalui WhatsApp</a></p>
               </details>
             <?php endif; ?>
           </div>

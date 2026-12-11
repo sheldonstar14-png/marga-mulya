@@ -11,7 +11,7 @@
 
 // Dua isian sumber foto, dipakai di semua menu yang punya foto. Tampil otomatis di "Sumber dan kredit foto".
 $fieldSumber = [
-    ['foto_ilustrasi', 'Tandai foto ini sebagai "Foto ilustrasi" (bukan foto asli desa). Lepas centang kalau ini foto asli Marga Mulya', 'check', []],
+    ['foto_ilustrasi', 'Tandai foto ini sebagai "Foto ilustrasi" (bukan foto asli desa). Lepas centang jika ini foto asli Marga Mulya', 'check', []],
     ['sumber_foto', 'Sumber foto (siapa pemotret atau dari mana fotonya)', 'text', ['maks' => 150, 'contoh' => 'Dokumentasi tim, Pinterest akun @nama, atau izin Pak Udin']],
     ['sumber_url', 'Link sumber foto (opsional)', 'text', ['maks' => 500, 'contoh' => 'https://pin.it/...']],
 ];
@@ -33,21 +33,21 @@ $CRUD = [
         'field' => [
             ['nama', 'Nama destinasi', 'text', ['wajib' => true, 'maks' => 150]],
             ['jenis', 'Jenis', 'select', ['pilihan' => ['Alam', 'Budaya', 'Agrowisata', 'Edukasi', 'Kuliner', 'Religi'], 'bisaTambah' => true]],
-            ['harga', 'Harga tiket per orang (Rp). Isi 0 kalau gratis', 'number', ['min' => 0]],
+            ['harga', 'Harga tiket per orang (Rp). Isi 0 jika gratis', 'number', ['min' => 0]],
             ['jam_buka', 'Jam buka', 'text', ['wajib' => true, 'maks' => 60, 'contoh' => '08.00 sampai 16.00']],
             ['waktu_terbaik', 'Waktu terbaik berkunjung (opsional)', 'text', ['maks' => 255, 'contoh' => 'Pagi 06.00 sampai 09.00 saat air surut']],
             ['ringkas', 'Ringkasan (tampil di kartu)', 'text', ['wajib' => true, 'maks' => 255]],
             ['deskripsi', 'Deskripsi lengkap', 'textarea', ['wajib' => true]],
             ['fasilitas', 'Fasilitas (pisahkan dengan koma)', 'text', ['maks' => 255, 'contoh' => 'Parkir, Toilet, Warung']],
             ['tips', 'Tips untuk pengunjung', 'text', ['maks' => 255]],
-            ['kode_etik', 'Kode etik khusus destinasi ini (satu baris satu aturan, opsional)', 'textarea', ['contoh' => 'Dilarang memakai sabun di kolam']],
+            ['kode_etik', 'Kode etik khusus destinasi ini (satu baris satu aturan, opsional)', 'textarea', ['contoh' => 'Dilarang menggunakan sabun di kolam']],
             ['peta', 'Lokasi (klik peta)', 'peta', []],
             ['tingkat_jalur', 'Tingkat kesulitan jalur', 'select', ['pilihan' => ['Mudah', 'Sedang', 'Menantang']]],
             ['ramah_lansia', 'Ramah lansia dan ibu hamil', 'check', []],
-            ['ramah_kursi_roda', 'Bisa dicapai kursi roda', 'check', []],
+            ['ramah_kursi_roda', 'Dapat dicapai kursi roda', 'check', []],
             ['ada_toilet', 'Ada toilet', 'check', []],
             ['catatan_akses', 'Catatan aksesibilitas (jalur, tangga, jarak dari parkir)', 'text', ['maks' => 255]],
-            ['gmaps_ulasan', 'Link ulasan Google Maps (opsional, kalau destinasi sudah terdaftar di Google Maps)', 'text', ['maks' => 255, 'contoh' => 'https://g.page/r/.../review']],
+            ['gmaps_ulasan', 'Link ulasan Google Maps (opsional, jika destinasi sudah terdaftar di Google Maps)', 'text', ['maks' => 255, 'contoh' => 'https://g.page/r/.../review']],
             ['foto', 'Foto utama', 'foto', []],
             ...$fieldSumber,
             ['saat_hujan', 'Tetap nyaman saat hujan (kegiatan di dalam ruangan). Disarankan otomatis saat prakiraan hujan', 'check', []],
@@ -68,7 +68,7 @@ $CRUD = [
         'cekSimpan' => fn(array $data, ?int $id, array $admin) => ($data['gmaps_ulasan'] ?? '') !== '' && !str_starts_with($data['gmaps_ulasan'], 'https://')
             ? 'Link ulasan Google Maps harus diawali https://.' : $cekLink($data),
         'cekHapus' => fn(array $baris, array $admin) => q1('SELECT id FROM reservasi WHERE wisata_id = ?', [$baris['id']])
-            ? 'Destinasi ini sudah punya data reservasi, jadi tidak bisa dihapus. Hilangkan centang "Tampilkan di website" lewat Edit untuk menyembunyikannya.'
+            ? 'Destinasi ini sudah punya data reservasi, jadi tidak dapat dihapus. Hilangkan centang "Tampilkan di website" melalui Edit untuk menyembunyikannya.'
             : null,
     ],
 
@@ -119,7 +119,7 @@ $CRUD = [
 
     'ulasanumkm' => [
         'judul' => 'Ulasan UMKM', 'satu' => 'ulasan', 'tabel' => 'ulasan_umkm', 'urut' => 'tampil, id DESC',
-        'catatan' => 'Ulasan dari pembeli produk UMKM. Ulasan baru belum tampil sampai dicentang "Tampilkan". Periksa apakah isinya wajar, tidak kasar, dan tidak berisi nomor HP atau alamat.',
+        'catatan' => 'Ulasan dari pembeli produk UMKM. Ulasan baru belum tampil sampai dicentang "Tampilkan". Periksa apakah isinya wajar, tidak kasar, dan tidak berisi nomor ponsel atau alamat.',
         'kolom' => ['usaha' => 'Usaha', 'nama' => 'Nama', 'bintang' => 'Bintang', 'komentar' => 'Ulasan', 'tampil' => 'Tampil'],
         'format' => ['tampil' => 'yatidak'],
         'field' => [
@@ -133,7 +133,7 @@ $CRUD = [
 
     'agenda' => [
         'judul' => 'Kelola agenda', 'satu' => 'agenda', 'tabel' => 'agenda', 'urut' => 'tanggal DESC',
-        'catatan' => 'Isi "Butuh relawan" dengan angka lebih dari 0 kalau kegiatan ini mengajak warga atau pengunjung ikut gotong royong. Tombol "Saya ikut" lalu muncul di halaman Agenda dan beranda.',
+        'catatan' => 'Isi "Butuh relawan" dengan angka lebih dari 0 jika kegiatan ini mengajak warga atau pengunjung ikut gotong royong. Tombol "Saya ikut" lalu muncul di halaman Agenda dan beranda.',
         'kolom' => ['tanggal' => 'Tanggal', 'judul' => 'Kegiatan', 'tempat' => 'Tempat', 'relawan_kuota' => 'Butuh relawan'],
         'format' => ['tanggal' => 'tanggal'],
         'field' => [
@@ -142,7 +142,7 @@ $CRUD = [
             ['jam', 'Jam', 'text', ['wajib' => true, 'maks' => 60, 'contoh' => '08.00 sampai 11.00']],
             ['tempat', 'Tempat', 'text', ['wajib' => true, 'maks' => 150]],
             ['isi', 'Keterangan', 'textarea', ['wajib' => true]],
-            ['relawan_kuota', 'Butuh relawan (orang). Isi 0 kalau tidak membuka pendaftaran relawan', 'number', ['min' => 0, 'max' => 1000]],
+            ['relawan_kuota', 'Butuh relawan (orang). Isi 0 jika tidak membuka pendaftaran relawan', 'number', ['min' => 0, 'max' => 1000]],
             ['perlengkapan', 'Yang perlu dibawa relawan (opsional)', 'text', ['maks' => 255, 'contoh' => 'Sepatu bot, topi, botol minum']],
         ],
         'baru' => ['relawan_kuota' => 0],
@@ -151,7 +151,7 @@ $CRUD = [
 
     'kreditfoto' => [
         'judul' => 'Sumber & kredit foto', 'satu' => 'sumber', 'tabel' => 'kredit_foto', 'urut' => 'urutan, id',
-        'catatan' => 'Daftar ini tampil saat pengunjung menekan "Sumber dan kredit" di bagian bawah website. Isi untuk setiap foto atau data yang bukan milik desa, supaya pemiliknya tercantum dengan jelas.',
+        'catatan' => 'Daftar ini tampil saat pengunjung menekan "Sumber dan kredit" di bagian bawah website. Isi untuk setiap foto atau data yang bukan milik desa, agar pemiliknya tercantum dengan jelas.',
         'kolom' => ['judul' => 'Judul', 'pembuat' => 'Pembuat', 'lisensi' => 'Lisensi', 'urutan' => 'Urutan'],
         'field' => [
             ['judul', 'Judul foto atau aset', 'text', ['wajib' => true, 'maks' => 150, 'contoh' => 'Perahu nelayan di Pantai Pasir Putih']],
@@ -178,12 +178,12 @@ $CRUD = [
 
     'relawan' => [
         'judul' => 'Relawan gotong royong', 'satu' => 'relawan', 'tabel' => 'relawan', 'urut' => 'agenda_id DESC, id',
-        'catatan' => 'Warga dan pengunjung yang mendaftar lewat tombol "Saya ikut" di halaman Agenda. Hubungi lewat WhatsApp sehari sebelum kegiatan. Data dihapus otomatis 30 hari setelah kegiatan lewat.',
+        'catatan' => 'Warga dan pengunjung yang mendaftar melalui tombol "Saya ikut" di halaman Agenda. Hubungi melalui WhatsApp sehari sebelum kegiatan. Data dihapus otomatis 30 hari setelah kegiatan berlalu.',
         'saring' => 'agenda_judul', 'saringTurun' => false,
-        'kolom' => ['agenda_judul' => 'Kegiatan', 'nama' => 'Nama', 'peran' => 'Bisa bantu', 'asal' => 'Asal', 'wa' => 'WhatsApp'],
+        'kolom' => ['agenda_judul' => 'Kegiatan', 'nama' => 'Nama', 'peran' => 'Dapat membantu', 'asal' => 'Asal', 'wa' => 'WhatsApp'],
         'field' => [
             ['nama', 'Nama', 'text', ['wajib' => true, 'maks' => 60]],
-            ['peran', 'Bisa membantu sebagai', 'text', ['maks' => 60]],
+            ['peran', 'Dapat membantu sebagai', 'text', ['maks' => 60]],
             ['asal', 'Asal (RT, kelompok, atau pengunjung)', 'text', ['maks' => 60]],
             ['wa', 'Nomor WhatsApp', 'text', ['wajib' => true, 'maks' => 20]],
         ],
@@ -244,7 +244,7 @@ $CRUD = [
         'field' => [
             ['jabatan', 'Jabatan', 'text', ['wajib' => true, 'maks' => 100]],
             ['nama', 'Nama lengkap', 'text', ['wajib' => true, 'maks' => 150]],
-            ['foto', 'Foto (opsional). Kosongkan untuk memakai inisial nama', 'foto', []],
+            ['foto', 'Foto (opsional). Kosongkan untuk menggunakan inisial nama', 'foto', []],
             ['foto_ilustrasi', 'Tandai foto ini sebagai "Foto ilustrasi"', 'check', []],
             ['urutan', 'Urutan tampil', 'number', ['min' => 0]],
         ],
@@ -253,7 +253,7 @@ $CRUD = [
 
     'akun' => [
         'judul' => 'Akun admin', 'satu' => 'akun', 'tabel' => 'admin', 'urut' => 'id',
-        'catatan' => 'Super admin bisa membuka semua menu. Petugas hanya bisa membuka menu yang dicentang, jadi setiap orang cukup melihat data yang ia perlukan. Kata sandi disimpan terenkripsi.',
+        'catatan' => 'Super admin dapat membuka semua menu. Petugas hanya dapat membuka menu yang dicentang, jadi setiap orang cukup melihat data yang ia perlukan. Kata sandi disimpan terenkripsi.',
         'kolom' => ['nama' => 'Nama', 'username' => 'Nama pengguna', 'peran' => 'Peran', 'akses' => 'Akses'],
         'format' => ['akses' => 'akses'],
         'field' => [
@@ -272,11 +272,11 @@ $CRUD = [
                 && (int) q1("SELECT COUNT(*) AS n FROM admin WHERE peran = 'Super admin'")['n'] <= 1) return 'Harus ada minimal satu Super admin.';
             if (!preg_match('/^[a-z0-9_.]{3,50}$/', $data['username'])) return 'Nama pengguna 3 sampai 50 karakter, hanya huruf kecil, angka, titik, atau garis bawah.';
             $sama = q1('SELECT id FROM admin WHERE username = ?', [$data['username']]);
-            if ($sama && (int) $sama['id'] !== $id) return 'Nama pengguna sudah dipakai akun lain.';
+            if ($sama && (int) $sama['id'] !== $id) return 'Nama pengguna sudah digunakan akun lain.';
             return null;
         },
         'cekHapus' => function (array $baris, array $admin): ?string {
-            if ((int) $baris['id'] === (int) $admin['id']) return 'Akun yang sedang kamu pakai tidak bisa dihapus.';
+            if ((int) $baris['id'] === (int) $admin['id']) return 'Akun yang sedang Anda gunakan tidak dapat dihapus.';
             if ($baris['peran'] === 'Super admin' && (int) q1("SELECT COUNT(*) AS n FROM admin WHERE peran = 'Super admin'")['n'] <= 1) return 'Harus ada minimal satu Super admin.';
             return null;
         },
@@ -304,7 +304,7 @@ $CRUD += [
 
     'pembangunan' => [
         'judul' => 'Pembangunan desa', 'satu' => 'proyek', 'tabel' => 'pembangunan', 'urut' => 'tahun DESC, id DESC',
-        'catatan' => 'Proyek fisik desa beserta anggaran dan progresnya. Foto sebelum dan sesudah membuat warga bisa melihat hasilnya.',
+        'catatan' => 'Proyek fisik desa beserta anggaran dan progresnya. Foto sebelum dan sesudah membuat warga dapat melihat hasilnya.',
         'kolom' => ['foto' => 'Foto', 'nama' => 'Proyek', 'tahun' => 'Tahun', 'anggaran' => 'Anggaran', 'progres' => 'Progres', 'status' => 'Status'],
         'format' => ['foto' => 'foto', 'anggaran' => 'rupiah', 'progres' => 'persen'],
         'field' => [
@@ -344,8 +344,8 @@ $CRUD += [
             ['cara_daftar', 'Cara mendaftar', 'textarea', ['wajib' => true]],
             ['kuota', 'Kuota penerima di desa', 'number', ['min' => 0, 'max' => 100000]],
             ['jumlah_tahap', 'Jumlah tahap penyaluran', 'number', ['min' => 1, 'max' => 12]],
-            ['selesai', 'Tanggal program selesai (kosongkan kalau masih berjalan)', 'date', []],
-            ['tautan', 'Link situs resmi untuk cek kepesertaan (opsional)', 'text', ['maks' => 255, 'contoh' => 'https://cekbansos.kemensos.go.id']],
+            ['selesai', 'Tanggal program selesai (kosongkan jika masih berjalan)', 'date', []],
+            ['tautan', 'Link situs resmi untuk periksa kepesertaan (opsional)', 'text', ['maks' => 255, 'contoh' => 'https://cekbansos.kemensos.go.id']],
             ['sdg', 'Tujuan SDGs yang didukung (pilih 1 sampai 3)', 'sdg', []],
             ['ilustrasi', 'Ilustrasi (jadwal, kuota, atau besaran masih contoh)', 'check', []],
             ['aktif', 'Tampilkan di website', 'check', []],
@@ -363,16 +363,16 @@ $CRUD += [
         'format' => ['batas' => 'tanggal'],
         'field' => [
             ['status', 'Status', 'select', ['pilihan' => ['Menunggu', 'Tayang', 'Ditolak', 'Selesai']]],
-            ['catatan', 'Catatan untuk pengaju (tampil di Cek pengajuan, wajib kalau ditolak)', 'text', ['maks' => 255]],
+            ['catatan', 'Catatan untuk pengaju (tampil di Periksa pengajuan, wajib jika ditolak)', 'text', ['maks' => 255]],
             ['jenis', 'Jenis', 'select', ['pilihan' => ['Kerja di desa', 'Lowongan resmi', 'Pelatihan']]],
             ['judul', 'Pekerjaan atau pelatihan', 'text', ['wajib' => true, 'maks' => 150]],
             ['pemberi', 'Pemberi kerja atau penyelenggara', 'text', ['wajib' => true, 'maks' => 150]],
             ['lokasi', 'Lokasi', 'text', ['wajib' => true, 'maks' => 150]],
             ['waktu_kerja', 'Waktu kerja', 'select', ['pilihan' => ['Harian', 'Paruh waktu', 'Akhir pekan', 'Musiman', 'Kontrak', 'Penuh waktu', 'Pelatihan']]],
             ['upah', 'Upah (opsional)', 'text', ['maks' => 100]],
-            ['kebutuhan', 'Dibutuhkan (orang). Isi 0 kalau tidak dibatasi', 'number', ['min' => 0, 'max' => 10000]],
+            ['kebutuhan', 'Dibutuhkan (orang). Isi 0 jika tidak dibatasi', 'number', ['min' => 0, 'max' => 10000]],
             ['syarat', 'Syarat (satu baris satu syarat)', 'textarea', []],
-            ['cara_daftar', 'Cara daftar', 'text', ['wajib' => true, 'maks' => 255, 'contoh' => 'Hubungi lewat WhatsApp, atau lamar di Karirhub']],
+            ['cara_daftar', 'Cara daftar', 'text', ['wajib' => true, 'maks' => 255, 'contoh' => 'Hubungi melalui WhatsApp, atau lamar di Karirhub']],
             ['wa', 'Nomor WhatsApp pemberi kerja (kosongkan untuk lowongan resmi)', 'text', ['maks' => 20]],
             ['tautan', 'Link sumber resmi (wajib untuk lowongan resmi)', 'text', ['maks' => 255, 'contoh' => 'https://karirhub.kemnaker.go.id/...']],
             ['batas', 'Batas pendaftaran', 'date', ['wajib' => true]],
@@ -382,7 +382,7 @@ $CRUD += [
         'cekSimpan' => function (array $data, ?int $id, array $admin): ?string {
             if (($data['tautan'] ?? '') !== '' && !str_starts_with($data['tautan'], 'https://')) return 'Link sumber harus diawali https://.';
             if (($data['jenis'] ?? '') === 'Lowongan resmi' && ($data['tautan'] ?? '') === '') return 'Lowongan resmi wajib mencantumkan link sumber resminya.';
-            if (($data['status'] ?? '') === 'Ditolak' && trim($data['catatan'] ?? '') === '') return 'Tulis alasan penolakan di kolom catatan supaya pengaju tahu.';
+            if (($data['status'] ?? '') === 'Ditolak' && trim($data['catatan'] ?? '') === '') return 'Tulis alasan penolakan di kolom catatan agar pengaju tahu.';
             if (($data['wa'] ?? '') !== '' && !preg_match('/^628\d{7,11}$/', nomor_wa($data['wa']))) return 'Nomor WhatsApp belum benar. Contoh: 081234567890.';
             return null;
         },
@@ -402,7 +402,7 @@ $CRUD += [
             ['ikon', 'Ikon', 'select', ['pilihan' => ['Mangrove', 'Sampah', 'Ombak', 'Cuaca', 'Pohon', 'Air']]],
             ['tautan', 'Tautan saat kartu diklik (misalnya /agenda)', 'text', ['maks' => 150, 'contoh' => '/agenda']],
             ['info', 'Keterangan di bawah kartu', 'select', ['pilihan' => ['Teks bebas', 'Agenda lingkungan berikutnya', 'Jumlah kawasan rawan di peta', 'Sumber data cuaca']]],
-            ['info_teks', 'Teks bebas (dipakai kalau keterangan bawah = Teks bebas, atau saat belum ada agenda)', 'text', ['maks' => 120]],
+            ['info_teks', 'Teks bebas (digunakan jika keterangan bawah = Teks bebas, atau saat belum ada agenda)', 'text', ['maks' => 120]],
             ['aktif', 'Tampilkan di beranda', 'check', []],
             ['urutan', 'Urutan tampil', 'number', ['min' => 0]],
         ],
@@ -418,7 +418,7 @@ $CRUD += [
             ['jenis', 'Jenis', 'select', ['pilihan' => ['Lembaga pemerintahan desa', 'Lembaga kemasyarakatan', 'Kepemudaan', 'Kelompok usaha', 'Kesehatan dan keluarga', 'Keamanan', 'Keagamaan', 'Ekonomi desa', 'Pariwisata'], 'bisaTambah' => true]],
             ['kegiatan', 'Kegiatan utama', 'text', ['maks' => 255, 'wajib' => true]],
             ['jadwal', 'Jadwal kegiatan rutin', 'text', ['maks' => 150, 'contoh' => 'Setiap Sabtu malam']],
-            ['anggota', 'Jumlah anggota (isi 0 kalau tidak tahu)', 'number', ['min' => 0, 'max' => 100000]],
+            ['anggota', 'Jumlah anggota (isi 0 jika tidak tahu)', 'number', ['min' => 0, 'max' => 100000]],
             ['ilustrasi', 'Ilustrasi (belum dikonfirmasi ke lembaga)', 'check', []],
             ['urutan', 'Urutan tampil', 'number', ['min' => 0]],
         ],
@@ -457,7 +457,7 @@ $CRUD += [
 
     'darurat' => [
         'judul' => 'Nomor darurat', 'satu' => 'nomor', 'tabel' => 'darurat', 'urut' => 'urutan, id',
-        'catatan' => 'Tampil di halaman Kontak dan bisa langsung ditekan untuk menelepon dari HP. Tambahkan nomor posko desa, Babinsa, atau Bhabinkamtibmas kalau ada.',
+        'catatan' => 'Tampil di halaman Kontak dan dapat langsung ditekan untuk menelepon dari ponsel. Tambahkan nomor posko desa, Babinsa, atau Bhabinkamtibmas jika ada.',
         'kolom' => ['urutan' => 'Urutan', 'nama' => 'Layanan', 'nomor' => 'Nomor'],
         'field' => [
             ['nama', 'Nama layanan', 'text', ['wajib' => true, 'maks' => 100]],
@@ -473,7 +473,7 @@ $CRUD += [
 // ---------- Tambahan Fase 9 ----------
 $CRUD['layanan'] = [
     'judul' => 'Layanan surat', 'satu' => 'layanan', 'tabel' => 'layanan', 'urut' => 'urutan, id',
-    'catatan' => 'Daftar syarat yang tampil di pemandu "Mau mengurus apa?" (Informasi Desa > Layanan surat). Warga jadi tahu apa yang harus dibawa sebelum datang. Tulis satu syarat per baris.',
+    'catatan' => 'Daftar syarat yang tampil di pemandu "Ingin mengurus apa?" (Informasi Desa > Layanan surat). Warga jadi tahu apa yang harus dibawa sebelum datang. Tulis satu syarat per baris.',
     'kolom' => ['urutan' => 'Urutan', 'nama' => 'Layanan', 'lama_proses' => 'Lama proses', 'biaya' => 'Biaya', 'aktif' => 'Tampil'],
     'format' => ['aktif' => 'yatidak'],
     'field' => [
@@ -492,7 +492,7 @@ $CRUD['layanan'] = [
 // ---------- Tambahan Fase 10 ----------
 $CRUD['asisten'] = [
     'judul' => 'Asisten desa (menu pilihan)', 'satu' => 'pilihan', 'tabel' => 'asisten_menu', 'urut' => 'induk_id, urutan, id',
-    'catatan' => 'Asisten Desa bekerja seperti layanan telepon: pengunjung menekan nomor pilihan, lalu muncul pilihan berikutnya atau jawaban. Pilihan dengan "Induk" = Menu awal tampil pertama. Isi "Jawaban" untuk pilihan terakhir; kosongkan kalau pilihan itu hanya membuka pilihan lain. Maksimal 7 pilihan per layar supaya mudah dibaca.',
+    'catatan' => 'Asisten Desa bekerja seperti layanan telepon: pengunjung menekan nomor pilihan, lalu muncul pilihan berikutnya atau jawaban. Pilihan dengan "Induk" = Menu awal tampil pertama. Isi "Jawaban" untuk pilihan terakhir; kosongkan jika pilihan itu hanya membuka pilihan lain. Maksimal 7 pilihan per layar agar mudah dibaca.',
     'kolom' => ['judul' => 'Pilihan', 'induk_id' => 'Induk', 'urutan' => 'Urutan', 'aktif' => 'Aktif'],
     'format' => ['induk_id' => 'induk', 'aktif' => 'yatidak'],
     'field' => [

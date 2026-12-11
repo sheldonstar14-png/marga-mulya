@@ -143,7 +143,7 @@ function html_laporan(array $d): string
             array_map(fn($a) => [$a['jenis'], rupiah($a['a']), rupiah($a['r']), persen_id((float) $a['r'], (float) $a['a']) . '%'], $d['apb']), [1, 2, 3]);
     }
 
-    $h .= '<p style="font-size:12px;color:#475663;margin-top:22px">Detail lengkap ada di CMS website. Laporan ini bisa dicetak atau disimpan sebagai PDF dari halaman CMS > Laporan bulanan.</p></div>';
+    $h .= '<p style="font-size:12px;color:#475663;margin-top:22px">Detail lengkap ada di CMS website. Laporan ini dapat dicetak atau disimpan sebagai PDF dari halaman CMS > Laporan bulanan.</p></div>';
     return $h;
 }
 

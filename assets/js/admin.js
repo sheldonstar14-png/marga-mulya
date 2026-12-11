@@ -42,7 +42,7 @@
 
   // ---------- Konfirmasi sebelum menghapus / menolak ----------
   document.querySelectorAll('.form-hapus').forEach(f => f.addEventListener('submit', e => {
-    if (!confirm('Hapus "' + f.dataset.nama + '"? Data yang dihapus tidak bisa dikembalikan.')) e.preventDefault();
+    if (!confirm('Hapus "' + f.dataset.nama + '"? Data yang dihapus tidak dapat dikembalikan.')) e.preventDefault();
   }));
   document.querySelectorAll('.form-konfirmasi').forEach(f => f.addEventListener('submit', e => {
     if (!confirm(f.dataset.pesan)) e.preventDefault();

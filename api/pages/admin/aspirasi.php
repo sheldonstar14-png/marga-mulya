@@ -51,7 +51,7 @@ $menuAdmin = 'aspirasi';
 require __DIR__ . '/../../inc/admin-header.php';
 ?>
 <h2>Aspirasi dan pengaduan warga</h2>
-<details class="cara-pakai"><summary>Cara pakai halaman ini</summary><p>Setiap perubahan status atau tanggapan dikirim ke email warga dan tercatat di riwayat. Laporan yang diizinkan pengirim bisa ditampilkan di Papan Aspirasi (halaman Kontak) tanpa nama dan kontak. Periksa dulu isinya: jangan tampilkan laporan yang menyebut nama orang, berisi tuduhan, atau data pribadi.</p></details>
+<details class="cara-pakai"><summary>Cara menggunakan halaman ini</summary><p>Setiap perubahan status atau tanggapan dikirim ke email warga dan tercatat di riwayat. Laporan yang diizinkan pengirim dapat ditampilkan di Papan Aspirasi (halaman Kontak) tanpa nama dan kontak. Periksa dulu isinya: jangan tampilkan laporan yang menyebut nama orang, berisi tuduhan, atau data pribadi.</p></details>
 <nav class="chips" aria-label="Saring status">
   <a class="chip <?= $saring === '' ? 'on' : '' ?>" href="/admin/aspirasi">Semua (<?= array_sum($hitung) ?>)</a>
   <?php foreach ($daftarStatus as $s): ?>
@@ -99,9 +99,9 @@ require __DIR__ . '/../../inc/admin-header.php';
           <?php endif; ?>
         </div>
         <div class="field"><label for="tg-<?= e($a['kode']) ?>">Tanggapan untuk warga</label>
-          <textarea id="tg-<?= e($a['kode']) ?>" name="tanggapan" rows="3" maxlength="2000" placeholder="Contoh: Sudah dicek petugas, perbaikan dijadwalkan minggu depan."><?= e($a['tanggapan'] ?? '') ?></textarea></div>
+          <textarea id="tg-<?= e($a['kode']) ?>" name="tanggapan" rows="3" maxlength="2000" placeholder="Contoh: Sudah diperiksa petugas, perbaikan dijadwalkan minggu depan."><?= e($a['tanggapan'] ?? '') ?></textarea></div>
         <div class="actions">
-          <button class="btn btn-dark btn-sm" type="submit">Simpan dan kabari warga</button>
+          <button class="btn btn-dark btn-sm" type="submit">Simpan dan beri tahu warga</button>
           <?php if ($a['wa']): ?><a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="<?= e(wa_link(nomor_wa($a['wa']), "Halo {$a['nama']}, terkait aspirasi {$a['kode']}: ")) ?>">WhatsApp</a><?php endif; ?>
         </div>
       </form>

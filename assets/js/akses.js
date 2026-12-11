@@ -34,7 +34,7 @@
       pesan = document.createElement('div'); pesan.className = 'alert alert-err pesan-offline'; pesan.setAttribute('role', 'alert');
       f.prepend(pesan);
     }
-    pesan.textContent = 'Sinyal sedang tidak ada, jadi isian belum terkirim. Isianmu tetap di layar. Tekan tombol kirim lagi setelah sinyal kembali.';
+    pesan.textContent = 'Sinyal sedang tidak ada, jadi isian belum terkirim. Isian Anda tetap di layar. Tekan tombol kirim lagi setelah sinyal kembali.';
     pesan.scrollIntoView({ block: 'center' });
   }, true);
 })();
@@ -56,4 +56,30 @@
   const top = document.querySelector('.top'); if (!top) return;
   const ukur = () => document.documentElement.style.setProperty('--tinggi-header', top.offsetHeight + 'px');
   ukur(); addEventListener('resize', ukur);
+})();
+
+// 13g: pengaturan tampilan untuk lansia dan warga dengan penglihatan terbatas:
+// ukuran teks (A-, A, A+, A++) dan kontras tinggi. Pilihan disimpan di perangkat pengunjung.
+(function () {
+  const root = document.documentElement, btn = document.getElementById('aksesibelBtn'), panel = document.getElementById('aksesibelPanel');
+  if (!btn || !panel) return;
+  const simpan = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  const kontras = document.getElementById('apKontras');
+  const tandai = () => {
+    const t = root.getAttribute('data-teks') || '0';
+    panel.querySelectorAll('[data-teks]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.teks === t)));
+    kontras.checked = root.classList.contains('kontras-tinggi');
+  };
+  const buka = v => { panel.hidden = !v; btn.setAttribute('aria-expanded', String(v)); if (v) tandai(); };
+  btn.addEventListener('click', () => buka(panel.hidden));
+  panel.querySelectorAll('[data-teks]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.teks === '0') root.removeAttribute('data-teks'); else root.setAttribute('data-teks', b.dataset.teks);
+    simpan('mm-teks', b.dataset.teks); tandai();
+  }));
+  kontras.addEventListener('change', () => { root.classList.toggle('kontras-tinggi', kontras.checked); simpan('mm-kontras', kontras.checked ? '1' : '0'); });
+  document.getElementById('apUlang').addEventListener('click', () => {
+    root.removeAttribute('data-teks'); root.classList.remove('kontras-tinggi'); simpan('mm-teks', '0'); simpan('mm-kontras', '0'); tandai();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { buka(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (!panel.hidden && !e.target.closest('#aksesibel')) buka(false); });
 })();

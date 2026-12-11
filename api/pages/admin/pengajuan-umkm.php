@@ -26,12 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             [$p['nama_usaha'], $p['kategori'], $p['produk'], (int) $p['harga'], $p['satuan'], $p['pemilik'], $p['wa'], $foto ?: null, $p['deskripsi'], (string) ($p['izin'] ?? ''), (string) ($p['pengiriman'] ?? ''), $fotoLain, $idFoto ? 'Foto kiriman ' . $p['pemilik'] . ' (pemilik usaha)' : '']);
         $idBaru = (int) db()->lastInsertId();
         q("UPDATE pengajuan_umkm SET status = 'Diterbitkan', umkm_id = ?, catatan = ?, diperbarui_pada = CURRENT_TIMESTAMP WHERE kode = ?",
-            [$idBaru, $catatan !== '' ? $catatan : 'Produkmu sudah tampil di halaman UMKM. Lokasi di peta bisa ditambahkan petugas.', $kode]);
+            [$idBaru, $catatan !== '' ? $catatan : 'Produk Anda sudah tampil di halaman UMKM. Lokasi di peta dapat ditambahkan petugas.', $kode]);
         redirect($kembali . '&ok=' . urlencode("$kode diterbitkan. Tambahkan titik peta di menu UMKM kalau perlu."));
     }
     $status = (string) ($_POST['status'] ?? '');
     if (!in_array($status, ['Menunggu', 'Ditinjau', 'Ditolak'], true)) redirect($kembali . '&gagal=' . urlencode('Status tidak valid.'));
-    if ($status === 'Ditolak' && $catatan === '') redirect($kembali . '&gagal=' . urlencode('Tulis alasan penolakan supaya warga tahu yang harus diperbaiki.'));
+    if ($status === 'Ditolak' && $catatan === '') redirect($kembali . '&gagal=' . urlencode('Tulis alasan penolakan agar warga tahu yang harus diperbaiki.'));
     q('UPDATE pengajuan_umkm SET status = ?, catatan = ?, diperbarui_pada = CURRENT_TIMESTAMP WHERE kode = ?', [$status, $catatan, $kode]);
     redirect($kembali . '&ok=' . urlencode("$kode disimpan. Kabari pemilik lewat tombol WhatsApp."));
 }
@@ -48,7 +48,7 @@ $menuAdmin = 'pengajuanumkm';
 require __DIR__ . '/../../inc/admin-header.php';
 ?>
 <div class="head-row"><h2>Pengajuan produk UMKM</h2><a class="btn btn-ghost btn-sm" href="/admin/umkm">Daftar UMKM tayang</a></div>
-<details class="cara-pakai"><summary>Cara pakai halaman ini</summary><p>Periksa apakah usaha benar milik warga Marga Mulya, harga wajar, dan foto pantas. Tekan <b>Terbitkan</b> supaya produk tampil di halaman UMKM. Foto baru bisa dilihat publik setelah diterbitkan.</p></details>
+<details class="cara-pakai"><summary>Cara menggunakan halaman ini</summary><p>Periksa apakah usaha benar milik warga Marga Mulya, harga wajar, dan foto pantas. Tekan <b>Terbitkan</b> agar produk tampil di halaman UMKM. Foto baru dapat dilihat publik setelah diterbitkan.</p></details>
 <nav class="chips" aria-label="Saring status">
   <a class="chip <?= $saring === '' ? 'on' : '' ?>" href="/admin/pengajuanumkm">Semua</a>
   <?php foreach ($daftarStatus as $st): ?><a class="chip <?= $saring === $st ? 'on' : '' ?>" href="/admin/pengajuanumkm?status=<?= urlencode($st) ?>"><?= $st ?> (<?= (int) ($jumlah[$st] ?? 0) ?>)</a><?php endforeach; ?>
@@ -79,7 +79,7 @@ require __DIR__ . '/../../inc/admin-header.php';
           <button class="btn btn-main btn-sm" name="aksi" value="terbitkan">Terbitkan ke halaman UMKM</button>
           <select name="status" aria-label="Ubah status"><?php foreach (['Menunggu', 'Ditinjau', 'Ditolak'] as $st): ?><option <?= $p['status'] === $st ? 'selected' : '' ?>><?= $st ?></option><?php endforeach; ?></select>
           <button class="btn btn-dark btn-sm" name="aksi" value="status">Simpan status</button>
-          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="<?= e(wa_link($p['wa'], 'Halo ' . $p['pemilik'] . ', pengajuan produk ' . $p['produk'] . ' (kode ' . $p['kode'] . ') berstatus: ' . $p['status'] . '. Cek di ' . url_dasar() . '/umkm?cek=' . $p['kode'])) ?>">Kabari lewat WhatsApp</a>
+          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="<?= e(wa_link($p['wa'], 'Halo ' . $p['pemilik'] . ', pengajuan produk ' . $p['produk'] . ' (kode ' . $p['kode'] . ') berstatus: ' . $p['status'] . '. Cek di ' . url_dasar() . '/umkm?cek=' . $p['kode'])) ?>">Beri tahu melalui WhatsApp</a>
         </div>
       </form>
       <?php else: ?>

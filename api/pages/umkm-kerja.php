@@ -33,13 +33,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aksi'] ?? '') === 'pasang'
     $tglBatas = DateTime::createFromFormat('Y-m-d', $isiLk['batas']);
     if (!$tglBatas || $isiLk['batas'] < date('Y-m-d') || $isiLk['batas'] > $batasMaks) $errorLk[] = 'Pilih batas pendaftaran antara hari ini dan 60 hari ke depan.';
     if (empty($_POST['tanpa_biaya'])) $errorLk[] = 'Centang pernyataan bahwa peluang ini tidak memungut biaya apa pun dari pelamar.';
-    if (empty($_POST['setuju_data'])) $errorLk[] = 'Centang persetujuan supaya nomor WhatsApp bisa ditampilkan untuk pelamar.';
+    if (empty($_POST['setuju_data'])) $errorLk[] = 'Centang persetujuan agar nomor WhatsApp dapat ditampilkan untuk pelamar.';
     // Satu nomor maksimal 3 pengajuan yang menunggu diperiksa
     if (!$errorLk && (int) q1("SELECT COUNT(*) AS n FROM loker WHERE wa = ? AND status = 'Menunggu'", [$waLk])['n'] >= 3) $errorLk[] = 'Nomor ini sudah punya 3 pengajuan yang menunggu diperiksa. Tunggu kabar dari petugas dulu, ya.';
     if (!$errorLk) {
         $kodeLk = kode_unik('LKR', 'loker');
         q('INSERT INTO loker (kode, jenis, judul, pemberi, lokasi, waktu_kerja, upah, kebutuhan, syarat, cara_daftar, wa, batas, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-            [$kodeLk, $isiLk['jenis'], $isiLk['judul'], $isiLk['pemberi'], $isiLk['lokasi'], $isiLk['jenis'] === 'Pelatihan' ? 'Pelatihan' : $isiLk['waktu_kerja'], $isiLk['upah'], (int) $isiLk['kebutuhan'], $isiLk['syarat'], 'Hubungi lewat WhatsApp', $waLk, $isiLk['batas'], 'Menunggu']);
+            [$kodeLk, $isiLk['jenis'], $isiLk['judul'], $isiLk['pemberi'], $isiLk['lokasi'], $isiLk['jenis'] === 'Pelatihan' ? 'Pelatihan' : $isiLk['waktu_kerja'], $isiLk['upah'], (int) $isiLk['kebutuhan'], $isiLk['syarat'], 'Hubungi melalui WhatsApp', $waLk, $isiLk['batas'], 'Menunggu']);
         redirect('/umkm?bagian=kerja&cek=' . urlencode($kodeLk) . '&baru=1#pasang');
     }
 }
@@ -78,7 +78,7 @@ require __DIR__ . '/../inc/header.php';
 <div class="wrap sec" style="padding-top:22px">
   <div class="loker-waspada" role="note">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>
-    <p><b>Lowongan asli tidak pernah memungut biaya.</b> Jangan transfer uang untuk "biaya administrasi", seragam, atau pelatihan. Website desa tidak menerima lamaran atau CV; hubungi pemberi kerja langsung. Menemukan yang mencurigakan? <a href="/data-desa?grup=Aspirasi&amp;kategori=Pertanyaan#aspirasi">Laporkan lewat Aspirasi</a>.</p>
+    <p><b>Lowongan asli tidak pernah memungut biaya.</b> Jangan transfer uang untuk "biaya administrasi", seragam, atau pelatihan. Website desa tidak menerima lamaran atau CV; hubungi pemberi kerja langsung. Menemukan yang mencurigakan? <a href="/data-desa?grup=Aspirasi&amp;kategori=Pertanyaan#aspirasi">Laporkan melalui Aspirasi</a>.</p>
   </div>
 
   <div class="loker-alat">
@@ -119,14 +119,14 @@ require __DIR__ . '/../inc/header.php';
             <a class="btn btn-ghost" href="<?= e($l['tautan']) ?>" target="_blank" rel="noopener">Lihat di sumber resmi</a>
             <small><?= e(parse_url($l['tautan'], PHP_URL_HOST)) ?></small>
           <?php elseif ($l['wa'] !== ''): ?>
-            <a class="btn btn-wa" href="<?= e(wa_link($l['wa'], 'Halo, saya melihat info "' . $jdlL . '" di website ' . setting('nama_desa') . '. Apakah masih dibuka?')) ?>" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+            <a class="btn btn-wa" href="<?= e(wa_link($l['wa'], 'Halo, saya melihat info "' . $jdlL . '" di website ' . setting('nama_desa') . '. Apakah masih dibuka?')) ?>" target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
           <?php else: ?>
-            <a class="btn btn-ghost" href="<?= e(wa_link(setting('wa'), 'Halo petugas ' . setting('nama_desa') . ', saya ingin mendaftar "' . $jdlL . '".')) ?>" target="_blank" rel="noopener">Daftar lewat WA desa</a>
+            <a class="btn btn-ghost" href="<?= e(wa_link(setting('wa'), 'Halo petugas ' . setting('nama_desa') . ', saya ingin mendaftar "' . $jdlL . '".')) ?>" target="_blank" rel="noopener">Daftar melalui WA desa</a>
           <?php endif; ?>
         </div>
       </article>
     <?php endforeach; ?>
-    <p class="muted loker-kosong" id="lokerKosong" <?= $daftar ? 'hidden' : '' ?>>Belum ada peluang yang cocok. Coba kata lain, atau cek lagi minggu depan.</p>
+    <p class="muted loker-kosong" id="lokerKosong" <?= $daftar ? 'hidden' : '' ?>>Belum ada peluang yang cocok. Silakan gunakan kata kunci lain atau periksa kembali minggu depan.</p>
   </div>
 
   <section class="loker-sumber" aria-labelledby="judul-sumber">
@@ -146,21 +146,21 @@ require __DIR__ . '/../inc/header.php';
     <h2 id="judul-pasang">Butuh tenaga kerja? Pasang peluangnya di sini</h2>
     <p><?= e(teks('intro_kerja_pasang')) ?></p>
     <ol class="alur-langkah alur-aju">
-      <li><b>Isi form</b><span>Pekerjaan, lokasi, upah, syarat, dan nomor WhatsApp. Kamu mendapat kode LKR-.</span></li>
-      <li><b>Diperiksa petugas</b><span>Biasanya 1 hari kerja, supaya tidak ada lowongan palsu.</span></li>
-      <li><b>Tampil sampai batas waktu</b><span>Pelamar menghubungimu langsung lewat WhatsApp.</span></li>
-      <li><b>Hilang otomatis</b><span>Setelah tanggal batas lewat, peluang tidak tampil lagi.</span></li>
+      <li><b>Isi form</b><span>Pekerjaan, lokasi, upah, syarat, dan nomor WhatsApp. Anda mendapat kode LKR-.</span></li>
+      <li><b>Diperiksa petugas</b><span>Biasanya 1 hari kerja, agar tidak ada lowongan palsu.</span></li>
+      <li><b>Tampil sampai batas waktu</b><span>Pelamar menghubungi Anda langsung melalui WhatsApp.</span></li>
+      <li><b>Hilang otomatis</b><span>Setelah tanggal batas berlalu, peluang tidak ditampilkan lagi.</span></li>
     </ol>
     <div class="panel" id="cek-pasang">
-      <h3 style="margin-top:0">Cek pengajuan</h3>
+      <h3 style="margin-top:0">Periksa pengajuan</h3>
       <form method="get" action="/umkm#cek-pasang" class="grid" style="grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end"><input type="hidden" name="bagian" value="kerja">
         <div><label for="cekLk">Kode pengajuan</label><input id="cekLk" name="cek" value="<?= e($kodeCek) ?>" placeholder="Contoh: LKR-4TQ8MA" maxlength="20"></div>
-        <button class="btn btn-dark" type="submit">Cek</button>
+        <button class="btn btn-dark" type="submit">Periksa</button>
       </form>
       <?php if ($kodeCek !== '' && !$hasilCek): ?><p class="alert alert-err" style="margin-top:12px">Kode <?= e($kodeCek) ?> tidak ditemukan.</p><?php endif; ?>
       <?php if ($hasilCek): ?>
         <div class="hasil-adu" style="margin-top:12px">
-          <?php if (!empty($_GET['baru'])): ?><p class="alert alert-ok">Terima kasih! Pengajuanmu sudah masuk. Simpan kode ini.</p><?php endif; ?>
+          <?php if (!empty($_GET['baru'])): ?><p class="alert alert-ok">Terima kasih! Pengajuan Anda sudah masuk. Simpan kode ini.</p><?php endif; ?>
           <p><b><?= e($hasilCek['kode']) ?></b> <span class="tag"><?= e($hasilCek['status']) ?></span></p>
           <p class="small"><?= e($hasilCek['judul']) ?>, batas <?= tgl($hasilCek['batas']) ?></p>
           <?php if ($hasilCek['catatan'] !== ''): ?><p class="small"><b>Catatan petugas:</b> <?= e($hasilCek['catatan']) ?></p><?php endif; ?>

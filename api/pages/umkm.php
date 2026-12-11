@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aksi'] ?? '') === 'ulasan'
     if (mb_strlen($namaU) < 2) $errorUlasan[] = 'Isi nama (boleh nama panggilan).';
     if ($bintangU < 1 || $bintangU > 5) $errorUlasan[] = 'Pilih jumlah bintang.';
     if (mb_strlen($komentarU) < 10 || mb_strlen($komentarU) > 500) $errorUlasan[] = 'Tulis ulasan 10 sampai 500 huruf.';
-    if (preg_match('/\d{9,}/', preg_replace('/[\s.-]/', '', $komentarU))) $errorUlasan[] = 'Jangan menulis nomor HP atau nomor identitas di ulasan.';
+    if (preg_match('/\d{9,}/', preg_replace('/[\s.-]/', '', $komentarU))) $errorUlasan[] = 'Jangan menulis nomor ponsel atau nomor identitas di ulasan.';
     if (!$errorUlasan) {
         q('INSERT INTO ulasan_umkm (umkm_id, usaha, nama, bintang, komentar) VALUES (?, ?, ?, ?, ?)', [$u['id'], $u['nama_usaha'], $namaU, $bintangU, $komentarU]);
         redirect('/umkm?ulasan=terkirim#umkm-' . $u['id']);
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aksi'] ?? '') === 'ajukan'
     if (mb_strlen($isiAju['izin']) > 150) $errorAju[] = 'Keterangan izin usaha maksimal 150 huruf.';
     $kirimAju = array_values(array_intersect($PILIHAN_KIRIM, (array) ($_POST['kirim'] ?? [])));
     if (!$kirimAju) $errorAju[] = 'Pilih minimal satu cara pembeli menerima produk.';
-    if (empty($_POST['setuju_data'])) $errorAju[] = 'Centang persetujuan supaya nomor WhatsApp bisa ditampilkan untuk pembeli.';
+    if (empty($_POST['setuju_data'])) $errorAju[] = 'Centang persetujuan agar nomor WhatsApp dapat ditampilkan untuk pembeli.';
     [$fotoAju, $errFoto] = siapkan_foto_aspirasi($_FILES['foto'] ?? []);
     $errorAju = array_merge($errorAju, $errFoto);
     if (!$errorAju) {
@@ -87,9 +87,9 @@ require __DIR__ . '/../inc/header.php';
   <a class="btn btn-dark" href="#ajukan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Ajukan produk</a>
 </div>
 <?= tab_ekonomi('produk') ?>
-<div class="wrap"><div class="info-lapak"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h16l-1-5H5zM5 10v9h14v-9M9 19v-5h6v5"/></svg><p>Setiap produk ditinjau petugas desa sebelum tampil. Ketersediaan dan pembayaran disepakati langsung dengan penjual.</p><a href="#cek-ajuan">Cek pengajuan</a></div></div>
+<div class="wrap"><div class="info-lapak"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h16l-1-5H5zM5 10v9h14v-9M9 19v-5h6v5"/></svg><p>Setiap produk ditinjau petugas desa sebelum tampil. Ketersediaan dan pembayaran disepakati langsung dengan penjual.</p><a href="#cek-ajuan">Periksa pengajuan</a></div></div>
 <div class="wrap sec" style="padding-top:16px">
-  <?php if (($_GET['ulasan'] ?? '') === 'terkirim'): ?><div class="alert alert-ok" role="status">Terima kasih. Ulasanmu akan tampil setelah diperiksa petugas desa.</div><?php endif; ?>
+  <?php if (($_GET['ulasan'] ?? '') === 'terkirim'): ?><div class="alert alert-ok" role="status">Terima kasih. Ulasan Anda akan tampil setelah diperiksa petugas desa.</div><?php endif; ?>
   <nav class="chips" aria-label="Kategori produk">
     <?php foreach (array_merge(['Semua'], $daftarKategori) as $k): ?>
       <a class="chip <?= $k === $kategoriAktif ? 'on' : '' ?>" href="/umkm<?= $k === 'Semua' ? '' : '?kategori=' . urlencode($k) ?>"><?= e($k) ?></a>
@@ -121,7 +121,7 @@ require __DIR__ . '/../inc/header.php';
           <div class="card-foot">
             <span class="price"><?= rupiah($u['harga']) ?> <span class="small muted">/ <?= e($u['satuan']) ?></span></span>
           </div>
-          <a class="btn btn-wa btn-penuh" href="<?= e(wa_link($u['wa'], $pesan)) ?>" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pesan lewat WhatsApp<span class="sr-only"> ke <?= e($u['nama_usaha']) ?></span></a>
+          <a class="btn btn-wa btn-penuh" href="<?= e(wa_link($u['wa'], $pesan)) ?>" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Pesan melalui WhatsApp<span class="sr-only"> ke <?= e($u['nama_usaha']) ?></span></a>
           <details class="beri-ulasan" <?= $ulasanUntuk === (int) $u['id'] && $errorUlasan ? 'open' : '' ?>>
             <summary>Sudah pernah beli? Beri ulasan</summary>
             <form method="post" action="/umkm#umkm-<?= (int) $u['id'] ?>">
@@ -149,28 +149,28 @@ require __DIR__ . '/../inc/header.php';
     <p><?= e(teks('intro_umkm_ajukan')) ?></p>
     <ol class="alur-langkah alur-aju">
       <li><b>Siapkan bahan</b><span>Nama produk, harga, satuan, nomor WhatsApp, dan 1 sampai 3 foto yang terang.</span></li>
-      <li><b>Isi form di samping</b><span>Kamu langsung mendapat kode PRD- untuk mengecek status.</span></li>
-      <li><b>Ditinjau petugas</b><span>Biasanya 1 sampai 2 hari kerja. Kalau ada yang kurang, catatannya muncul di Cek pengajuan.</span></li>
+      <li><b>Isi form di samping</b><span>Anda langsung mendapat kode PRD- untuk memeriksa status.</span></li>
+      <li><b>Ditinjau petugas</b><span>Biasanya 1 sampai 2 hari kerja. Jika ada yang kurang, catatannya muncul di Periksa pengajuan.</span></li>
       <li><b>Tampil di website</b><span>Pesanan masuk langsung ke WhatsApp-mu. Gratis, tanpa potongan.</span></li>
     </ol>
     <details class="tips-aju"><summary>Tips foto produk yang menarik</summary>
-      <ul class="small"><li>Foto di dekat jendela pada siang hari, tanpa lampu kilat.</li><li>Pakai alas polos, misalnya kain atau papan.</li><li>Foto pertama: produk utuh dengan kemasan. Foto kedua dan ketiga: isi, ukuran, atau saat dipakai.</li><li>Bersihkan lensa kamera HP dan jangan memotret wajah orang lain tanpa izin.</li></ul>
+      <ul class="small"><li>Foto di dekat jendela pada siang hari, tanpa lampu kilat.</li><li>Gunakan alas polos, misalnya kain atau papan.</li><li>Foto pertama: produk utuh dengan kemasan. Foto kedua dan ketiga: isi, ukuran, atau saat digunakan.</li><li>Bersihkan lensa kamera ponsel dan jangan memotret wajah orang lain tanpa izin.</li></ul>
     </details>
     <div class="panel" id="cek-ajuan">
-      <h3 style="margin:0 0 8px">Cek pengajuan</h3>
+      <h3 style="margin:0 0 8px">Periksa pengajuan</h3>
       <form method="get" action="/umkm#cek-ajuan" class="grid" style="grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end">
         <div><label for="cek-kode">Kode pengajuan</label><input id="cek-kode" name="cek" value="<?= e($kodeCekAju) ?>" placeholder="Contoh: PRD-4TQ8MA"></div>
-        <button class="btn btn-dark" type="submit">Cek</button>
+        <button class="btn btn-dark" type="submit">Periksa</button>
       </form>
       <?php if ($kodeCekAju !== ''): ?>
         <?php if ($hasilAju): $tahapAju = $hasilAju['status'] === 'Ditolak' ? ['Diterima', 'Ditolak'] : ['Diterima', 'Ditinjau', 'Diterbitkan'];
           $posAju = ['Menunggu' => 0, 'Ditinjau' => 1, 'Diterbitkan' => 2, 'Ditolak' => 1][$hasilAju['status']] ?? 0; ?>
           <div class="hasil-adu" role="status" style="margin-top:14px">
-            <?php if (isset($_GET['baru'])): ?><div class="alert alert-ok">Pengajuan terkirim. Simpan kode <b><?= e($hasilAju['kode']) ?></b> untuk mengecek statusnya.</div><?php endif; ?>
+            <?php if (isset($_GET['baru'])): ?><div class="alert alert-ok">Pengajuan terkirim. Simpan kode <b><?= e($hasilAju['kode']) ?></b> untuk memeriksa statusnya.</div><?php endif; ?>
             <p style="margin:0"><b><?= e($hasilAju['produk']) ?></b>, <?= e($hasilAju['nama_usaha']) ?></p>
             <ol class="steps steps-kecil"><?php foreach ($tahapAju as $i => $tp): ?><li class="<?= $i <= $posAju ? 'done' : '' ?> <?= $tp === 'Ditolak' ? 'bad' : '' ?>"><?= $tp ?></li><?php endforeach; ?></ol>
             <?php if ($hasilAju['catatan']): ?><div class="tanggapan"><b>Catatan petugas</b><p><?= nl2br(e($hasilAju['catatan'])) ?></p></div><?php endif; ?>
-            <?php if ($hasilAju['status'] === 'Diterbitkan' && $hasilAju['umkm_id']): ?><p class="small" style="margin:10px 0 0"><a href="/umkm#umkm-<?= (int) $hasilAju['umkm_id'] ?>">Lihat produkmu di halaman UMKM</a></p><?php endif; ?>
+            <?php if ($hasilAju['status'] === 'Diterbitkan' && $hasilAju['umkm_id']): ?><p class="small" style="margin:10px 0 0"><a href="/umkm#umkm-<?= (int) $hasilAju['umkm_id'] ?>">Lihat produk Anda di halaman UMKM</a></p><?php endif; ?>
           </div>
         <?php else: ?>
           <div class="alert alert-err" role="alert" style="margin-top:14px">Kode <?= e($kodeCekAju) ?> tidak ditemukan. Kode diawali PRD-.</div>

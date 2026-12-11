@@ -11,12 +11,12 @@ $grup = [
             'profil_ringkas' => ['Ringkasan desa (paragraf pembuka)', 'area'],
             'sejarah'        => ['Sejarah singkat', 'area'],
             'visi'           => ['Visi', 'area'],
-            'misi'           => ['Misi (satu baris satu misi). Tulis (ilustrasi) di depan kalau belum dari dokumen resmi desa', 'area'],
+            'misi'           => ['Misi (satu baris satu misi). Tulis (ilustrasi) di depan jika belum dari dokumen resmi desa', 'area'],
             'sambutan_kades' => ['Sambutan kepala desa (pisahkan paragraf dengan satu baris kosong)', 'area'],
             'sambutan_nama'  => ['Nama di bawah sambutan', 'text'],
-            'foto_kades'     => ['Foto kepala desa (opsional). Kosongkan untuk memakai gambar ilustrasi', 'foto'],
+            'foto_kades'     => ['Foto kepala desa (opsional). Kosongkan untuk menggunakan gambar ilustrasi', 'foto'],
             'foto_kades_sumber' => ['Sumber foto kepala desa', 'text'],
-            'sambutan_ilustrasi' => ['Tandai sambutan dan foto sebagai ilustrasi (lepas centang setelah memakai sambutan dan foto asli kepala desa)', 'cek'],
+            'sambutan_ilustrasi' => ['Tandai sambutan dan foto sebagai ilustrasi (lepas centang setelah menggunakan sambutan dan foto asli kepala desa)', 'cek'],
             'batas_utara'    => ['Batas utara', 'text'],
             'batas_timur'    => ['Batas timur', 'text'],
             'batas_selatan'  => ['Batas selatan', 'text'],
@@ -69,7 +69,7 @@ $grup = [
             'eko_sdg' => ['Nomor SDGs bagian lingkungan (pisahkan koma, misalnya 13, 14, 15)', 'text'],
             'eko_kata_agenda' => ['Kata kunci agenda lingkungan (pisahkan koma)', 'text'],
             'tampil_label_ilustrasi' => ['Tampilkan semua label "ilustrasi" di website (foto, angka, sambutan). Lepas centang untuk menyembunyikan semuanya sekaligus', 'cek'],
-            'catatan_dummy' => ['Catatan kecil di footer tentang data contoh (kosongkan bila sudah memakai data asli)', 'text'],
+            'catatan_dummy' => ['Catatan kecil di footer tentang data contoh (kosongkan bila sudah menggunakan data asli)', 'text'],
             'warna_utama' => ['Warna utama website (judul, tombol, header)', 'warna'],
             'warna_aksen' => ['Warna aksen (tombol penting dan sorotan)', 'warna'],
             'tampil_animasi' => ['Animasi halus saat halaman digulir', 'cek'],
@@ -99,7 +99,7 @@ $grup = [
             'foto_hero_ilustrasi' => ['Tandai foto beranda sebagai "Foto ilustrasi"', 'cek'],
             'hero_judul'  => ['Judul di beranda', 'text'],
             'hero_teks'   => ['Teks pembuka beranda', 'area'],
-            'foto_hero'   => ['Foto beranda (opsional). Pakai foto landscape asli, misalnya pantai atau perahu nelayan. Kosongkan untuk memakai gambar ilustrasi', 'foto'],
+            'foto_hero'   => ['Foto beranda (opsional). Gunakan foto landscape asli, misalnya pantai atau perahu nelayan. Kosongkan untuk menggunakan gambar ilustrasi', 'foto'],
             'foto_hero_sumber' => ['Sumber foto beranda (siapa pemotret atau dari mana)', 'text'],
             'foto_hero_url' => ['Link sumber foto beranda (opsional)', 'text'],
             'alamat'      => ['Alamat kantor desa', 'text'],
@@ -108,10 +108,10 @@ $grup = [
             'wa'          => ['Nomor WhatsApp desa', 'text'],
             'lat'         => ['Lintang kantor desa (latitude)', 'text'],
             'lng'         => ['Bujur kantor desa (longitude)', 'text'],
-            'gmaps_mymaps' => ['Link peta Google My Maps (opsional). Kalau diisi, peta di Profil dan Wisata langsung menampilkan semua titik. Buat di google.com/maps/d, lalu Bagikan > Sematkan, salin alamat https://www.google.com/maps/d/embed?mid=...', 'text'],
-            'kredit_foto' => ['Kredit foto lama berbentuk teks (opsional). Lebih rapi pakai menu Sumber & kredit foto', 'area'],
+            'gmaps_mymaps' => ['Link peta Google My Maps (opsional). Jika diisi, peta di Profil dan Wisata langsung menampilkan semua titik. Buat di google.com/maps/d, lalu Bagikan > Sematkan, salin alamat https://www.google.com/maps/d/embed?mid=...', 'text'],
+            'kredit_foto' => ['Kredit foto lama berbentuk teks (opsional). Lebih rapi gunakan menu Sumber & kredit foto', 'area'],
             'kode_etik_lengkap' => ['Kode etik pengunjung per kelompok (satu baris satu aturan, format: Kelompok|Aturan)', 'area'],
-            'kode_etik_umum' => ['Kode etik cadangan (dipakai kalau kode etik per kelompok kosong)', 'area'],
+            'kode_etik_umum' => ['Kode etik cadangan (digunakan jika kode etik per kelompok kosong)', 'area'],
             'waktu_kunjung' => ['Waktu terbaik berkunjung secara umum (tampil di Wisata dan Cuaca)', 'area'],
             'catatan_logo' => ['Catatan asal logo (tampil di daftar kredit foto)', 'text'],
             'catatan_data' => ['Catatan di bawah data statistik (sumber dan status data)', 'area'],
@@ -207,8 +207,8 @@ $adaError = (bool) $errors;
       <?php elseif ($jenis === 'saklar'): ?>
         <fieldset class="saklar-privat">
           <legend><?= e($label) ?></legend>
-          <label class="saklar-opsi"><input type="radio" name="<?= $kunci ?>" value="0" <?= $nilai !== '1' ? 'checked' : '' ?>><span><b>Terbuka untuk publik</b><small>Siapa pun bisa membuka website.</small></span></label>
-          <label class="saklar-opsi saklar-privat-1"><input type="radio" name="<?= $kunci ?>" value="1" <?= $nilai === '1' ? 'checked' : '' ?>><span><b>Privat, hanya petugas</b><small>Website hanya bisa dibuka petugas yang sudah masuk ke CMS, misalnya saat isi website sedang disiapkan.</small></span></label>
+          <label class="saklar-opsi"><input type="radio" name="<?= $kunci ?>" value="0" <?= $nilai !== '1' ? 'checked' : '' ?>><span><b>Terbuka untuk publik</b><small>Siapa pun dapat membuka website.</small></span></label>
+          <label class="saklar-opsi saklar-privat-1"><input type="radio" name="<?= $kunci ?>" value="1" <?= $nilai === '1' ? 'checked' : '' ?>><span><b>Privat, hanya petugas</b><small>Website hanya dapat dibuka petugas yang sudah masuk ke CMS, misalnya saat isi website sedang disiapkan.</small></span></label>
         </fieldset>
       <?php else: ?>
       <label for="k-<?= $kunci ?>"><?= e($label) ?></label>

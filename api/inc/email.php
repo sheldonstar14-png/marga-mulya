@@ -24,7 +24,7 @@ function kirim_email(string $ke, string $subjek, string $html): true|string
     $port = (int) (getenv('SMTP_PORT') ?: 465);
     $s = @stream_socket_client("$host:$port", $errno, $errstr, 10);
     if (!$s) {
-        return "tidak bisa terhubung ke server email ($errstr)";
+        return "tidak dapat terhubung ke server email ($errstr)";
     }
     stream_set_timeout($s, 15);
 
@@ -106,10 +106,10 @@ function email_aspirasi(string $kode): true|string
     $link = url_dasar() . '/data-desa?grup=Aspirasi&adu=' . urlencode($a['kode']) . '#aspirasi';
     $tombol = '<p><a href="' . e($link) . '" style="display:inline-block;background:#F08A5D;color:#0E1B24;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:999px">Lihat perkembangan</a></p>';
     $kalimat = [
-        'Diterima' => 'Aspirasimu sudah kami terima dan akan ditinjau petugas desa.',
-        'Diproses' => 'Aspirasimu sedang <b>ditindaklanjuti</b> oleh pemerintah desa.',
-        'Selesai'  => 'Aspirasimu sudah <b>selesai ditindaklanjuti</b>. Terima kasih sudah ikut membangun desa.',
-        'Ditolak'  => 'Mohon maaf, aspirasimu <b>belum dapat ditindaklanjuti</b> saat ini.',
+        'Diterima' => 'Aspirasi Anda sudah kami terima dan akan ditinjau petugas desa.',
+        'Diproses' => 'Aspirasi Anda sedang <b>ditindaklanjuti</b> oleh pemerintah desa.',
+        'Selesai'  => 'Aspirasi Anda sudah <b>selesai ditindaklanjuti</b>. Terima kasih sudah ikut membangun desa.',
+        'Ditolak'  => 'Mohon maaf, aspirasi Anda <b>belum dapat ditindaklanjuti</b> saat ini.',
     ];
     $subjek = "Aspirasi {$a['kode']}: {$a['status']}";
     $isi = '<p>Halo ' . e($a['nama']) . ',</p><p>' . ($kalimat[$a['status']] ?? '') . '</p>'
@@ -147,11 +147,11 @@ function email_surat(string $kode): true|string
         return 'pengajuan ini tidak punya alamat email';
     }
     $kalimat = [
-        'Diterima'     => 'Pengajuan suratmu sudah kami terima. Petugas akan memeriksanya pada jam layanan.',
-        'Diproses'     => 'Suratmu sedang <b>disiapkan</b> oleh petugas desa.',
-        'Siap diambil' => 'Suratmu <b>sudah siap diambil</b> di kantor desa. Bawa KTP dan KK asli, lalu ambil nomor antrean di meja layanan.',
-        'Selesai'      => 'Surat sudah kamu ambil. Terima kasih.',
-        'Ditolak'      => 'Mohon maaf, pengajuan suratmu <b>belum dapat diproses</b>. Lihat catatan petugas di bawah.',
+        'Diterima'     => 'Pengajuan surat Anda sudah kami terima. Petugas akan memeriksanya pada jam layanan.',
+        'Diproses'     => 'Surat Anda sedang <b>disiapkan</b> oleh petugas desa.',
+        'Siap diambil' => 'Surat Anda <b>sudah siap diambil</b> di kantor desa. Bawa KTP dan KK asli, lalu ambil nomor antrean di meja layanan.',
+        'Selesai'      => 'Surat sudah Anda ambil. Terima kasih.',
+        'Ditolak'      => 'Mohon maaf, pengajuan surat Anda <b>belum dapat diproses</b>. Lihat catatan petugas di bawah.',
     ];
     $subjek = "Surat {$s['kode']}: {$s['status']}";
     $isi = '<p>Halo ' . e($s['nama']) . ',</p><p>' . ($kalimat[$s['status']] ?? '') . '</p>'

@@ -83,10 +83,10 @@ require __DIR__ . '/../inc/header.php';
         <p class="wx-note">Memuat prakiraan cuaca...</p>
       </div>
       <div class="panel datang-box">
-        <h3>Mau datang?</h3>
+        <h3>Ingin datang?</h3>
         <p class="small"><?= e(teks('teks_rombongan')) ?></p>
-        <a class="btn btn-main btn-penuh" href="<?= e(wa_link(setting('wa'), str_replace('{wisata}', $namaW, teks('wa_rombongan')))) ?>" target="_blank" rel="noopener">Kabari pengelola untuk rombongan</a>
-        <a class="btn btn-ghost btn-penuh" href="<?= e(wa_link(setting('wa'), 'Halo ' . setting('nama_desa') . ', saya ingin bertanya tentang kunjungan ke ' . $namaW . '.')) ?>" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+        <a class="btn btn-main btn-penuh" href="<?= e(wa_link(setting('wa'), str_replace('{wisata}', $namaW, teks('wa_rombongan')))) ?>" target="_blank" rel="noopener">Beri tahu pengelola untuk rombongan</a>
+        <a class="btn btn-ghost btn-penuh" href="<?= e(wa_link(setting('wa'), 'Halo ' . setting('nama_desa') . ', saya ingin bertanya tentang kunjungan ke ' . $namaW . '.')) ?>" target="_blank" rel="noopener">Tanya melalui WhatsApp</a>
         <p class="small muted" style="margin:8px 0 0"><?= e(teks('teks_izin_khusus')) ?> <a href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Ajukan di sini</a>.</p>
       </div>
       <a class="btn btn-ghost" style="margin-top:10px;width:100%" href="<?= e($linkArah) ?>" target="_blank" rel="noopener">Petunjuk arah di Google Maps</a>

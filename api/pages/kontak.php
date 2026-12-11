@@ -24,7 +24,7 @@ require __DIR__ . '/../inc/header.php';
 <section class="wrap darurat-a" id="darurat" aria-labelledby="judul-darurat">
   <div class="darurat-kepala">
     <h2 id="judul-darurat">Nomor darurat</h2>
-    <p>Tekan kartu untuk langsung menelepon dari HP. Nomor 112 bebas pulsa untuk semua keadaan darurat.</p>
+    <p>Tekan kartu untuk langsung menelepon dari ponsel. Nomor 112 bebas pulsa untuk semua keadaan darurat.</p>
   </div>
   <div class="darurat-kartu">
     <?php foreach ($darurat as $d): ?>
@@ -60,35 +60,35 @@ require __DIR__ . '/../inc/header.php';
     <?php $koordinat = setting('lat') . ',' . setting('lng'); ?>
     <iframe class="peta-google" title="Peta lokasi kantor <?= e(setting('nama_desa')) ?> di Google Maps" src="https://maps.google.com/maps?q=<?= urlencode($koordinat) ?>&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <a class="btn btn-ghost btn-sm" style="margin-top:10px" href="https://www.google.com/maps/dir/?api=1&amp;destination=<?= urlencode($koordinat) ?>" target="_blank" rel="noopener">Petunjuk arah di Google Maps</a>
-    <p class="hint">Titik peta adalah perkiraan. Petugas bisa menggesernya lewat CMS &gt; Pengaturan.</p>
+    <p class="hint">Titik peta adalah perkiraan. Petugas dapat menggesernya melalui CMS &gt; Pengaturan.</p>
   </div>
 </div>
 
 <div class="sec" id="privasi"><div class="wrap">
   <details class="privasi-lipat">
-  <summary><h2>Privasi dan data pribadimu</h2><span class="muted">Website ini tidak meminta KTP, KK, atau NIK. Buka untuk membaca data apa yang disimpan dan hakmu.</span></summary>
-  <p class="muted" style="max-width:70ch">Kami mengikuti Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi: data diambil secukupnya, dipakai sesuai tujuan, dan kamu berhak mengaturnya.</p>
+  <summary><h2>Privasi dan data pribadi Anda</h2><span class="muted">Website ini tidak meminta KTP, KK, atau NIK. Buka untuk membaca data apa yang disimpan dan hak Anda.</span></summary>
+  <p class="muted" style="max-width:70ch">Kami mengikuti Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi: data diambil secukupnya, digunakan sesuai tujuan, dan Anda berhak mengaturnya.</p>
   <div class="grid g3 privasi-poin">
     <div class="panel"><h3>Data yang kami simpan</h3><ul class="small">
       <li>Pengajuan surat dan izin: nama, WhatsApp, email (opsional), dan keperluan.</li>
-      <li>Aspirasi dan pertanyaan: nama dan kontak (boleh tanpa nama untuk aspirasi), serta foto laporan kalau dilampirkan.</li>
+      <li>Aspirasi dan pertanyaan: nama dan kontak (boleh tanpa nama untuk aspirasi), serta foto laporan jika dilampirkan.</li>
       <li>Relawan gotong royong: nama dan WhatsApp, dihapus 30 hari setelah kegiatan.</li>
-      <li>Kami tidak meminta KTP, KK, atau NIK lewat website.</li></ul></div>
+      <li>Kami tidak meminta KTP, KK, atau NIK melalui website.</li></ul></div>
     <div class="panel"><h3>Untuk apa dan berapa lama</h3><ul class="small">
       <li>Hanya untuk mengurus surat, menjawab pertanyaan, dan menindaklanjuti aspirasi.</li>
       <li>Tidak dijual dan tidak dibagikan untuk iklan.</li>
       <li>Nama dan kontak dihapus otomatis <?= $hariSimpan ?> hari setelah urusan selesai. Angka statistik tanpa nama tetap disimpan.</li></ul></div>
-    <div class="panel"><h3>Hakmu</h3><ul class="small">
-      <li>Meminta salinan data pribadimu.</li>
+    <div class="panel"><h3>Hak Anda</h3><ul class="small">
+      <li>Meminta salinan data pribadi Anda.</li>
       <li>Meminta data yang salah diperbaiki.</li>
       <li>Meminta data dihapus atau menarik persetujuan.</li>
       <li>Penanggung jawab: <?= e(setting('kontak_privasi')) ?>.</li></ul></div>
   </div>
 
   <div class="panel hak-data" style="margin-top:20px">
-    <h3>Cara memakai hak atas data pribadimu</h3>
-    <p>Kirim permintaanmu lewat <a href="<?= e(wa_link(setting('wa'), 'Halo petugas ' . setting('nama_desa') . ', saya ingin mengajukan permintaan data pribadi: (salinan / perbaikan / penghapusan / tarik persetujuan). Kode terkait: ')) ?>" target="_blank" rel="noopener">WhatsApp desa</a><?php if (setting('email') !== ''): ?> atau email <a href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a><?php endif; ?>. Sebutkan jenis permintaan (salinan, perbaikan, penghapusan, atau tarik persetujuan), nama yang dulu dipakai, dan kode terkait bila ada, misalnya kode surat SRT- atau aspirasi ADU-.</p>
-    <p style="margin:0">Petugas mencocokkan data lewat nomor atau email yang sama dengan yang dulu kamu pakai, lalu menindaklanjutinya sesuai UU Pelindungan Data Pribadi dan mengabari hasilnya. Kamu juga bisa datang langsung ke kantor desa di jam layanan.</p>
+    <h3>Cara menggunakan hak atas data pribadi Anda</h3>
+    <p>Kirim permintaan Anda melalui <a href="<?= e(wa_link(setting('wa'), 'Halo petugas ' . setting('nama_desa') . ', saya ingin mengajukan permintaan data pribadi: (salinan / perbaikan / penghapusan / tarik persetujuan). Kode terkait: ')) ?>" target="_blank" rel="noopener">WhatsApp desa</a><?php if (setting('email') !== ''): ?> atau email <a href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a><?php endif; ?>. Sebutkan jenis permintaan (salinan, perbaikan, penghapusan, atau tarik persetujuan), nama yang sebelumnya digunakan, dan kode terkait bila ada, misalnya kode surat SRT- atau aspirasi ADU-.</p>
+    <p style="margin:0">Petugas mencocokkan data melalui nomor atau email yang sama dengan yang sebelumnya Anda gunakan, lalu menindaklanjutinya sesuai UU Pelindungan Data Pribadi dan memberi tahu hasilnya. Anda juga dapat datang langsung ke kantor desa di jam layanan.</p>
   </div>
   </details>
 </div></div>

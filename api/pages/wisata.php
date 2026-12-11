@@ -74,7 +74,7 @@ require __DIR__ . '/../inc/header.php';
 </div></section>
 
 <section class="sec" id="kode-etik" aria-labelledby="judul-etik"><div class="wrap">
-  <div class="kepala"><div><h2 id="judul-etik">Kode etik pengunjung</h2><p>Supaya alam tetap lestari, warga nyaman, dan kunjunganmu aman.</p></div></div>
+  <div class="kepala"><div><h2 id="judul-etik">Kode etik pengunjung</h2><p>Agar alam tetap lestari, warga nyaman, dan kunjungan Anda aman.</p></div></div>
   <div class="etik-grid">
     <?php $etikKhusus = []; foreach ($etik as $grupEtik => $aturan): if (stripos($grupEtik, 'rombongan') === 0) { $etikKhusus = $aturan; continue; } ?>
       <div class="etik-kartu"><h3><?= e($grupEtik) ?></h3><ul class="etik"><?php foreach ($aturan as $a): ?><li><?= e($a) ?></li><?php endforeach; ?></ul></div>
@@ -84,14 +84,14 @@ require __DIR__ . '/../inc/header.php';
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 3-4s3 1.5 3 4"/></svg>
     <p><b>Datang rombongan?</b> <?= e(teks('teks_rombongan')) ?> <?= e(teks('teks_izin_khusus')) ?></p>
     <div class="etik-aksi">
-      <a class="btn btn-navy btn-sm" href="<?= e(wa_link(setting('wa'), str_replace('{wisata}', 'wisata desa', teks('wa_rombongan')))) ?>" target="_blank" rel="noopener">Kabari pengelola lewat WhatsApp</a>
+      <a class="btn btn-navy btn-sm" href="<?= e(wa_link(setting('wa'), str_replace('{wisata}', 'wisata desa', teks('wa_rombongan')))) ?>" target="_blank" rel="noopener">Beri tahu pengelola melalui WhatsApp</a>
       <a class="btn btn-ghost btn-sm" href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Izin KKN atau penelitian</a>
     </div>
   </div>
 </div></section>
 
 <div class="sec sec-putih"><div class="wrap">
-  <div class="kepala"><div><h2 id="peta">Peta wisata dan UMKM</h2><p>Tekan nama tempat untuk melihatnya di Google Maps, atau tekan Rute untuk petunjuk arah dari lokasimu.</p></div></div>
+  <div class="kepala"><div><h2 id="peta">Peta wisata dan UMKM</h2><p>Tekan nama tempat untuk melihatnya di Google Maps, atau tekan Rute untuk petunjuk arah dari lokasi Anda.</p></div></div>
   <?= peta_google('peta-wisata', $grupPeta, 'Peta Google wisata dan UMKM ' . setting('nama_desa')) ?>
 </div></div>
 <?php

@@ -353,7 +353,7 @@ function label_akses(array $w): array
 {
     $label = [['jalur-' . strtolower($w['tingkat_jalur'] ?? 'Mudah'), 'Jalur ' . strtolower($w['tingkat_jalur'] ?? 'Mudah')]];
     if (!empty($w['ramah_lansia'])) $label[] = ['akses-ya', 'Ramah lansia'];
-    if (!empty($w['ramah_kursi_roda'])) $label[] = ['akses-ya', 'Bisa kursi roda'];
+    if (!empty($w['ramah_kursi_roda'])) $label[] = ['akses-ya', 'Ramah kursi roda'];
     if (!empty($w['ada_toilet'])) $label[] = ['akses-netral', 'Ada toilet'];
     return $label;
 }
@@ -570,7 +570,7 @@ function kontribusi_sdg(?array $d = null): array
     $sehat = q1("SELECT label, nilai, satuan FROM statistik WHERE kategori = 'Kesehatan' ORDER BY urutan, id LIMIT 1");
     if ($sehat) $tambah(3, angka($sehat['nilai']) . ($sehat['satuan'] === '%' ? '%' : ' ' . $sehat['satuan']), mb_strtolower($sehat['label']));
     $posyandu = (int) q1("SELECT COUNT(*) AS n FROM agenda WHERE judul LIKE '%osyandu%' AND tanggal >= ?", [date('Y-m-d')])['n'];
-    if ($posyandu) $tambah(3, (string) $posyandu, 'jadwal posyandu bisa disimpan ke kalender HP');
+    if ($posyandu) $tambah(3, (string) $posyandu, 'jadwal posyandu dapat disimpan ke kalender ponsel');
 
     $jUmkm = (int) q1('SELECT COUNT(*) AS n FROM umkm')['n'];
     if ($jUmkm) $tambah(8, (string) $jUmkm, 'usaha warga dijual langsung tanpa perantara');
@@ -615,14 +615,14 @@ function siapkan_foto_aspirasi(array $berkas): array
         $kode = (int) ($berkas['error'][$i] ?? UPLOAD_ERR_NO_FILE);
         if ($kode === UPLOAD_ERR_NO_FILE) continue;
         if (count($hasil) >= FOTO_ASPIRASI_MAKS) { $error[] = 'Maksimal ' . FOTO_ASPIRASI_MAKS . ' foto.'; break; }
-        if ($kode !== UPLOAD_ERR_OK) { $error[] = 'Foto "' . $n . '" gagal diunggah. Coba foto yang lebih kecil.'; continue; }
+        if ($kode !== UPLOAD_ERR_OK) { $error[] = 'Foto "' . $n . '" gagal diunggah. Silakan coba foto yang lebih kecil.'; continue; }
         $isi = (string) file_get_contents($berkas['tmp_name'][$i]);
         $info = @getimagesizefromstring($isi);
         if (!$info || !in_array($info['mime'], ['image/jpeg', 'image/png', 'image/webp'], true)) { $error[] = 'Berkas "' . $n . '" bukan foto JPG, PNG, atau WEBP.'; continue; }
         if (strlen($isi) > 8 * 1024 * 1024) { $error[] = 'Foto "' . $n . '" lebih dari 8 MB.'; continue; }
         if (function_exists('imagecreatefromstring')) {
             $gb = @imagecreatefromstring($isi);
-            if (!$gb) { $error[] = 'Foto "' . $n . '" tidak bisa dibaca.'; continue; }
+            if (!$gb) { $error[] = 'Foto "' . $n . '" tidak dapat dibaca.'; continue; }
             [$w, $h] = [imagesx($gb), imagesy($gb)];
             $skala = min(1, 1280 / max($w, $h));
             $w2 = max(1, (int) round($w * $skala)); $h2 = max(1, (int) round($h * $skala));
@@ -711,7 +711,7 @@ function simpan_survei(string $jenis, string $kode, int $nilai, string $komentar
     $data = $jenis === 'surat'
         ? q1("SELECT layanan_nama AS layanan FROM surat WHERE kode = ? AND status = 'Selesai'", [$kode])
         : q1("SELECT kategori AS layanan FROM aspirasi WHERE kode = ? AND status = 'Selesai'", [$kode]);
-    if (!$data) return 'Penilaian bisa diberikan setelah statusnya Selesai.';
+    if (!$data) return 'Penilaian dapat diberikan setelah statusnya Selesai.';
     if (survei_ada($jenis, $kode)) return 'Kode ini sudah memberi penilaian. Terima kasih!';
     q('INSERT INTO survei (jenis, kode, layanan, nilai, komentar) VALUES (?, ?, ?, ?, ?)', [$jenis, $kode, $data['layanan'], $nilai, $komentar]);
     return null;
@@ -722,7 +722,7 @@ function survei_form(string $jenis, string $kode, string $aksi, ?string $error =
 {
     $sudah = survei_ada($jenis, $kode);
     if ($sudah) {
-        return '<div class="survei survei-selesai" role="status"><b>Terima kasih atas penilaianmu.</b> Kamu memberi nilai ' . (int) $sudah['nilai'] . ' dari 5 (' . e(SURVEI_LABEL[(int) $sudah['nilai']]) . '). Penilaian warga membantu desa memperbaiki pelayanan.</div>';
+        return '<div class="survei survei-selesai" role="status"><b>Terima kasih atas penilaian Anda.</b> Anda memberi nilai ' . (int) $sudah['nilai'] . ' dari 5 (' . e(SURVEI_LABEL[(int) $sudah['nilai']]) . '). Penilaian warga membantu desa memperbaiki pelayanan.</div>';
     }
     $id = 'sv-' . preg_replace('/\W/', '', $kode);
     $html = '<form class="survei" method="post" action="' . e($aksi) . '">'
@@ -777,7 +777,7 @@ function sumber_foto(string $foto, string $sumber = ''): string
 {
     if (trim($sumber) !== '') return trim($sumber);
     if (str_starts_with($foto, '/assets/img/') && str_ends_with($foto, '.svg')) return 'Ilustrasi vektor karya tim website';
-    if (str_starts_with($foto, '/foto?')) return 'Foto kiriman pemilik usaha lewat form Ajukan produk';
+    if (str_starts_with($foto, '/foto?')) return 'Foto kiriman pemilik usaha melalui form Ajukan produk';
     return '';
 }
 
@@ -819,41 +819,41 @@ const TEKS_BAWAAN = [
     'kaki_tautan_2'       => "Anggaran desa (APBDes) | /data-desa?grup=Transparansi\nData desa | /data-desa\nWisata dan budaya | /wisata\nKerja dan pelatihan | /umkm?bagian=kerja\nCuaca darat dan laut | /data-desa?grup=Cuaca",
     'warna_utama'         => '#0B3C5D',
     'warna_aksen'         => '#F08A3C',
-    'tur_langkah'         => "Selamat datang | Ini website resmi {desa}. Tur singkat ini menunjukkan bagian yang paling sering dipakai.\nMenu utama | Semua halaman ada di menu ini: profil desa, layanan, informasi, wisata, ekonomi, kabar desa, dan kontak.\nAjukan surat | Urus surat dari rumah. Kamu mendapat kode lacak untuk memantau prosesnya.\nAkses cepat | Layanan yang paling sering dicari warga dan pengunjung, termasuk nomor darurat.\nTanya asisten | Punya pertanyaan? Asisten menjawab pertanyaan umum seputar desa kapan saja.",
+    'tur_langkah'         => "Selamat datang | Ini website resmi {desa}. Tur singkat ini menunjukkan bagian yang paling sering digunakan.\nMenu utama | Semua halaman ada di menu ini: profil desa, layanan, informasi, wisata, ekonomi, kabar desa, dan kontak.\nAjukan surat | Urus surat dari rumah. Anda mendapat kode lacak untuk memantau prosesnya.\nAkses cepat | Layanan yang paling sering dicari warga dan pengunjung, termasuk nomor darurat.\nTanya asisten | Punya pertanyaan? Asisten menjawab pertanyaan umum seputar desa kapan saja.",
     'catatan_dummy'       => 'Data, nama, dan foto di website ini adalah contoh untuk lomba IIT EcoQuest 2026.',
     'sejarah_linimasa'    => "1950-an | Permukiman nelayan tumbuh di pesisir utara Mauk.\n1980-an | Tambak bandeng dan udang mulai banyak dibuka warga.\n2000-an | Jalan desa diperkeras dan sekolah dasar bertambah.\n2015 | Penanaman mangrove bersama warga dan sekolah dimulai.\n2026 | Layanan surat dan informasi desa tersedia secara daring.",
     'sumber_grafik'       => 'BPS, Kecamatan Mauk Dalam Angka 2025',
     'label_status'        => 'Konsep website desa untuk IIT EcoQuest 2026',
-    'teks_kaki'           => 'Konsep portal layanan dan informasi publik {desa}, {kecamatan}, yang kami rancang untuk IIT EcoQuest 2026. Semua isinya siap diganti data resmi desa lewat CMS.',
-    'teks_hak_cipta'      => 'Foto, gambar, dan angka bertanda ilustrasi dipakai sebagai gambaran.',
-    'teks_foto_ilustrasi' => 'Foto di website ini adalah foto ilustrasi dari sumber lain, karena dokumentasi {desa} di internet masih sedikit. Hak cipta tetap milik pemiliknya, dan petugas bisa menggantinya dengan foto asli lewat CMS.',
+    'teks_kaki'           => 'Konsep portal layanan dan informasi publik {desa}, {kecamatan}, yang kami rancang untuk IIT EcoQuest 2026. Semua isinya siap diganti data resmi desa melalui CMS.',
+    'teks_hak_cipta'      => 'Foto, gambar, dan angka bertanda ilustrasi digunakan sebagai gambaran.',
+    'teks_foto_ilustrasi' => 'Foto di website ini adalah foto ilustrasi dari sumber lain, karena dokumentasi {desa} di internet masih sedikit. Hak cipta tetap milik pemiliknya, dan petugas dapat menggantinya dengan foto asli melalui CMS.',
     'label_foto'          => 'Foto ilustrasi',
     'teks_foto_beranda'   => 'Foto ilustrasi suasana pesisir',
     'teks_angka_ilustrasi' => 'Angka gambaran, disusun mengikuti format data desa.',
     'catatan_logo'        => 'Logo dirancang tim website dengan bantuan alat AI, bukan lambang resmi Pemerintah {desa}.',
     // 12w: teks pembuka setiap halaman dan bagian (CMS > Pengaturan > Teks halaman)
     'intro_layanan'       => 'Layanan warga dan keterbukaan informasi {desa}: ajukan surat, sampaikan aspirasi, pantau bantuan sosial, anggaran, dan pembangunan.',
-    'intro_aspirasi'      => 'Sampaikan aspirasi, pengaduan, atau pertanyaan. Kamu mendapat kode lacak, dan perkembangannya tampil di Papan Aspirasi.',
+    'intro_aspirasi'      => 'Sampaikan aspirasi, pengaduan, atau pertanyaan. Anda mendapat kode lacak, dan perkembangannya tampil di Papan Aspirasi.',
     'intro_data'          => 'Data kependudukan, pemerintahan, pendidikan, kesehatan, permukiman, perikanan, pertanian, ekonomi, dan infrastruktur {desa}, ditambah prakiraan cuaca darat dan laut.',
-    'intro_surat'         => 'Ajukan surat keterangan dan izin KKN atau penelitian dari HP, lacak prosesnya, lalu cukup sekali datang ke kantor desa untuk tanda tangan.',
-    'intro_bansos'        => 'Program bantuan untuk keluarga, nelayan, petani, pelajar, dan pelaku usaha, beserta syarat, cara daftar, dan penyalurannya yang bisa dipantau terbuka.',
+    'intro_surat'         => 'Ajukan surat keterangan dan izin KKN atau penelitian dari ponsel, lacak prosesnya, lalu cukup sekali datang ke kantor desa untuk tanda tangan.',
+    'intro_bansos'        => 'Program bantuan bagi keluarga, nelayan, petani, pelajar, dan pelaku usaha, lengkap dengan syarat, cara mendaftar, dan penyaluran yang dapat dipantau secara terbuka.',
     'intro_cuaca'         => 'Prakiraan 4 hari untuk sawah dan kebun, gelombang untuk nelayan dan wisata pantai, lengkap dengan saran sederhana.',
     'intro_cuaca_darat'   => 'Untuk petani, pekebun kelapa, dan warga yang menjemur hasil panen.',
     'intro_cuaca_laut'    => 'Untuk nelayan perahu kecil, pengunjung pantai, dan kegiatan di mangrove.',
-    'intro_wisata'        => 'Pantai, mangrove, kampung nelayan, sawah, kerajinan, dan kuliner warga. Semua pengunjung bisa langsung datang tanpa surat izin.',
+    'intro_wisata'        => 'Pantai, mangrove, kampung nelayan, sawah, kerajinan, dan kuliner warga. Semua pengunjung dapat langsung datang tanpa surat izin.',
     'intro_budaya'        => 'Tradisi pesisir, kesenian, dan kuliner yang masih hidup di tengah warga.',
     'intro_wisata_beranda' => 'Pantai dan mangrove, kampung nelayan, sawah, kerajinan, sampai tradisi dan kuliner warga.',
-    'intro_umkm'          => 'Olahan hasil laut, kelapa, dan kerajinan buatan warga. Pesan langsung ke pembuatnya lewat WhatsApp, tanpa perantara.',
-    'intro_umkm_beranda'  => 'Pesan langsung ke pembuatnya lewat WhatsApp, tanpa perantara.',
-    'intro_umkm_ajukan'   => 'Nelayan, pengolah ikan, pengrajin batok, atau pembuat kue rumahan di {desa} bisa menitipkan produknya di website desa, gratis.',
+    'intro_umkm'          => 'Olahan hasil laut, kelapa, dan kerajinan buatan warga. Pesan langsung ke pembuatnya melalui WhatsApp, tanpa perantara.',
+    'intro_umkm_beranda'  => 'Pesan langsung ke pembuatnya melalui WhatsApp, tanpa perantara.',
+    'intro_umkm_ajukan'   => 'Nelayan, pengolah ikan, pengrajin batok, atau pembuat kue rumahan di {desa} dapat menitipkan produknya di website desa, gratis.',
     'intro_kerja'         => 'Peluang kerja dari warga dan usaha di {desa}, lowongan dari sumber resmi pemerintah, dan pelatihan gratis untuk menambah keterampilan.',
     'intro_kerja_pasang'  => 'Untuk pemilik tambak, nelayan, UMKM, BUMDes, dan kelompok warga di {desa}. Gratis.',
     'intro_agenda'        => 'Berita dan pengumuman dari pemerintah desa, agenda kegiatan warga, dan ajakan menjadi relawan gotong royong.',
     'intro_galeri'        => 'Foto kegiatan dan sudut desa. Sumber setiap foto tertulis di bawahnya dan di daftar Sumber dan kredit foto.',
-    'intro_kontak'        => 'Hubungi petugas desa, cek jam layanan, dan simpan nomor darurat yang bisa langsung ditelepon dari HP.',
-    'profil_ajakan'       => 'Warga dan pengunjung bisa ikut tanam mangrove dan bersih pantai, menyampaikan aspirasi yang perkembangannya terbuka, dan menitipkan produk UMKM sendiri di website desa.',
+    'intro_kontak'        => 'Hubungi petugas desa, periksa jam layanan, dan simpan nomor darurat yang dapat langsung ditelepon dari ponsel.',
+    'profil_ajakan'       => 'Warga dan pengunjung dapat ikut tanam mangrove dan bersih pantai, menyampaikan aspirasi yang perkembangannya terbuka, dan menitipkan produk UMKM sendiri di website desa.',
     'batas_utara'         => 'Laut Jawa',
-    'teks_rombongan'      => 'Pengunjung dan rombongan wisata bisa langsung datang tanpa surat izin. Rombongan besar (20 orang ke atas atau naik bus) sebaiknya mengabari pengelola dulu supaya parkir dan pemandu siap.',
+    'teks_rombongan'      => 'Pengunjung dan rombongan wisata dapat langsung datang tanpa surat izin. Rombongan besar (20 orang ke atas atau naik bus) sebaiknya memberi tahu pengelola terlebih dahulu agar parkir dan pemandu siap.',
     'teks_izin_khusus'    => 'Surat izin dari desa hanya diperlukan untuk KKN, penelitian, dan pengambilan gambar untuk keperluan komersial.',
     'wa_rombongan'        => 'Halo pengelola wisata {desa}, kami rombongan dari (nama sekolah atau komunitas). Rencana datang tanggal (tanggal) ke {wisata}, sekitar (jumlah) orang, naik (bus, elf, atau motor). Kami (perlu atau tidak perlu) pemandu.',
     'eko_judul'           => 'Menjaga pesisir {nama}',
@@ -861,7 +861,7 @@ const TEKS_BAWAAN = [
     'eko_catatan'         => 'Kegiatan dan kawasan di atas adalah gambaran program lingkungan untuk desa pesisir.',
     'eko_sdg'             => '13, 14, 15',
     'eko_kata_agenda'     => 'mangrove, pantai, sampah, pohon',
-    'kerja_sumber'        => "Karirhub Kemnaker | Lowongan resmi dari perusahaan di seluruh Indonesia, termasuk Kabupaten Tangerang. Melamar memakai akun SIAPkerja. | https://karirhub.kemnaker.go.id\nSkillhub Kemnaker | Pelatihan kerja gratis di balai latihan kerja (BLK). Pendaftaran dibuka per batch. | https://skillhub.kemnaker.go.id\nDisnaker Kabupaten Tangerang | Kartu pencari kerja (AK-1), bursa kerja, dan pembekalan kerja ke luar negeri. Kantor desa bisa membantu surat pengantar dan surat domisili. |",
+    'kerja_sumber'        => "Karirhub Kemnaker | Lowongan resmi dari perusahaan di seluruh Indonesia, termasuk Kabupaten Tangerang. Melamar menggunakan akun SIAPkerja. | https://karirhub.kemnaker.go.id\nSkillhub Kemnaker | Pelatihan kerja gratis di balai latihan kerja (BLK). Pendaftaran dibuka per batch. | https://skillhub.kemnaker.go.id\nDisnaker Kabupaten Tangerang | Kartu pencari kerja (AK-1), bursa kerja, dan pembekalan kerja ke luar negeri. Kantor desa dapat membantu surat pengantar dan surat domisili. |",
 ];
 
 function teks(string $kunci): string

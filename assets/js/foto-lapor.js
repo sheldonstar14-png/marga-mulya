@@ -49,7 +49,7 @@
       });
       fig.append(img, hapus); kotak.append(fig);
     });
-    if (kelebihan) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Hanya 3 foto pertama yang dipakai.'; kotak.append(p); }
+    if (kelebihan) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Hanya 3 foto pertama yang digunakan.'; kotak.append(p); }
   });
   // Setelah satu foto dihapus, gambar ulang pratinjau tanpa memperkecil ulang
   input.addEventListener('ulang', () => {

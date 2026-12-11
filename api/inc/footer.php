@@ -5,7 +5,7 @@
       <div class="kaki-identitas">
         <a class="brand brand-kaki" href="/"><span class="brand-kotak"><img class="brand-logo" src="/assets/img/logo-mark.png?v=2" alt="" width="64" height="35" loading="lazy"></span><span class="brand-teks"><b><?= e(str_replace('Desa ', '', setting('nama_desa'))) ?></b><small><?= e(nama_kabupaten()) ?></small></span></a>
         <p><?= e(teks('teks_kaki')) ?></p>
-        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M12 8v8M8 12h8"/></svg>Buat pintasan di HP</button>
+        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M12 8v8M8 12h8"/></svg>Buat pintasan di ponsel</button>
       </div>
       <div>
         <h3><?= e(teks('kaki_judul_1')) ?></h3>
@@ -55,10 +55,10 @@
   </div>
 </dialog>
 <dialog class="kredit-dialog pasang-dialog" id="pasangDialog" aria-labelledby="judulPasang">
-  <div class="kredit-kepala"><h2 id="judulPasang">Buat pintasan website desa di HP</h2><button type="button" class="btn btn-ghost btn-sm" data-tutup aria-label="Tutup">&times;</button></div>
+  <div class="kredit-kepala"><h2 id="judulPasang">Buat pintasan website desa di ponsel</h2><button type="button" class="btn btn-ghost btn-sm" data-tutup aria-label="Tutup">&times;</button></div>
   <div class="kredit-isi">
     <div class="pasang-ios" hidden>
-      <p>Di iPhone atau iPad, lewat <b>Safari</b>:</p>
+      <p>Di iPhone atau iPad, melalui <b>Safari</b>:</p>
       <ol class="pasang-langkah">
         <li>Buka website ini di Safari (bukan di aplikasi WhatsApp atau Instagram).</li>
         <li>Tekan tombol <b>Bagikan</b> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-label="ikon Bagikan" role="img" style="display:inline;vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8"/></svg> di bagian bawah layar.</li>
@@ -66,14 +66,14 @@
       </ol>
     </div>
     <div class="pasang-lain" hidden>
-      <p>Di HP Android dengan Chrome:</p>
+      <p>Di ponsel Android dengan Chrome:</p>
       <ol class="pasang-langkah">
         <li>Tekan tombol menu <b>&#8942;</b> di kanan atas.</li>
         <li>Pilih <b>Tambahkan ke layar utama</b>, lalu pilih <b>Buat pintasan</b>.</li>
-        <li>Ikon desa muncul di layar HP. Tekan ikon itu untuk langsung membuka website desa.</li>
+        <li>Ikon desa muncul di layar ponsel. Tekan ikon itu untuk langsung membuka website desa.</li>
       </ol>
     </div>
-    <p class="hint">Pintasan ini bukan aplikasi. Fungsinya sama seperti bookmark: website tetap dibuka di browser HP dan tetap memerlukan internet.</p>
+    <p class="hint">Pintasan ini bukan aplikasi. Fungsinya sama seperti bookmark: website tetap dibuka di browser ponsel dan tetap memerlukan internet.</p>
   </div>
 </dialog>
 <script>
@@ -87,7 +87,7 @@
   })();
 </script>
 <script>
-  // Tombol menu untuk layar HP
+  // Tombol menu untuk layar ponsel
   const tombol = document.getElementById('menuBtn'), nav = document.getElementById('nav');
   tombol.addEventListener('click', () => {
     nav.classList.toggle('open');
@@ -113,7 +113,21 @@
     <button type="button" id="asistenAwal">Menu awal</button>
   </div>
 </section>
-<script src="/assets/js/akses.js?v=13"></script>
+<div class="aksesibel" id="aksesibel">
+  <button type="button" class="aksesibel-btn" id="aksesibelBtn" aria-expanded="false" aria-controls="aksesibelPanel"><span aria-hidden="true">Aa</span><span class="sr-only">Pengaturan tampilan: ukuran teks dan kontras</span></button>
+  <div class="aksesibel-panel" id="aksesibelPanel" role="dialog" aria-label="Pengaturan tampilan" hidden>
+    <p class="ap-judul">Ukuran teks</p>
+    <div class="ap-ukuran" role="group" aria-label="Ukuran teks">
+      <button type="button" data-teks="-1" aria-label="Teks lebih kecil">A&minus;</button>
+      <button type="button" data-teks="0" aria-label="Teks normal">A</button>
+      <button type="button" data-teks="1" aria-label="Teks besar">A+</button>
+      <button type="button" data-teks="2" aria-label="Teks sangat besar">A++</button>
+    </div>
+    <label class="ap-kontras"><input type="checkbox" id="apKontras"> <span>Kontras tinggi</span></label>
+    <button type="button" class="ap-ulang" id="apUlang">Kembalikan ke tampilan awal</button>
+  </div>
+</div>
+<script src="/assets/js/akses.js?v=13g"></script>
 <script src="/assets/js/animasi.js?v=13e" defer></script>
 <script src="/assets/js/asisten.js?v=12s"></script>
 <script src="/assets/js/peta.js?v=12s3" defer></script>

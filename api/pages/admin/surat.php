@@ -15,14 +15,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $status = (string) ($_POST['status'] ?? '');
     $catatan = trim((string) ($_POST['catatan'] ?? ''));
     if (!in_array($status, $daftarStatus, true) || mb_strlen($catatan) > 2000) redirect($kembali . '&gagal=' . urlencode('Status atau catatan tidak valid.'));
-    if ($status === 'Ditolak' && $catatan === '') redirect($kembali . '&gagal=' . urlencode('Tulis alasan penolakan di catatan supaya warga tahu yang harus dilengkapi.'));
+    if ($status === 'Ditolak' && $catatan === '') redirect($kembali . '&gagal=' . urlencode('Tulis alasan penolakan di catatan agar warga tahu yang harus dilengkapi.'));
     q('UPDATE surat SET status = ?, catatan = ?, diperbarui_pada = CURRENT_TIMESTAMP WHERE kode = ?', [$status, $catatan, $kode]);
     $hasil = 'tidak ada email';
     if ($status !== $s['status']) {
         require_once __DIR__ . '/../../inc/email.php';
         $hasil = email_surat($kode);
     }
-    redirect($kembali . '&ok=' . urlencode("$kode disimpan." . ($hasil === true ? ' Email terkirim ke warga.' : ' Kabari warga lewat tombol WhatsApp.')));
+    redirect($kembali . '&ok=' . urlencode("$kode disimpan." . ($hasil === true ? ' Email terkirim ke warga.' : ' Beri tahu warga melalui tombol WhatsApp.')));
 }
 
 $saring = (string) ($_GET['status'] ?? '');
@@ -37,7 +37,7 @@ $menuAdmin = 'surat';
 require __DIR__ . '/../../inc/admin-header.php';
 ?>
 <div class="head-row"><h2>Pengajuan surat online</h2><a class="btn btn-main btn-sm" href="/admin/antrean">Buka antrean hari ini</a></div>
-<details class="cara-pakai"><summary>Cara pakai halaman ini</summary><p>Siapkan surat sebelum warga datang. Saat status diubah menjadi <b>Siap diambil</b>, warga mendapat email (kalau mengisinya). Cocokkan nama dengan KTP asli saat surat diserahkan.</p></details>
+<details class="cara-pakai"><summary>Cara menggunakan halaman ini</summary><p>Siapkan surat sebelum warga datang. Saat status diubah menjadi <b>Siap diambil</b>, warga mendapat email (jika mengisinya). Cocokkan nama dengan KTP asli saat surat diserahkan.</p></details>
 <nav class="chips" aria-label="Saring status">
   <a class="chip <?= $saring === '' ? 'on' : '' ?>" href="/admin/surat">Semua</a>
   <?php foreach ($daftarStatus as $st): ?><a class="chip <?= $saring === $st ? 'on' : '' ?>" href="/admin/surat?status=<?= urlencode($st) ?>"><?= $st ?> (<?= (int) ($jumlah[$st] ?? 0) ?>)</a><?php endforeach; ?>
@@ -60,7 +60,7 @@ require __DIR__ . '/../../inc/admin-header.php';
           <textarea id="ct-<?= e($s['kode']) ?>" name="catatan" rows="3" placeholder="Contoh: Surat sudah ditandatangani. Bawa KTP asli."><?= e((string) $s['catatan']) ?></textarea></div>
         <div class="actions">
           <button class="btn btn-dark btn-sm">Simpan</button>
-          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="<?= e(wa_link($s['wa'], 'Halo ' . $s['nama'] . ', pengajuan ' . $s['layanan_nama'] . ' (kode ' . $s['kode'] . ') berstatus: ' . $s['status'] . '. Lacak di ' . url_dasar() . '/data-desa?grup=Layanan+surat&srt=' . $s['kode'])) ?>">Kabari lewat WhatsApp</a>
+          <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="<?= e(wa_link($s['wa'], 'Halo ' . $s['nama'] . ', pengajuan ' . $s['layanan_nama'] . ' (kode ' . $s['kode'] . ') berstatus: ' . $s['status'] . '. Lacak di ' . url_dasar() . '/data-desa?grup=Layanan+surat&srt=' . $s['kode'])) ?>">Beri tahu melalui WhatsApp</a>
         </div>
       </form>
     </details>

@@ -82,12 +82,12 @@ function ambilBatas(url, ms = 12000) {
     const t = tingkatHujan(h);
     const air = /pantai|mangrove|laut|pesisir/i.test(nama || '');
     const dalamRuang = tempatHujan().some(w => w.nama === nama) || jenis === 'Budaya';
-    if (dalamRuang) return t >= 2 ? 'Hujan diperkirakan turun, tapi kegiatan di sini berlangsung di dalam ruangan. Tetap bisa berkunjung.' : 'Cuaca mendukung. Kegiatan berlangsung di dalam ruangan.';
-    if (t === 0) return air ? 'Cuaca bersahabat untuk ke pesisir. Tetap cek jadwal air pasang.' : 'Cocok untuk jalan kaki dan berfoto di luar ruangan.';
-    if (t === 1) return 'Mungkin gerimis, biasanya siang atau sore. Datang pagi dan bawa payung' + (air ? ', dan hindari bermain air kalau angin mulai kencang.' : '.');
+    if (dalamRuang) return t >= 2 ? 'Hujan diperkirakan turun, tapi kegiatan di sini berlangsung di dalam ruangan. Tetap dapat berkunjung.' : 'Cuaca mendukung. Kegiatan berlangsung di dalam ruangan.';
+    if (t === 0) return air ? 'Cuaca bersahabat untuk ke pesisir. Tetap periksa jadwal air pasang.' : 'Cocok untuk jalan kaki dan berfoto di luar ruangan.';
+    if (t === 1) return 'Mungkin gerimis, biasanya siang atau sore. Datang pagi dan bawa payung' + (air ? ', dan hindari bermain air jika angin mulai kencang.' : '.');
     const pilihan = 'Pilihan yang tetap nyaman saat hujan: ' + tautanHujan(nama) + '.';
-    if (t === 3) return (air ? 'Hujan lebat diperkirakan turun. Ombak dan air pasang bisa tinggi, kunjungan ke pantai dan mangrove sebaiknya ditunda. ' : 'Hujan lebat atau petir diperkirakan turun. Hindari sawah terbuka dan pesisir. ') + pilihan;
-    return 'Hujan diperkirakan turun, biasanya mulai siang. ' + (air ? 'Pesisir bisa ditutup saat angin kencang, jadi cek kabar di WhatsApp desa sebelum berangkat. ' : 'Kalau tetap ke luar ruangan, datang pagi. ') + pilihan;
+    if (t === 3) return (air ? 'Hujan lebat diperkirakan turun. Ombak dan air pasang dapat tinggi, kunjungan ke pantai dan mangrove sebaiknya ditunda. ' : 'Hujan lebat atau petir diperkirakan turun. Hindari sawah terbuka dan pesisir. ') + pilihan;
+    return 'Hujan diperkirakan turun, biasanya mulai siang. ' + (air ? 'Pesisir dapat ditutup saat angin kencang, jadi periksa kabar di WhatsApp desa sebelum berangkat. ' : 'Jika tetap ke luar ruangan, datang pagi. ') + pilihan;
   };
 
   const namaHari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -130,7 +130,7 @@ function ambilBatas(url, ms = 12000) {
         tombol.textContent = 'Pesan untuk ' + tglPanjang(terbaik.tgl);
       }
     }).catch(() => {
-      el.querySelector('.wx-note').textContent = 'Prakiraan cuaca belum bisa dimuat. Periksa koneksi internet lalu muat ulang halaman.';
+      el.querySelector('.wx-note').textContent = 'Prakiraan cuaca belum dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.';
     });
   }
 
@@ -191,8 +191,8 @@ function ambilBatas(url, ms = 12000) {
   // Status perahu kecil dari tinggi gelombang (meter) dan angin (km/jam)
   window.statusLaut = function (m, angin) {
     if (m >= 2.5 || angin >= 40) return ['bahaya', 'Perahu kecil sebaiknya tidak melaut', 'Gelombang tinggi. Tambatkan perahu lebih jauh dari bibir pantai dan jauhi tepi pantai.'];
-    if (m >= 1.25 || angin >= 28) return ['waspada', 'Berbahaya untuk perahu motor tempel', 'Kalau tetap melaut, jangan jauh dari pantai, pakai pelampung, dan kabari keluarga jam pulang.'];
-    return ['aman', 'Aman untuk perahu kecil', 'Tetap bawa pelampung untuk semua awak dan HP di kantong kedap air.'];
+    if (m >= 1.25 || angin >= 28) return ['waspada', 'Berbahaya untuk perahu motor tempel', 'Jika tetap melaut, jangan jauh dari pantai, gunakan pelampung, dan beri tahu keluarga jam pulang.'];
+    return ['aman', 'Aman untuk perahu kecil', 'Tetap bawa pelampung untuk semua awak dan ponsel di kantong kedap air.'];
   };
   // Saran petani untuk satu hari dari ambilCuaca()
   window.saranTani = function (h) {
@@ -200,7 +200,7 @@ function ambilBatas(url, ms = 12000) {
     let status = 'aman';
     if (t === 0) saran.push('Cocok menjemur gabah dan kopra sepanjang hari');
     else if (t === 1) saran.push('Jemur gabah pagi, angkat sebelum siang');
-    else { saran.push('Tunda menjemur dan memupuk, pupuk bisa larut terbawa hujan'); status = 'waspada'; }
+    else { saran.push('Tunda menjemur dan memupuk, pupuk dapat larut terbawa hujan'); status = 'waspada'; }
     if (h.angin >= 20 || t >= 2) saran.push('jangan menyemprot pestisida');
     else saran.push('menyemprot paling baik pukul 07.00 sampai 10.00');
     if (h.mm >= 50 || h.kode >= 95) { saran.push('periksa saluran sawah dan tanggul tambak'); status = 'bahaya'; }
@@ -219,11 +219,11 @@ function ambilBatas(url, ms = 12000) {
     ambilCuaca(lat, lng).then(d => {
       const [nama] = infoCuaca(d.sekarang.kode), h = d.hari[0];
       isi(darat, nama + ', ' + d.sekarang.suhu + '°C', 'Hujan ' + h.hujan + '%, angin ' + h.angin + ' km/jam. ' + saranTani(h)[1].split(',')[0] + '.');
-    }).catch(() => isi(darat, 'Belum bisa dimuat', 'Periksa sinyal internet, lalu muat ulang.'));
+    }).catch(() => isi(darat, 'Belum dapat dimuat', 'Periksa sinyal internet, lalu muat ulang.'));
     Promise.all([ambilLaut(Number(lat) + 0.05, lng), ambilCuaca(Number(lat) + 0.05, lng).catch(() => null)]).then(([l, c]) => {
       const angin = c ? c.hari[0].angin : 0, [kelas, status] = statusLaut(l.hari[0].maks, angin);
       isi(laut, 'Gelombang ' + koma(l.sekarang) + ' m, maks ' + koma(l.hari[0].maks) + ' m', status + (angin ? ', angin ' + angin + ' km/jam' : '') + '.', kelas);
-    }).catch(() => isi(laut, 'Belum bisa dimuat', 'Cek juga kabar BMKG Maritim.'));
+    }).catch(() => isi(laut, 'Belum dapat dimuat', 'Periksa juga kabar BMKG Maritim.'));
   });
 
   // Halaman /cuaca: 4 hari darat dan laut
@@ -237,7 +237,7 @@ function ambilBatas(url, ms = 12000) {
           '<dl><div><dt>Peluang hujan</dt><dd>' + h.hujan + '%</dd></div><div><dt>Curah hujan</dt><dd>' + koma(h.mm) + ' mm</dd></div><div><dt>Angin</dt><dd>' + h.angin + ' km/jam</dd></div></dl>' +
           '<p class="hari-saran"><i aria-hidden="true">' + ikonStatus[st] + '</i><span>' + saran + '</span></p></article>';
       }).join('');
-    }).catch(() => { el.innerHTML = '<p class="muted">Prakiraan cuaca darat belum bisa dimuat. Periksa sinyal internet, lalu muat ulang halaman.</p>'; });
+    }).catch(() => { el.innerHTML = '<p class="muted">Prakiraan cuaca darat belum dapat dimuat. Periksa sinyal internet, lalu muat ulang halaman.</p>'; });
   });
   document.querySelectorAll('[data-cuaca-laut]').forEach(el => {
     Promise.all([ambilLaut(el.dataset.lat, el.dataset.lng), ambilCuaca(el.dataset.lat, el.dataset.lng).catch(() => null)]).then(([l, c]) => {
@@ -249,6 +249,6 @@ function ambilBatas(url, ms = 12000) {
           '<dl>' + (angin ? '<div><dt>Angin laut</dt><dd>' + angin + ' km/jam</dd></div><div><dt>Hembusan</dt><dd>' + hembus + ' km/jam</dd></div>' : '') + '<div><dt>Periode ombak</dt><dd>' + h.periode + ' detik</dd></div></dl>' +
           '<p class="hari-saran"><i aria-hidden="true">' + ikonStatus[st] + '</i><span><b>' + judul + '.</b> ' + saran + '</span></p></article>';
       }).join('');
-    }).catch(() => { el.innerHTML = '<p class="muted">Prakiraan gelombang belum bisa dimuat. Periksa sinyal internet, atau lihat <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener">BMKG Maritim</a>.</p>'; });
+    }).catch(() => { el.innerHTML = '<p class="muted">Prakiraan gelombang belum dapat dimuat. Periksa sinyal internet, atau lihat <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener">BMKG Maritim</a>.</p>'; });
   });
 })();

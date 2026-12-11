@@ -74,18 +74,18 @@ require __DIR__ . '/../../inc/admin-header.php';
   </div>
   <div class="panel qr-poster" id="poster">
     <h3>Poster QR antrean</h3>
-    <p class="small muted">Cetak dan tempel di meja layanan. Warga memindai dengan kamera HP untuk mengambil nomor.</p>
+    <p class="small muted">Cetak dan tempel di meja layanan. Warga memindai dengan kamera ponsel untuk mengambil nomor.</p>
     <div class="poster-isi">
-      <b class="poster-judul">Ambil nomor antrean dari HP</b>
+      <b class="poster-judul">Ambil nomor antrean dari ponsel</b>
       <div id="qr-antre" class="qr-gambar" data-qr="<?= e($alamatQr) ?>" role="img" aria-label="Kode QR antrean"></div>
-      <p>Pindai dengan kamera HP, pilih keperluan, lalu duduk menunggu. Nomormu dipanggil di layar HP.</p>
+      <p>Pindai dengan kamera ponsel, pilih keperluan, lalu duduk menunggu. Nomor Anda dipanggil di layar ponsel.</p>
       <small><?= e(setting('nama_desa')) ?> | Jam layanan <?= e(setting('jam_layanan')) ?></small>
     </div>
     <div class="actions" style="margin-top:12px">
       <button type="button" class="btn btn-dark btn-sm" onclick="window.print()">Cetak poster</button>
       <form method="post" action="/admin/antrean" onsubmit="return confirm('Ganti kode QR? Poster lama tidak berlaku lagi.')"><?= csrf_field() ?><button class="btn btn-ghost btn-sm" name="aksi" value="ganti-kode">Ganti kode QR</button></form>
     </div>
-    <p class="hint">Ganti kode kalau foto poster tersebar di media sosial, supaya orang tidak mengambil nomor dari rumah.</p>
+    <p class="hint">Ganti kode jika foto poster tersebar di media sosial, agar orang tidak mengambil nomor dari rumah.</p>
   </div>
 </div>
 <?php require __DIR__ . '/../../inc/admin-footer.php'; ?>

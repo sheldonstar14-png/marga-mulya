@@ -34,7 +34,7 @@ require __DIR__ . '/../../inc/header.php';
       <h1><?= e($d['produk'] ?? '(Belum ada nama produk)') ?></h1>
       <p class="du-usaha"><?= e(pisah_ilustrasi($d['nama_usaha'] ?? '')[0]) ?></p>
       <p class="du-harga"><?= rupiah($angka('harga')) ?> <span>/ <?= e($d['satuan'] ?? '') ?></span></p>
-      <span class="btn btn-wa btn-penuh" aria-disabled="true">Pesan lewat WhatsApp</span>
+      <span class="btn btn-wa btn-penuh" aria-disabled="true">Pesan melalui WhatsApp</span>
       <dl class="du-info"><div><dt>Pemilik</dt><dd><?= e(pisah_ilustrasi($d['pemilik'] ?? '')[0]) ?></dd></div></dl>
       <?php foreach (paragraf_teks((string) ($d['deskripsi'] ?? '')) as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
     </div>

@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $prog) {
     }
 
     $dipilih = array_map('intval', (array) ($_POST['id'] ?? []));
-    if (!$dipilih) redirect($kembali . '&gagal=' . urlencode('Centang dulu penerima yang mau diubah.'));
+    if (!$dipilih) redirect($kembali . '&gagal=' . urlencode('Centang dulu penerima yang ingin diubah.'));
     $tanda = implode(',', array_fill(0, count($dipilih), '?'));
 
     if ($aksi === 'salur') {
@@ -80,7 +80,7 @@ $menuAdmin = 'bansos';
 require __DIR__ . '/../../inc/admin-header.php';
 ?>
 <h2>Penerima bansos</h2>
-<details class="cara-pakai"><summary>Cara pakai halaman ini</summary><p>Daftar ini dipakai untuk fitur Pantau bansos di website. Di website nama tampil disamarkan, dan warga hanya bisa mengecek dengan nama lengkap + RT. <b>Jangan menulis NIK, nomor KK, atau alamat lengkap.</b> Nama dihapus otomatis 30 hari setelah tanggal program selesai.</p></details>
+<details class="cara-pakai"><summary>Cara menggunakan halaman ini</summary><p>Daftar ini digunakan untuk fitur Pantau bansos di website. Di website nama tampil disamarkan, dan warga hanya dapat memeriksa dengan nama lengkap + RT. <b>Jangan menulis NIK, nomor KK, atau alamat lengkap.</b> Nama dihapus otomatis 30 hari setelah tanggal program selesai.</p></details>
 
 <?php if (!$program): ?>
   <p>Belum ada program. <a href="/admin/bantuan?aksi=tambah">Tambah program bantuan dulu</a>.</p>
@@ -145,7 +145,7 @@ require __DIR__ . '/../../inc/admin-header.php';
   <form class="panel" method="post" action="/admin/bansos">
     <?= csrf_field() ?><input type="hidden" name="program" value="<?= $pilih ?>"><input type="hidden" name="aksi" value="tambah">
     <h3>Tambah penerima</h3>
-    <p class="small muted">Satu baris satu penerima, dengan format <b>Nama lengkap; RT; RW</b>. Bisa ditempel langsung dari Excel (kolom nama, RT, RW). Baris yang berisi deretan angka panjang otomatis ditolak supaya NIK tidak ikut masuk.</p>
+    <p class="small muted">Satu baris satu penerima, dengan format <b>Nama lengkap; RT; RW</b>. Dapat ditempel langsung dari Excel (kolom nama, RT, RW). Baris yang berisi deretan angka panjang otomatis ditolak agar NIK tidak ikut masuk.</p>
     <div class="field"><label for="daftar">Daftar penerima</label>
       <textarea id="daftar" name="daftar" rows="10" placeholder="Asep Saepudin; 01; 01&#10;Iis Rohayati; 01; 01"></textarea></div>
     <button class="btn btn-main">Tambahkan</button>

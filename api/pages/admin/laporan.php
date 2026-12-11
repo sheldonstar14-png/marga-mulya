@@ -24,7 +24,7 @@ require __DIR__ . '/../../inc/admin-header.php';
 ?>
 <div class="laporan-alat">
   <h2>Laporan bulanan untuk kepala desa</h2>
-  <p class="muted">Ringkasan otomatis dari semua data website. Tidak memuat nama atau kontak warga, jadi aman dicetak dan dikirim lewat email.
+  <p class="muted">Ringkasan otomatis dari semua data website. Tidak memuat nama atau kontak warga, jadi aman dicetak dan dikirim melalui email.
     Laporan bulan lalu dikirim otomatis ke <b><?= e(setting('email_laporan') ?: 'alamat yang belum diisi') ?></b> setiap tanggal 1.</p>
   <form method="get" action="/admin/laporan" class="actions" style="align-items:end">
     <div class="field" style="margin:0"><label for="bulan">Bulan</label>

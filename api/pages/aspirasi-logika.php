@@ -22,13 +22,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['aksi'] ?? '') === 'aspiras
     if ($anonim) $adu['nama'] = 'Anonim';
     if (!empty($_POST['website'])) $errorAdu[] = 'Aspirasi tidak dapat diproses.';
     if (mb_strlen($adu['nama']) < 2 || mb_strlen($adu['nama']) > 150) $errorAdu[] = 'Isi nama (2 sampai 150 huruf), atau centang Kirim tanpa nama.';
-    if (empty($_POST['setuju_data'])) $errorAdu[] = 'Centang persetujuan penggunaan data supaya aspirasimu bisa diproses.';
+    if (empty($_POST['setuju_data'])) $errorAdu[] = 'Centang persetujuan penggunaan data agar aspirasi Anda dapat diproses.';
     if ($adu['email'] !== '' && (!filter_var($adu['email'], FILTER_VALIDATE_EMAIL) || strlen($adu['email']) > 150)) $errorAdu[] = 'Alamat email belum benar.';
     if ($wa !== '' && (strlen($wa) < 10 || strlen($wa) > 15)) $errorAdu[] = 'Nomor WhatsApp 10 sampai 15 digit.';
-    if (!$anonim && $adu['email'] === '' && $wa === '') $errorAdu[] = 'Isi email atau nomor WhatsApp supaya petugas bisa mengabari perkembangannya, atau centang Kirim tanpa nama dan simpan kode lacaknya.';
+    if (!$anonim && $adu['email'] === '' && $wa === '') $errorAdu[] = 'Isi email atau nomor WhatsApp agar petugas dapat memberi tahu perkembangannya, atau centang Kirim tanpa nama dan simpan kode lacaknya.';
     if (!in_array($adu['kategori'], $kategoriAspirasi, true)) $errorAdu[] = 'Pilih kategori dari daftar.';
     if (mb_strlen($adu['lokasi']) > 150) $errorAdu[] = 'Lokasi maksimal 150 huruf.';
-    if (mb_strlen($adu['isi']) < 15 || mb_strlen($adu['isi']) > 2000) $errorAdu[] = 'Ceritakan aspirasimu 15 sampai 2.000 huruf.';
+    if (mb_strlen($adu['isi']) < 15 || mb_strlen($adu['isi']) > 2000) $errorAdu[] = 'Ceritakan aspirasi Anda 15 sampai 2.000 huruf.';
 
     [$fotoAdu, $errorFoto] = siapkan_foto_aspirasi($_FILES['foto'] ?? []);
     $errorAdu = array_merge($errorAdu, $errorFoto);

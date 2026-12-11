@@ -13,7 +13,7 @@ if ($sub === '') {
 }
 if ($sub === 'keluar') {
     akhiri_login();
-    redirect('/admin?ok=' . urlencode('Kamu sudah keluar.'));
+    redirect('/admin?ok=' . urlencode('Anda sudah keluar.'));
 }
 
 $admin = wajib_login(); // semua halaman di bawah ini wajib login
@@ -46,7 +46,7 @@ if ((isset($halamanAdmin[$sub]) || isset($CRUD[$sub])) && !$bolehBuka) {
     }
     $judulAdmin = 'Tidak ada akses';
     require __DIR__ . '/../../inc/admin-header.php';
-    echo '<h2>Menu ini tidak tersedia untuk akunmu</h2><p class="muted">Minta Super admin menambahkan akses lewat menu Akun admin kalau kamu memang perlu membukanya.</p><p><a class="btn btn-dark btn-sm" href="/admin/dashboard">Kembali ke dashboard</a></p>';
+    echo '<h2>Menu ini tidak tersedia untuk akun Anda</h2><p class="muted">Minta Super admin menambahkan akses melalui menu Akun admin jika Anda memang perlu membukanya.</p><p><a class="btn btn-dark btn-sm" href="/admin/dashboard">Kembali ke dashboard</a></p>';
     require __DIR__ . '/../../inc/admin-footer.php';
     return;
 }

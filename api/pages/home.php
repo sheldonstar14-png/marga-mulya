@@ -41,7 +41,7 @@ $sdgEko = sdg_daftar(teks('eko_sdg'));
 // Dicari di browser, jadi hasilnya selalu sama dengan isi CMS dan tidak ada jawaban karangan.
 $indeksCari = [
     ['Ajukan surat dari rumah', 'surat sktm domisili usaha pengantar nikah keterangan', '/data-desa?grup=Layanan+surat#surat'],
-    ['Cek penerima bantuan sosial', 'bansos bantuan blt penerima cek', '/data-desa?grup=Pantau+bansos#cek-bansos'],
+    ['Periksa penerima bantuan sosial', 'bansos bantuan blt penerima periksa', '/data-desa?grup=Pantau+bansos#cek-bansos'],
     ['Kirim aspirasi atau laporan', 'aspirasi lapor pengaduan keluhan jalan rusak lampu', '/data-desa?grup=Aspirasi#aspirasi'],
     ['Papan aspirasi warga', 'aspirasi perkembangan status laporan', '/data-desa?grup=Aspirasi#papan'],
     ['Nomor darurat', 'darurat polisi ambulans pemadam kebakaran 112 sar', '/kontak#darurat'],
@@ -252,7 +252,7 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
       </a>
     <?php endforeach; ?>
   </div>
-  <p class="ajak-umkm">Punya usaha di <?= e(str_replace('Desa ', '', $namaDesa)) ?>? <a href="/umkm#ajukan">Titipkan produkmu di website desa, gratis</a>.</p>
+  <p class="ajak-umkm">Punya usaha di <?= e(str_replace('Desa ', '', $namaDesa)) ?>? <a href="/umkm#ajukan">Titipkan produk Anda di website desa, gratis</a>.</p>
 </div></section>
 <?php endif; ?>
 <?php

@@ -2,7 +2,7 @@
 // Tampilan aspirasi (12z): form, lacak kode, dan papan aspirasi. Variabelnya disiapkan aspirasi-logika.php.
 ?>
 <div id="aspirasi">
-  <p class="small" style="margin:0 0 14px">Bisa dilengkapi foto. <a href="#papan">Lihat Papan Aspirasi</a><?php if ($jumlahAspirasi): ?> · <b><?= $jumlahSelesai ?></b> dari <?= $jumlahAspirasi ?> aspirasi sudah selesai ditindaklanjuti<?php endif; ?></p>
+  <p class="small" style="margin:0 0 14px">Dapat dilengkapi foto. <a href="#papan">Lihat Papan Aspirasi</a><?php if ($jumlahAspirasi): ?> · <b><?= $jumlahSelesai ?></b> dari <?= $jumlahAspirasi ?> aspirasi sudah selesai ditindaklanjuti<?php endif; ?></p>
 
   <div class="split">
     <form class="panel" method="post" action="/data-desa?grup=Aspirasi#aspirasi" enctype="multipart/form-data">
@@ -15,23 +15,23 @@
         <div class="hint">Ingin bertanya kepada petugas? Pilih <b>Pertanyaan umum</b>. Ingin meminta salinan dokumen desa, misalnya rincian anggaran? Pilih <b>Permohonan informasi publik</b>.</div>
       </div>
       <div class="field"><label for="a-lokasi">Lokasi (opsional)</label><input id="a-lokasi" name="lokasi" value="<?= e($adu['lokasi']) ?>" maxlength="150" placeholder="Contoh: jalan depan SD, RW 03"></div>
-      <div class="field"><label for="a-isi">Ceritakan aspirasi atau masalahnya</label><textarea id="a-isi" name="isi" rows="5" maxlength="2000" required placeholder="Apa yang terjadi, sejak kapan, dan apa harapanmu"><?= e($adu['isi']) ?></textarea></div>
+      <div class="field"><label for="a-isi">Ceritakan aspirasi atau masalahnya</label><textarea id="a-isi" name="isi" rows="5" maxlength="2000" required placeholder="Apa yang terjadi, sejak kapan, dan apa harapan Anda"><?= e($adu['isi']) ?></textarea></div>
       <div class="field foto-lapor">
         <label for="a-foto">Foto pendukung (opsional, maksimal 3)</label>
         <input id="a-foto" name="foto[]" type="file" accept="image/jpeg,image/png,image/webp" multiple>
         <div class="hint">Foto jalan rusak, sampah menumpuk, atau lampu mati membantu petugas bertindak lebih cepat. Foto diperkecil otomatis dan data lokasi di dalam foto dihapus. Hindari memotret wajah orang.</div>
         <div class="foto-pratinjau" id="fotoPratinjau" aria-live="polite"></div>
       </div>
-      <label class="cek-setuju"><input type="checkbox" name="anonim" value="1" id="a-anonim" <?= $anonim ? 'checked' : '' ?>> <span><b>Kirim tanpa nama.</b> Kamu cukup menyimpan kode lacak. Cocok kalau kamu khawatir identitasmu diketahui.</span></label>
+      <label class="cek-setuju"><input type="checkbox" name="anonim" value="1" id="a-anonim" <?= $anonim ? 'checked' : '' ?>> <span><b>Kirim tanpa nama.</b> Anda cukup menyimpan kode lacak. Cocok jika Anda khawatir identitas Anda diketahui.</span></label>
       <div class="field" id="a-identitas"><label for="a-nama">Nama</label><input id="a-nama" name="nama" value="<?= e($anonim ? '' : $adu['nama']) ?>" maxlength="150">
-        <div class="hint">Nama dan kontakmu hanya terlihat oleh petugas desa, tidak ditampilkan di website.</div></div>
+        <div class="hint">Nama dan kontak Anda hanya terlihat oleh petugas desa, tidak ditampilkan di website.</div></div>
       <div class="grid g2" style="gap:12px">
         <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" value="<?= e($adu['email']) ?>" maxlength="150" placeholder="nama@gmail.com"></div>
         <div class="field"><label for="a-wa">WhatsApp</label><input id="a-wa" name="wa" value="<?= e($adu['wa']) ?>" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
       </div>
-      <p class="hint" style="margin-top:-6px">Isi salah satu, email atau WhatsApp, supaya kabar perkembangan bisa dikirim. Boleh dikosongkan kalau mengirim tanpa nama.</p>
-      <label class="cek-setuju"><input type="checkbox" name="izin_publik" value="1" <?= $_SERVER['REQUEST_METHOD'] !== 'POST' || !empty($_POST['izin_publik']) ? 'checked' : '' ?>> <span><b>Tampilkan di Papan Aspirasi</b> supaya warga lain bisa ikut memantau. Nama dan kontakmu tidak pernah ditampilkan, dan petugas memeriksa isinya dulu.</span></label>
-    <label class="cek-setuju"><input type="checkbox" name="setuju_data" value="1" required id="setuju-aspirasi"> <span>Saya setuju data ini dipakai desa untuk menanggapi permintaan saya, sesuai <a href="#privasi">kebijakan privasi</a>.</span></label>
+      <p class="hint" style="margin-top:-6px">Isi salah satu, email atau WhatsApp, agar kabar perkembangan dapat dikirim. Boleh dikosongkan jika mengirim tanpa nama.</p>
+      <label class="cek-setuju"><input type="checkbox" name="izin_publik" value="1" <?= $_SERVER['REQUEST_METHOD'] !== 'POST' || !empty($_POST['izin_publik']) ? 'checked' : '' ?>> <span><b>Tampilkan di Papan Aspirasi</b> agar warga lain dapat ikut memantau. Nama dan kontak Anda tidak pernah ditampilkan, dan petugas memeriksa isinya terlebih dahulu.</span></label>
+    <label class="cek-setuju"><input type="checkbox" name="setuju_data" value="1" required id="setuju-aspirasi"> <span>Saya setuju data ini digunakan desa untuk menanggapi permintaan saya, sesuai <a href="#privasi">kebijakan privasi</a>.</span></label>
       <div class="hp" aria-hidden="true"><label for="website2">Jangan diisi</label><input id="website2" name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn btn-main" type="submit">Kirim aspirasi</button>
     </form>
@@ -83,7 +83,7 @@
     <div class="head-row" style="align-items:flex-end">
       <div>
         <h2 id="judul-papan">Papan Aspirasi</h2>
-        <p class="muted" style="margin:4px 0 0;max-width:68ch">Semua orang bisa melihat laporan warga dan sampai mana tindak lanjutnya, tanpa perlu kode. Nama dan kontak pelapor tidak pernah ditampilkan.</p>
+        <p class="muted" style="margin:4px 0 0;max-width:68ch">Semua orang dapat melihat laporan warga dan sampai mana tindak lanjutnya, tanpa perlu kode. Nama dan kontak pelapor tidak pernah ditampilkan.</p>
       </div>
     </div>
     <div class="papan-ringkas">

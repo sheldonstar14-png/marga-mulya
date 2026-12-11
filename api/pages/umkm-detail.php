@@ -39,7 +39,7 @@ require __DIR__ . '/../inc/header.php';
       <p class="du-usaha"><?= e($usahaU) ?></p>
       <p class="du-harga"><?= rupiah($u['harga']) ?> <span>/ <?= e($u['satuan']) ?></span></p>
       <?php if ((int) ($nilai['n'] ?? 0) > 0): ?><p class="small"><span class="bintang" aria-hidden="true"><?= bintang((int) round($nilai['rata'])) ?></span> <b><?= str_replace('.', ',', (string) round((float) $nilai['rata'], 1)) ?></b> dari <?= (int) $nilai['n'] ?> ulasan</p><?php endif; ?>
-      <a class="btn btn-wa btn-penuh" href="<?= e(wa_link($u['wa'], $pesan)) ?>" target="_blank" rel="noopener">Pesan lewat WhatsApp</a>
+      <a class="btn btn-wa btn-penuh" href="<?= e(wa_link($u['wa'], $pesan)) ?>" target="_blank" rel="noopener">Pesan melalui WhatsApp</a>
       <dl class="du-info">
         <div><dt>Pemilik</dt><dd><?= e($pemilikU) ?></dd></div>
         <?php if (!empty($u['izin'])): ?><div><dt>Izin usaha</dt><dd><?= e($u['izin']) ?></dd></div><?php endif; ?>

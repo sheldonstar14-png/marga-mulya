@@ -32,7 +32,7 @@ $latLaut = $lat + 0.05; // titik perairan sekitar 5 km di utara desa
       <div class="ambang-waspada"><b><?= str_replace('.', ',', (string) AMBANG_GELOMBANG[0]) ?> sampai <?= str_replace('.', ',', (string) AMBANG_GELOMBANG[1]) ?> m</b><span>Berbahaya untuk perahu motor tempel</span></div>
       <div class="ambang-bahaya"><b>Di atas <?= str_replace('.', ',', (string) AMBANG_GELOMBANG[1]) ?> m</b><span>Perahu kecil sebaiknya tidak melaut</span></div>
     </div>
-    <p class="hint">Patokan di atas mengikuti kategori gelombang yang umum dipakai BMKG. Prakiraan model bisa meleset, jadi tetap dengarkan kabar ketua kelompok nelayan dan peringatan resmi di <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener">BMKG Maritim</a>.</p>
+    <p class="hint">Patokan di atas mengikuti kategori gelombang yang umum digunakan BMKG. Prakiraan model dapat meleset, jadi tetap dengarkan kabar ketua kelompok nelayan dan peringatan resmi di <a href="https://maritim.bmkg.go.id" target="_blank" rel="noopener">BMKG Maritim</a>.</p>
   </section>
 
   <?php if (setting('waktu_kunjung') !== ''): ?>

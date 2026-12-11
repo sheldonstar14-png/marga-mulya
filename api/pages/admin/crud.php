@@ -68,7 +68,7 @@ function ambil_isian(array $c, ?int $id, array &$errors): array
                 break;
             case 'sdg':
                 $dipilih = array_values(array_intersect(array_keys(SDG), array_map('intval', (array) ($_POST[$nama] ?? []))));
-                if (count($dipilih) > 3) { $errors[] = "\"$label\": pilih paling banyak 3 tujuan supaya fokus."; break; }
+                if (count($dipilih) > 3) { $errors[] = "\"$label\": pilih paling banyak 3 tujuan agar fokus."; break; }
                 $data[$nama] = $dipilih ? implode(',', $dipilih) : null;
                 break;
             case 'akses':
@@ -217,7 +217,7 @@ if (in_array($aksi, ['tambah', 'edit'], true)):
                 <label class="cek"><input type="checkbox" name="akses[]" value="<?= $kunciMenu ?>" <?= in_array($kunciMenu, $terpilih, true) ? 'checked' : '' ?>> <?= e($labelMenu) ?></label>
               <?php endforeach; ?>
             </div>
-            <div class="hint">Super admin otomatis bisa membuka semua menu, termasuk Akun admin dan Pengaturan.</div>
+            <div class="hint">Super admin otomatis dapat membuka semua menu, termasuk Akun admin dan Pengaturan.</div>
           </fieldset>
         <?php elseif ($jenis === 'sdg'):
           $terpilihSdg = is_array($v) ? array_map('intval', $v) : sdg_daftar((string) $v); ?>
@@ -239,7 +239,7 @@ if (in_array($aksi, ['tambah', 'edit'], true)):
           <label><?= e($label) ?></label>
           <div class="pilih-lokasi" data-pusat-lat="<?= e(setting('lat')) ?>" data-pusat-lng="<?= e(setting('lng')) ?>">
             <ol class="small langkah-lokasi">
-              <li>Buka <a href="https://www.google.com/maps/@<?= e(($lat ?: setting('lat')) . ',' . ($lng ?: setting('lng'))) ?>,16z" target="_blank" rel="noopener">Google Maps</a>, cari tempatnya, lalu tekan lama (HP) atau klik kanan (laptop) tepat di titiknya.</li>
+              <li>Buka <a href="https://www.google.com/maps/@<?= e(($lat ?: setting('lat')) . ',' . ($lng ?: setting('lng'))) ?>,16z" target="_blank" rel="noopener">Google Maps</a>, cari tempatnya, lalu tekan lama (ponsel) atau klik kanan (laptop) tepat di titiknya.</li>
               <li>Salin angka koordinat yang muncul, misalnya <code>-6.045123, 106.538456</code>, atau salin tautan tempatnya.</li>
               <li>Tempel di kotak di bawah. Lintang dan bujur terisi otomatis, dan peta pratinjau ikut berpindah.</li>
             </ol>
@@ -261,7 +261,7 @@ if (in_array($aksi, ['tambah', 'edit'], true)):
         <?php elseif ($jenis === 'password'): ?>
           <label for="f-<?= $nama ?>"><?= e($label) ?></label>
           <input id="f-<?= $nama ?>" name="<?= $nama ?>" type="password" autocomplete="new-password" minlength="<?= (int) ($opsi['min'] ?? 8) ?>" <?= $id || !empty($opsi['opsional']) ? '' : 'required' ?>>
-          <div class="hint"><?= $id ? 'Kosongkan kalau tidak diganti. ' : '' ?>Minimal <?= (int) ($opsi['min'] ?? 8) ?> karakter.<?= isset($opsi['catatan']) ? ' ' . e($opsi['catatan']) : '' ?></div>
+          <div class="hint"><?= $id ? 'Kosongkan jika tidak diganti. ' : '' ?>Minimal <?= (int) ($opsi['min'] ?? 8) ?> karakter.<?= isset($opsi['catatan']) ? ' ' . e($opsi['catatan']) : '' ?></div>
         <?php else: ?>
           <label for="f-<?= $nama ?>"><?= e($label) ?></label>
           <input id="f-<?= $nama ?>" name="<?= $nama ?>" type="<?= $jenis === 'number' ? 'number' : ($jenis === 'date' ? 'date' : 'text') ?>"
@@ -275,7 +275,7 @@ if (in_array($aksi, ['tambah', 'edit'], true)):
     <?php if ($id): $namaBaris = $baris['nama'] ?? $baris['judul'] ?? $baris['produk'] ?? $baris['label'] ?? $baris['uraian'] ?? $baris['jenis'] ?? 'data ini'; ?>
       <details class="zona-hapus">
         <summary>Hapus <?= e($c['satu']) ?> ini</summary>
-        <p class="small">Data yang dihapus tidak bisa dikembalikan. Kalau hanya ingin menyembunyikan, pakai pilihan "Aktif" atau "Tampil" bila ada.</p>
+        <p class="small">Data yang dihapus tidak dapat dikembalikan. Jika hanya ingin menyembunyikan, gunakan pilihan "Aktif" atau "Tampil" bila ada.</p>
         <form method="post" action="<?= $alamat ?>" class="form-hapus" data-nama="<?= e($namaBaris) ?>">
           <?= csrf_field() ?><input type="hidden" name="aksi" value="hapus"><input type="hidden" name="id" value="<?= (int) $id ?>">
           <button class="btn btn-danger btn-sm" type="submit">Ya, hapus "<?= e(mb_strimwidth((string) $namaBaris, 0, 40, '...')) ?>"</button>
@@ -300,7 +300,7 @@ else:
         <?php if (empty($c['tanpaTambah'])): ?><a class="btn btn-main btn-sm" href="<?= $alamat ?>?aksi=tambah">Tambah <?= e($c['satu']) ?></a><?php endif; ?>
       </div>
     </div>
-    <?php if (!empty($c['catatan'])): ?><details class="cara-pakai"><summary>Cara pakai halaman ini</summary><p><?= e($c['catatan']) ?></p></details><?php endif; ?>
+    <?php if (!empty($c['catatan'])): ?><details class="cara-pakai"><summary>Cara menggunakan halaman ini</summary><p><?= e($c['catatan']) ?></p></details><?php endif; ?>
     <?php if ($saring): ?>
       <?php if (count($pilihanSaring) > 8): // 13b: pilihan banyak -> satu daftar pilihan bertingkat, tidak ditampilkan semua
         $kelompok = [];

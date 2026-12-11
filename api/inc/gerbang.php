@@ -124,7 +124,7 @@ function gerbang_periksa(string $path): bool
                 return true;
             }
             sleep(2); // perlambat tebakan password
-            $error = gerbang_mode() === 'password' ? 'Password salah. Coba lagi.' : 'Nama pengguna atau kata sandi salah.';
+            $error = gerbang_mode() === 'password' ? 'Password salah. Silakan coba lagi.' : 'Nama pengguna atau kata sandi salah.';
             http_response_code(401);
         } elseif (gerbang_lolos()) {
             header('Location: ' . $tujuan);
