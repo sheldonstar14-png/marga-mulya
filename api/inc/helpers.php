@@ -783,6 +783,19 @@ function sumber_foto(string $foto, string $sumber = ''): string
 
 // 12v: teks keterangan yang bisa diubah di CMS > Pengaturan > Teks keterangan.
 // Kalau kolomnya dikosongkan, website memakai teks bawaan di bawah ini.
+// Kelompok kategori statistik: tab di halaman Data desa dan pilihan bertingkat di CMS > Statistik
+const GRUP_STATISTIK = [
+    'Penduduk'   => ['Kependudukan', 'Mata pencaharian', 'Angkatan kerja', 'Status perkawinan', 'Pernikahan dan perceraian setahun'],
+    'Agama dan budaya' => ['Pemeluk agama', 'Tempat ibadah', 'Kelompok seni dan budaya'],
+    'Pemerintahan' => ['Pemerintahan', 'Aparat desa menurut jenis kelamin', 'Aparat desa menurut pendidikan', 'Aparat desa menurut status', 'Aparat kecamatan'],
+    'Pendidikan' => ['Pendidikan penduduk', 'Sekolah', 'Sekolah menurut status', 'Murid per jenjang', 'Guru per jenjang', 'Ruang kelas per jenjang', 'Pendidikan nonformal'],
+    'Kesehatan'  => ['Kesehatan', 'Fasilitas kesehatan', 'Tenaga kesehatan', 'Status gizi balita', 'Imunisasi balita', 'Keluarga berencana', 'Peserta KB menurut alat'],
+    'Wilayah dan permukiman' => ['Lahan', 'Sumber air minum keluarga', 'Jamban keluarga', 'Jenis rumah', 'Bahan bakar memasak'],
+    'Perikanan dan pertanian' => ['Perikanan', 'Pertanian', 'Pengairan sawah', 'Peternakan'],
+    'Ekonomi'    => ['Ekonomi', 'Industri menurut skala', 'Lembaga keuangan', 'Sarana perdagangan', 'Pajak dan listrik'],
+    'Infrastruktur' => ['Jalan desa', 'Jalan menurut kelas', 'Kondisi jalan'],
+];
+
 const TEKS_BAWAAN = [
     // ---- 13: Tampilan website (saklar 1/0, warna, label menu) ----
     'tampil_label_ilustrasi' => '1',
@@ -798,6 +811,12 @@ const TEKS_BAWAAN = [
     'beranda_agenda'      => '0',
     'beranda_wisata'      => '0',
     'profil_prinsip'      => '0',
+    'foto_hero_ilustrasi' => '1',
+    'akses_cepat'         => "Ajukan surat | /data-desa?grup=Layanan+surat#surat\nBantuan sosial | /data-desa?grup=Pantau+bansos\nAspirasi dan pertanyaan | /data-desa?grup=Aspirasi#aspirasi\nNomor darurat | /kontak#darurat\nWisata dan budaya | /wisata\nProduk UMKM | /umkm",
+    'kaki_judul_1'        => 'Layanan warga',
+    'kaki_tautan_1'       => "Pengajuan surat | /data-desa?grup=Layanan+surat\nIzin KKN dan penelitian | /data-desa?grup=Layanan+surat&izin=1#surat\nBantuan sosial | /data-desa?grup=Pantau+bansos\nAspirasi dan pertanyaan | /data-desa?grup=Aspirasi#aspirasi\nNomor darurat | /kontak#darurat",
+    'kaki_judul_2'        => 'Informasi publik',
+    'kaki_tautan_2'       => "Anggaran desa (APBDes) | /data-desa?grup=Transparansi\nData desa | /data-desa\nWisata dan budaya | /wisata\nKerja dan pelatihan | /umkm?bagian=kerja\nCuaca darat dan laut | /data-desa?grup=Cuaca",
     'warna_utama'         => '#0B3C5D',
     'warna_aksen'         => '#F08A3C',
     'tur_langkah'         => "Selamat datang | Ini website resmi {desa}. Tur singkat ini menunjukkan bagian yang paling sering dipakai.\nMenu utama | Semua halaman ada di menu ini: profil desa, layanan, informasi, wisata, ekonomi, kabar desa, dan kontak.\nAjukan surat | Urus surat dari rumah. Kamu mendapat kode lacak untuk memantau prosesnya.\nAkses cepat | Layanan yang paling sering dicari warga dan pengunjung, termasuk nomor darurat.\nTanya asisten | Punya pertanyaan? Asisten menjawab pertanyaan umum seputar desa kapan saja.",
@@ -907,7 +926,23 @@ function sumber_kerja(): array
 // 12u: semua foto dianggap ilustrasi (tim tidak memiliki foto asli desa). Bisa dimatikan di Pengaturan.
 function semua_foto_ilustrasi(): bool
 {
-    return aktif('tampil_label_ilustrasi') && setting('semua_foto_ilustrasi', '1') === '1';
+    return aktif('tampil_label_ilustrasi');
+}
+
+// 13b: foto yang ditandai petugas sebagai foto ASLI desa (centang "Foto ilustrasi" dilepas di CMS).
+// Label "Foto ilustrasi" tidak dipasang pada foto ini. Diambil sekali per halaman.
+function foto_asli(string $foto): bool
+{
+    static $asli = null;
+    if ($asli === null) {
+        $asli = [];
+        foreach (['wisata', 'umkm', 'berita', 'galeri', 'budaya', 'pembangunan', 'aparat'] as $t) {
+            try { foreach (q("SELECT foto FROM $t WHERE foto_ilustrasi = 0 AND foto IS NOT NULL AND foto <> ''") as $r) $asli[$r['foto']] = true; } catch (Throwable $e) {}
+        }
+        try { foreach (q("SELECT foto_sesudah AS foto FROM pembangunan WHERE foto_ilustrasi = 0 AND foto_sesudah IS NOT NULL AND foto_sesudah <> ''") as $r) $asli[$r['foto']] = true; } catch (Throwable $e) {}
+        if (setting('foto_hero') !== '' && setting('foto_hero_ilustrasi', '1') === '0') $asli[setting('foto_hero')] = true;
+    }
+    return isset($asli[$foto]);
 }
 
 // 13: saklar tampilan dari CMS (Pengaturan > Tampilan website). Nilai '1' = aktif.
@@ -945,7 +980,7 @@ function foto_bukan_vektor(string $foto): bool
 // Tanda ilustrasi di pojok foto. $lama = tanda "(ilustrasi)" dari judul atau kolom ilustrasi.
 function tanda_foto(string $foto, bool $lama = false, string $teksVektor = 'Ilustrasi'): string
 {
-    if (foto_bukan_vektor($foto)) return ($lama || semua_foto_ilustrasi()) ? tanda_ilustrasi(true, teks('label_foto')) : '';
+    if (foto_bukan_vektor($foto)) return ($lama || semua_foto_ilustrasi()) && !foto_asli($foto) ? tanda_ilustrasi(true, teks('label_foto')) : '';
     return tanda_ilustrasi($lama || semua_foto_ilustrasi(), $teksVektor);
 }
 
@@ -958,7 +993,7 @@ function kredit_per_halaman(): array
     $aman = function (callable $f) { try { return $f(); } catch (Throwable $e) { return []; } };
     $tambah = function (string $hal, string $lokasi, string $judul, string $foto, string $sumber = '', string $url = '') use (&$h) {
         if (trim($foto) === '') return;
-        $h[$hal][] = ['lokasi' => $lokasi, 'judul' => $judul, 'sumber' => sumber_foto($foto, $sumber), 'url' => preg_match('#^https?://#', $url) ? $url : '', 'ilus' => foto_bukan_vektor($foto) && semua_foto_ilustrasi()];
+        $h[$hal][] = ['lokasi' => $lokasi, 'judul' => $judul, 'sumber' => sumber_foto($foto, $sumber), 'url' => preg_match('#^https?://#', $url) ? $url : '', 'ilus' => foto_bukan_vektor($foto) && semua_foto_ilustrasi() && !foto_asli($foto)];
     };
     // Semua halaman
     $h['Semua halaman'][] = ['lokasi' => 'Kiri atas dan kaki halaman', 'judul' => 'Logo ' . setting('nama_desa'), 'sumber' => teks('catatan_logo'), 'url' => ''];

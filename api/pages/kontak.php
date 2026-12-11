@@ -64,14 +64,6 @@ require __DIR__ . '/../inc/header.php';
   </div>
 </div>
 
-<div class="sec" id="aspirasi" style="padding-top:0"><div class="wrap">
-  <div class="panel aspirasi-pindah">
-    <h2 style="margin-top:0">Aspirasi, pertanyaan, dan pengaduan</h2>
-    <p class="muted">Kirim aspirasi atau pertanyaan tertulis, lalu pantau perkembangannya dengan kode lacak di Papan Aspirasi.</p>
-    <div class="actions"><a class="btn btn-main" href="/data-desa?grup=Aspirasi#aspirasi">Kirim aspirasi atau pertanyaan</a><a class="btn btn-ghost" href="/data-desa?grup=Aspirasi#papan">Lihat Papan Aspirasi</a></div>
-  </div>
-</div></div>
-
 <div class="sec" id="privasi"><div class="wrap">
   <details class="privasi-lipat">
   <summary><h2>Privasi dan data pribadimu</h2><span class="muted">Website ini tidak meminta KTP, KK, atau NIK. Buka untuk membaca data apa yang disimpan dan hakmu.</span></summary>

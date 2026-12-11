@@ -7,17 +7,7 @@
 //   Program bantuan: tabel bantuan
 // Tab dipilih lewat alamat, contoh: /data-desa?grup=Transparansi
 // =========================================================
-$grupData = [
-    'Penduduk'   => ['Kependudukan', 'Mata pencaharian', 'Angkatan kerja', 'Status perkawinan', 'Pernikahan dan perceraian setahun'],
-    'Agama dan budaya' => ['Pemeluk agama', 'Tempat ibadah', 'Kelompok seni dan budaya'],
-    'Pemerintahan' => ['Pemerintahan', 'Aparat desa menurut jenis kelamin', 'Aparat desa menurut pendidikan', 'Aparat desa menurut status', 'Aparat kecamatan'],
-    'Pendidikan' => ['Pendidikan penduduk', 'Sekolah', 'Sekolah menurut status', 'Murid per jenjang', 'Guru per jenjang', 'Ruang kelas per jenjang', 'Pendidikan nonformal'],
-    'Kesehatan'  => ['Kesehatan', 'Fasilitas kesehatan', 'Tenaga kesehatan', 'Status gizi balita', 'Imunisasi balita', 'Keluarga berencana', 'Peserta KB menurut alat'],
-    'Wilayah dan permukiman' => ['Lahan', 'Sumber air minum keluarga', 'Jamban keluarga', 'Jenis rumah', 'Bahan bakar memasak'],
-    'Perikanan dan pertanian' => ['Perikanan', 'Pertanian', 'Pengairan sawah', 'Peternakan'],
-    'Ekonomi'    => ['Ekonomi', 'Industri menurut skala', 'Lembaga keuangan', 'Sarana perdagangan', 'Pajak dan listrik'],
-    'Infrastruktur' => ['Jalan desa', 'Jalan menurut kelas', 'Kondisi jalan'],
-];
+$grupData = GRUP_STATISTIK; // daftar kelompok ada di helpers.php (dipakai juga di CMS)
 // Kategori baru yang ditambahkan admin (di luar daftar di atas) masuk ke tombol "Lainnya"
 $sudahAda = array_merge(...array_values($grupData));
 $lainnya = array_values(array_diff(array_column(q('SELECT DISTINCT kategori FROM statistik ORDER BY kategori'), 'kategori'), $sudahAda));
@@ -173,10 +163,6 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
 </div>
 <div class="wrap sec" style="padding-top:16px">
   <div class="tab-info">
-    <nav class="bagian-info" aria-label="Pilih bagian">
-      <a class="<?= $bagianLayanan ? 'on' : '' ?>" href="/data-desa?grup=Layanan+surat"<?= $bagianLayanan ? ' aria-current="true"' : '' ?>><b>Layanan dan keterbukaan</b><span>Surat, aspirasi, bansos, anggaran, pembangunan</span></a>
-      <a class="<?= $bagianLayanan ? '' : 'on' ?>" href="/data-desa?grup=Penduduk"<?= $bagianLayanan ? '' : ' aria-current="true"' ?>><b>Data desa</b><span>Statistik penduduk, wilayah, ekonomi, dan cuaca</span></a>
-    </nav>
     <nav class="tab-baris" aria-label="<?= $bagianLayanan ? 'Layanan dan keterbukaan' : 'Data desa' ?>"><div class="chips">
       <?php foreach ($bagianLayanan ? $grupLayanan : array_merge(array_keys($grupData), ['Cuaca']) as $g): ?>
         <a class="chip <?= $g === $grup ? 'on' : '' ?>" href="/data-desa?grup=<?= urlencode($g) ?>" <?= $g === $grup ? 'aria-current="page"' : '' ?>><?= e($labelGrup[$g] ?? $g) ?></a>
@@ -381,8 +367,8 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       <article class="card proyek">
         <?php if ($p['foto'] || $p['foto_sesudah']): ?>
           <div class="proyek-foto <?= $p['foto'] && $p['foto_sesudah'] ? 'dua' : '' ?>">
-            <?php if ($p['foto']): ?><figure><img src="<?= e($p['foto']) ?>" alt="Foto sebelum pembangunan" loading="lazy"><figcaption>Sebelum<?= foto_bukan_vektor((string) $p['foto']) && semua_foto_ilustrasi() ? ' (foto ilustrasi)' : '' ?></figcaption></figure><?php endif; ?>
-            <?php if ($p['foto_sesudah']): ?><figure><img src="<?= e($p['foto_sesudah']) ?>" alt="Foto sesudah pembangunan" loading="lazy"><figcaption><?= $p['status'] === 'Selesai' ? 'Sesudah' : 'Terkini' ?><?= foto_bukan_vektor((string) $p['foto_sesudah']) && semua_foto_ilustrasi() ? ' (foto ilustrasi)' : '' ?></figcaption></figure><?php endif; ?>
+            <?php if ($p['foto']): ?><figure><img src="<?= e($p['foto']) ?>" alt="Foto sebelum pembangunan" loading="lazy"><figcaption>Sebelum<?= foto_bukan_vektor((string) $p['foto']) && semua_foto_ilustrasi() && !foto_asli((string) $p['foto']) ? ' (foto ilustrasi)' : '' ?></figcaption></figure><?php endif; ?>
+            <?php if ($p['foto_sesudah']): ?><figure><img src="<?= e($p['foto_sesudah']) ?>" alt="Foto sesudah pembangunan" loading="lazy"><figcaption><?= $p['status'] === 'Selesai' ? 'Sesudah' : 'Terkini' ?><?= foto_bukan_vektor((string) $p['foto_sesudah']) && semua_foto_ilustrasi() && !foto_asli((string) $p['foto_sesudah']) ? ' (foto ilustrasi)' : '' ?></figcaption></figure><?php endif; ?>
           </div>
         <?php endif; ?>
         <div class="card-body">
@@ -526,7 +512,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
 </div>
 <?php
 $scriptHalaman = ($tiketAntre && $tiketAntre['status'] === 'Menunggu' ? '<script>setTimeout(function(){location.reload()},30000)</script>' : '')
-    . (aktif('tampil_grafik') && !in_array($grup, ['Layanan surat', 'Aspirasi', 'Pantau bansos', 'Cuaca'], true) ? '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script><script src="/assets/js/grafik.js?v=13" defer></script>' : '')
+    . (aktif('tampil_grafik') && !in_array($grup, ['Layanan surat', 'Aspirasi', 'Pantau bansos', 'Cuaca'], true) ? '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script><script src="/assets/js/grafik.js?v=13b" defer></script>' : '')
     . ($grup === 'Aspirasi' ? '<script src="/assets/js/foto-lapor.js" defer></script><script>(function(){const c=document.getElementById("a-anonim"),k=document.getElementById("a-identitas");if(!c||!k)return;const a=()=>{k.hidden=c.checked};c.addEventListener("change",a);a();})();</script>' : '') . <<<'JS'
 <script>
 // Pemandu layanan: tampilkan satu layanan yang dipilih, hitung dokumen yang sudah siap

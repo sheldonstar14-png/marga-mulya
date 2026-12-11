@@ -2024,3 +2024,8 @@ h3 .tanda-ilus{margin-left:6px;vertical-align:3px}
 .pita-pratinjau b:first-child{background:#E9C46A;border-radius:6px;padding:2px 8px;margin-right:6px}
 .tur-kotak [hidden]{display:none!important}
 .baca-terang summary{color:#fff;text-decoration:underline}.page-title .baca-lagi p{margin-top:0}
+.saring-pilih{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 14px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;max-width:760px}
+.saring-pilih label{font-weight:700;margin:0}
+.saring-pilih select{flex:1;min-width:240px;min-height:44px}
+.asisten-btn{transition:transform .25s ease,opacity .25s ease}.asisten-btn.asisten-sembunyi{transform:translateY(140%);opacity:0;pointer-events:none}
+.bar-tumbuh{transition:width 1s cubic-bezier(.2,.7,.2,1)}

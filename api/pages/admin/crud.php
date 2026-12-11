@@ -176,7 +176,7 @@ if (in_array($aksi, ['tambah', 'edit'], true)):
       <input type="hidden" name="aksi" value="simpan">
       <input type="hidden" name="id" value="<?= $id ?: '' ?>">
       <?php foreach ($c['field'] as [$nama, $label, $jenis, $opsi]):
-        $v = $nilai[$nama] ?? '';
+        $v = $nilai[$nama] ?? ($nama === 'foto_ilustrasi' && !$id ? 1 : '');
         $contoh = isset($opsi['contoh']) ? ' placeholder="Contoh: ' . e($opsi['contoh']) . '"' : '';
         $wajib = !empty($opsi['wajib']) ? ' required' : ''; ?>
         <div class="field">
@@ -302,9 +302,23 @@ else:
     </div>
     <?php if (!empty($c['catatan'])): ?><details class="cara-pakai"><summary>Cara pakai halaman ini</summary><p><?= e($c['catatan']) ?></p></details><?php endif; ?>
     <?php if ($saring): ?>
+      <?php if (count($pilihanSaring) > 8): // 13b: pilihan banyak -> satu daftar pilihan bertingkat, tidak ditampilkan semua
+        $kelompok = [];
+        if ($tabel === 'statistik') { foreach (GRUP_STATISTIK as $gN => $ks) foreach ($ks as $k) if (in_array($k, $pilihanSaring, true)) $kelompok[$gN][] = $k; }
+        $sisaK = array_values(array_diff($pilihanSaring, array_merge([], ...array_values($kelompok)))); if ($sisaK) $kelompok[$kelompok ? 'Lainnya' : 'Semua'] = $sisaK; ?>
+        <form class="saring-pilih" method="get" action="<?= $alamat ?>">
+          <label for="saringPilih">Tampilkan kategori</label>
+          <select id="saringPilih" name="<?= $saring ?>" onchange="this.form.submit()">
+            <?php foreach ($kelompok as $gN => $ks): ?><optgroup label="<?= e($gN) ?>"><?php foreach ($ks as $p): ?><option value="<?= e($p) ?>" <?= $p === $nilaiSaring ? 'selected' : '' ?>><?= e($p) ?></option><?php endforeach; ?></optgroup><?php endforeach; ?>
+          </select>
+          <noscript><button class="btn btn-dark btn-sm" type="submit">Tampilkan</button></noscript>
+          <span class="small muted"><?= count($pilihanSaring) ?> kategori</span>
+        </form>
+      <?php else: ?>
       <nav class="chips" aria-label="Saring">
         <?php foreach ($pilihanSaring as $p): ?><a class="chip <?= $p === $nilaiSaring ? 'on' : '' ?>" href="<?= $alamat ?>?<?= $saring ?>=<?= urlencode($p) ?>"><?= e($p) ?></a><?php endforeach; ?>
       </nav>
+      <?php endif; ?>
     <?php endif; ?>
     <?php if (count($daftar) > 6): ?>
       <div class="cari-daftar"><label class="sr-only" for="cariDaftar">Cari di daftar</label><input type="search" id="cariDaftar" data-cari-daftar="#daftarCrud" placeholder="Cari di daftar ini" autocomplete="off"><span class="cari-info small muted" aria-live="polite"></span></div>

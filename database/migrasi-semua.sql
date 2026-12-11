@@ -779,3 +779,11 @@ INSERT IGNORE INTO kredit_foto (id, judul, pembuat, sumber_url, lisensi, lisensi
 
 -- 13: foto perangkat desa (opsional)
 ALTER TABLE aparat ADD COLUMN IF NOT EXISTS foto VARCHAR(255) NULL;
+-- 13b: tanda "Foto ilustrasi" bisa diatur per foto (1 = ilustrasi, 0 = foto asli desa)
+ALTER TABLE wisata ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE umkm ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE berita ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE galeri ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE budaya ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE pembangunan ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE aparat ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;

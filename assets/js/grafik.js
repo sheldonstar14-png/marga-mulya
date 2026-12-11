@@ -14,7 +14,8 @@
   Chart.defaults.color = tinta;
   const kurangiGerak = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('canvas[data-grafik]').forEach(kanvas => {
+  // 13b: grafik baru digambar (beranimasi) saat masuk layar
+  function gambar(kanvas) {
     let d; try { d = JSON.parse(kanvas.dataset.grafik); } catch (e) { return; }
     const banyak = d.seri.length > 1;
     new Chart(kanvas, {
@@ -25,7 +26,7 @@
       },
       options: {
         indexAxis: d.mendatar ? 'y' : 'x',
-        responsive: true, maintainAspectRatio: false, animation: kurangiGerak ? false : { duration: 500 },
+        responsive: true, maintainAspectRatio: false, animation: kurangiGerak ? false : { duration: 1200, easing: 'easeOutCubic', delay: c => c.type === 'data' ? c.dataIndex * 70 : 0 },
         plugins: {
           legend: { display: banyak, position: 'top', align: 'start', labels: { boxWidth: 14, boxHeight: 14 } },
           tooltip: { callbacks: { label: c => (banyak ? c.dataset.label + ': ' : '') + angka(c.parsed[d.mendatar ? 'x' : 'y'], d.satuan) } }
@@ -36,6 +37,9 @@
         }
       }
     });
+  }
+  const semua = document.querySelectorAll('canvas[data-grafik]');
+  semua.forEach(kanvas => {
     // Daftar angka di panel yang sama menjadi tampilan cadangan (bisa dibuka)
     const panel = kanvas.closest('.panel');
     const daftar = panel && panel.querySelector('.bars-cadangan');
@@ -48,4 +52,7 @@
       daftar.before(t);
     }
   });
+  if (!('IntersectionObserver' in window) || kurangiGerak) { semua.forEach(gambar); return; }
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); gambar(en.target); } }), { threshold: 0.3 });
+  semua.forEach(k => io.observe(k));
 })();

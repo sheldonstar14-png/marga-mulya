@@ -11,6 +11,7 @@
 
 // Dua isian sumber foto, dipakai di semua menu yang punya foto. Tampil otomatis di "Sumber dan kredit foto".
 $fieldSumber = [
+    ['foto_ilustrasi', 'Tandai foto ini sebagai "Foto ilustrasi" (bukan foto asli desa). Lepas centang kalau ini foto asli Marga Mulya', 'check', []],
     ['sumber_foto', 'Sumber foto (siapa pemotret atau dari mana fotonya)', 'text', ['maks' => 150, 'contoh' => 'Dokumentasi tim, Pinterest akun @nama, atau izin Pak Udin']],
     ['sumber_url', 'Link sumber foto (opsional)', 'text', ['maks' => 500, 'contoh' => 'https://pin.it/...']],
 ];
@@ -244,6 +245,7 @@ $CRUD = [
             ['jabatan', 'Jabatan', 'text', ['wajib' => true, 'maks' => 100]],
             ['nama', 'Nama lengkap', 'text', ['wajib' => true, 'maks' => 150]],
             ['foto', 'Foto (opsional). Kosongkan untuk memakai inisial nama', 'foto', []],
+            ['foto_ilustrasi', 'Tandai foto ini sebagai "Foto ilustrasi"', 'check', []],
             ['urutan', 'Urutan tampil', 'number', ['min' => 0]],
         ],
         'baru' => ['urutan' => 10],

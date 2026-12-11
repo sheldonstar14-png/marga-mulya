@@ -510,6 +510,14 @@ UPDATE asisten_menu SET tautan = '/data-desa?grup=Aspirasi#papan' WHERE tautan =
 -- =========================================================
 -- Foto perangkat desa (kolom baru, opsional)
 ALTER TABLE aparat ADD COLUMN IF NOT EXISTS foto VARCHAR(255) NULL;
+-- Tanda "Foto ilustrasi" per foto (1 = ilustrasi, 0 = foto asli desa). Bawaan: semua ilustrasi.
+ALTER TABLE wisata ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE umkm ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE berita ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE galeri ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE budaya ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE pembangunan ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
+ALTER TABLE aparat ADD COLUMN IF NOT EXISTS foto_ilustrasi TINYINT NOT NULL DEFAULT 1;
 
 -- Berita yang bertentangan dengan catatan footer (website contoh untuk lomba) disembunyikan dari daftar
 DELETE FROM berita WHERE judul LIKE 'Website desa kini%bisa dipakai%';

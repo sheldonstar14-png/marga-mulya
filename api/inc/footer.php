@@ -5,27 +5,15 @@
       <div class="kaki-identitas">
         <a class="brand brand-kaki" href="/"><span class="brand-kotak"><img class="brand-logo" src="/assets/img/logo-mark.png?v=2" alt="" width="64" height="35" loading="lazy"></span><span class="brand-teks"><b><?= e(str_replace('Desa ', '', setting('nama_desa'))) ?></b><small><?= e(nama_kabupaten()) ?></small></span></a>
         <p><?= e(teks('teks_kaki')) ?></p>
-        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M12 8v8M8 12h8"/></svg>Buat pintasan di HP</button><?php if (aktif('tampil_tur')): ?> <button type="button" class="btn btn-sm pasang-btn" id="turUlang">Lihat tur panduan</button><?php endif; ?>
+        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M12 8v8M8 12h8"/></svg>Buat pintasan di HP</button>
       </div>
       <div>
-        <h3>Layanan warga</h3>
-        <ul class="kaki-tautan">
-          <li><a href="/data-desa?grup=Layanan+surat">Pengajuan surat</a></li>
-          <li><a href="/data-desa?grup=Layanan+surat&amp;izin=1#surat">Izin KKN dan penelitian</a></li>
-          <li><a href="/data-desa?grup=Pantau+bansos">Bantuan sosial</a></li>
-          <li><a href="/data-desa?grup=Aspirasi#aspirasi">Aspirasi dan pertanyaan</a></li>
-          <li><a href="/kontak#darurat">Nomor darurat</a></li>
-        </ul>
+        <h3><?= e(teks('kaki_judul_1')) ?></h3>
+        <ul class="kaki-tautan"><?php foreach (baris_berpipa('kaki_tautan_1') as [$lK, $uK]): ?><li><a href="<?= e($uK) ?>"><?= e($lK) ?></a></li><?php endforeach; ?></ul>
       </div>
       <div>
-        <h3>Informasi publik</h3>
-        <ul class="kaki-tautan">
-          <li><a href="/data-desa?grup=Transparansi">Anggaran desa (APBDes)</a></li>
-          <li><a href="/data-desa">Data desa</a></li>
-          <li><a href="/wisata">Wisata dan budaya</a></li>
-          <li><a href="/umkm?bagian=kerja">Kerja dan pelatihan</a></li>
-          <li><a href="/data-desa?grup=Cuaca">Cuaca darat dan laut</a></li>
-        </ul>
+        <h3><?= e(teks('kaki_judul_2')) ?></h3>
+        <ul class="kaki-tautan"><?php foreach (baris_berpipa('kaki_tautan_2') as [$lK, $uK]): ?><li><a href="<?= e($uK) ?>"><?= e($lK) ?></a></li><?php endforeach; ?></ul>
       </div>
       <div>
         <h3>Kantor desa</h3>
@@ -126,8 +114,7 @@
   </div>
 </section>
 <script src="/assets/js/akses.js?v=13"></script>
-<?php if (aktif('tampil_tur')): ?><script>window.turDesa = <?= json_encode(baris_berpipa('tur_langkah'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script><?php endif; ?>
-<script src="/assets/js/tur.js?v=13" defer></script>
+<script src="/assets/js/animasi.js?v=13c" defer></script>
 <script src="/assets/js/asisten.js?v=12s"></script>
 <script src="/assets/js/peta.js?v=12s3" defer></script>
 <?php if (!empty($pakaiCuaca)):

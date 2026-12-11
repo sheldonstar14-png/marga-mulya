@@ -51,7 +51,7 @@ require __DIR__ . '/../inc/header.php';
 
 
 <nav class="subnav-lekat" aria-label="Bagian halaman profil"><div class="wrap">
-  <a href="#sambutan">Sambutan</a><a href="#visi">Visi dan misi</a><a href="#sejarah">Sejarah</a><a href="#perangkat">Perangkat desa</a><?php if (lembaga_desa()): ?><a href="#lembaga">Lembaga</a><?php endif; ?><a href="#peta-desa">Peta desa</a>
+  <a href="#sambutan">Sambutan</a><a href="#visi">Visi dan misi</a><a href="#perangkat">Perangkat desa</a><?php if (lembaga_desa()): ?><a href="#lembaga">Lembaga</a><?php endif; ?><a href="#peta-desa">Peta desa</a>
 </div></nav>
 
 <div class="wrap sec" style="padding-top:28px">
@@ -70,15 +70,8 @@ require __DIR__ . '/../inc/header.php';
       <?php foreach ($misiList as [$misi]): ?><li><?= e($misi) ?></li><?php endforeach; ?>
     </ol>
   </div>
-  <div class="panel" id="sejarah">
-    <h2 style="font-size:1.5rem">Sejarah singkat</h2>
-    <?php $linimasa = baris_berpipa('sejarah_linimasa'); if ($linimasa): ?>
-      <ol class="linimasa"><?php foreach ($linimasa as [$thn, $peristiwa]): ?><li><b><?= e($thn) ?></b><span><?= e($peristiwa) ?></span></li><?php endforeach; ?></ol>
-    <?php endif; ?>
-    <?php $parSejarah = paragraf_teks(setting('sejarah')); if ($parSejarah): ?>
-      <details class="baca-lagi"><summary>Baca kisah lengkapnya</summary><?php foreach ($parSejarah as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></details>
-    <?php endif; ?>
-    <h3 style="margin-top:18px">Batas wilayah</h3>
+  <div class="panel" id="wilayah">
+    <h2 style="font-size:1.5rem">Batas wilayah</h2>
     <div class="table-wrap">
       <table>
         <tr><th>Arah</th><th>Berbatasan dengan</th></tr>
