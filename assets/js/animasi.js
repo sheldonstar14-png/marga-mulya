@@ -102,7 +102,7 @@
 // Kartu yang berupa tautan (wisata, berita, produk) cukup dipotong; isi lengkapnya ada di halaman detail.
 (function () {
   const bisaBuka = 'main .budaya-isi > p:last-of-type, main .card-body > p.small:not(.umkm-pemilik):not(.berita-meta), main .agd-teks, main .papan-isi, main .lg-item > p, main .etik-kartu p, main .du-ulasan-grid blockquote';
-  const potongSaja = 'main .w-isi > span:not(.chip-kecil):not(.w-harga), main .eko-kartu > span, main .kartu-isi b';
+  const potongSaja = 'main .w-isi > span:not(.chip-kecil):not(.w-harga), main .kartu-isi b';
   document.querySelectorAll(potongSaja).forEach(el => el.classList.add('klem-2'));
   document.querySelectorAll(bisaBuka).forEach(el => {
     if (el.closest('a')) { el.classList.add('klem-2'); return; }
