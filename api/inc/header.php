@@ -79,10 +79,11 @@ $panah = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="<?= e(str_replace('Desa ', '', setting('nama_desa'))) ?>">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://res.cloudinary.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=13c">
+  <link rel="stylesheet" href="/assets/css/style.css?v=13e">
   <?php $wU = warna_aman('warna_utama'); $wA = warna_aman('warna_aksen'); if (strcasecmp($wU, '#0B3C5D') || strcasecmp($wA, '#F08A3C')): ?>
   <style>:root:root{--navy:<?= $wU ?>;--leaf-d:<?= $wU ?>;--navy-d:color-mix(in srgb,<?= $wU ?> 70%,#000);--leaf:color-mix(in srgb,<?= $wU ?> 78%,#fff);--air:color-mix(in srgb,<?= $wU ?> 85%,#fff);--turmeric:<?= $wA ?>;--oranye:<?= $wA ?>}</style>
   <?php endif; ?>

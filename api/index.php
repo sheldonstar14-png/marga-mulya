@@ -99,7 +99,9 @@ if (basename($file) === '404.php') {
     http_response_code(404);
 }
 
-ob_start(); // tampung dulu hasil halaman, supaya bisa dibatalkan kalau ada error
+// 13e: foto dari Cloudinary otomatis diperkecil dan dikompres (format WebP/AVIF sesuai browser, lebar maks 1400px)
+// supaya halaman cepat dimuat, tanpa mengubah alamat foto yang disimpan di database.
+ob_start(fn($html) => preg_replace('#(https://res\.cloudinary\.com/[^/"\'\s]+/image/upload/)(?!(?:[a-z]{1,2}_[^/]*,?)+/)#', '$1f_auto,q_auto,c_limit,w_1400/', $html)); // tampung dulu hasil halaman, supaya bisa dibatalkan kalau ada error
 try {
     require $file;
     ob_end_flush();

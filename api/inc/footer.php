@@ -114,7 +114,7 @@
   </div>
 </section>
 <script src="/assets/js/akses.js?v=13"></script>
-<script src="/assets/js/animasi.js?v=13d" defer></script>
+<script src="/assets/js/animasi.js?v=13e" defer></script>
 <script src="/assets/js/asisten.js?v=12s"></script>
 <script src="/assets/js/peta.js?v=12s3" defer></script>
 <?php if (!empty($pakaiCuaca)):

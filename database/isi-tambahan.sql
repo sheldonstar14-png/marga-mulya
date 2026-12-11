@@ -58,8 +58,7 @@ INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT
 INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Tempat ibadah', 'Masjid', 6, 'unit', 10, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Tempat ibadah' AND label = 'Masjid');
 INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Tempat ibadah', 'Musala', 21, 'unit', 20, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Tempat ibadah' AND label = 'Musala');
 INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Tempat ibadah', 'Gereja', 0, 'unit', 30, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Tempat ibadah' AND label = 'Gereja');
-INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Tempat ibadah', 'Pura', 0, 'unit', 40, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Tempat ibadah' AND label = 'Pura');
-INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Tempat ibadah', 'Vihara atau klenteng', 1, 'unit', 50, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Tempat ibadah' AND label = 'Vihara atau klenteng');
+INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Tempat ibadah', 'Vihara atau klenteng', 1, 'unit', 50, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Tempat ibadah' AND label IN ('Vihara atau klenteng', 'Vihara'));
 INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Sekolah menurut status', 'SD negeri', 2, 'unit', 10, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Sekolah menurut status' AND label = 'SD negeri');
 INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Sekolah menurut status', 'MI swasta', 1, 'unit', 20, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Sekolah menurut status' AND label = 'MI swasta');
 INSERT INTO statistik (kategori, label, nilai, satuan, urutan, ilustrasi) SELECT 'Sekolah menurut status', 'SMP negeri', 0, 'unit', 30, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM statistik WHERE kategori = 'Sekolah menurut status' AND label = 'SMP negeri');
@@ -192,7 +191,7 @@ INSERT INTO layanan (nama, syarat, lama_proses, biaya, tempat, keterangan, uruta
 Daftar nama anggota rombongan atau tim beserta satu penanggung jawab
 Rencana kegiatan: tujuan, tanggal, lokasi yang dikunjungi, dan jumlah orang
 Kerangka penelitian atau program kerja (khusus KKN dan penelitian)
-Kartu identitas penanggung jawab ditunjukkan saat datang, tidak perlu diunggah', '3 hari kerja', 'Gratis. Tiket destinasi wisata dibayar sesuai tarif di lokasi', 'Kantor desa, bagian umum', 'Ajukan paling lambat 7 hari sebelum kegiatan. Rombongan wisata 10 orang atau lebih juga memakai layanan ini supaya petugas bisa menyiapkan pemandu, tempat parkir, dan jadwal yang tidak bentrok dengan kegiatan warga. Pengunjung perorangan dan keluarga cukup datang langsung.', 6, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM layanan WHERE nama = 'Izin kunjungan rombongan, KKN, atau penelitian');
+Kartu identitas penanggung jawab ditunjukkan saat datang, tidak perlu diunggah', '3 hari kerja', 'Gratis. Tiket destinasi wisata dibayar sesuai tarif di lokasi', 'Kantor desa, bagian umum', 'Ajukan paling lambat 7 hari sebelum kegiatan. Rombongan wisata 10 orang atau lebih juga memakai layanan ini supaya petugas bisa menyiapkan pemandu, tempat parkir, dan jadwal yang tidak bentrok dengan kegiatan warga. Pengunjung perorangan dan keluarga cukup datang langsung.', 6, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM layanan WHERE nama IN ('Izin kunjungan rombongan, KKN, atau penelitian', 'Izin KKN, penelitian, atau pengambilan gambar'));
 INSERT INTO layanan (nama, syarat, lama_proses, biaya, tempat, keterangan, urutan, aktif) SELECT 'Surat pengantar nikah', 'KTP dan Kartu Keluarga calon pengantin
 Akta kelahiran
 Pas foto 3x4 dan 4x6 berlatar biru
@@ -536,3 +535,9 @@ WHERE b.foto IS NOT NULL AND b.foto <> '' AND NOT EXISTS (SELECT 1 FROM galeri g
 INSERT INTO galeri (judul, kategori, foto, sumber_foto, sumber_url)
 SELECT p.nama, 'Pembangunan', p.foto, p.sumber_foto, p.sumber_url FROM pembangunan p
 WHERE p.foto IS NOT NULL AND p.foto <> '' AND NOT EXISTS (SELECT 1 FROM galeri g WHERE g.foto = p.foto);
+
+-- 13e: bersihkan data kembar akibat file ini dijalankan berkali-kali (Vihara, izin KKN).
+-- Yang disisakan baris paling awal; baris kembar lain dihapus (statistik) atau dinonaktifkan (layanan, karena bisa dipakai pengajuan lama).
+DELETE FROM statistik WHERE id IN (SELECT id FROM (SELECT s2.id FROM statistik s1 JOIN statistik s2 ON s1.kategori = s2.kategori AND s1.label = s2.label AND s2.id > s1.id) AS kembar);
+UPDATE layanan SET aktif = 0 WHERE id IN (SELECT id FROM (SELECT l2.id FROM layanan l1 JOIN layanan l2 ON TRIM(LOWER(l1.nama)) = TRIM(LOWER(l2.nama)) AND l2.id > l1.id) AS kembar);
+DELETE FROM galeri WHERE id IN (SELECT id FROM (SELECT g2.id FROM galeri g1 JOIN galeri g2 ON g1.foto = g2.foto AND g1.judul = g2.judul AND g2.id > g1.id) AS kembar);

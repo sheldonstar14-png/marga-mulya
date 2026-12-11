@@ -111,14 +111,26 @@ require __DIR__ . '/../inc/header.php';
 <?php $lembaga = lembaga_desa(); if ($lembaga): ?>
 <section class="sec sec-putih" id="lembaga" aria-labelledby="judul-lembaga"><div class="wrap">
   <div class="kepala"><div><h2 id="judul-lembaga">Lembaga desa dan kegiatan rutin</h2><p>Kelompok warga yang menggerakkan kegiatan desa sehari-hari.</p></div></div>
-  <div class="lembaga-grid">
-    <?php foreach ($lembaga as $l): ?>
-      <article class="lembaga-kartu">
-        <span class="chip-kecil"><?= e($l['jenis']) ?></span>
-        <h3><?= e($l['nama']) ?> <?= tanda_ilustrasi((bool) $l['ilustrasi']) ?></h3>
-        <p><?= e($l['kegiatan']) ?></p>
-        <dl><div><dt>Jadwal</dt><dd><?= e($l['jadwal']) ?></dd></div><?php if ((int) $l['anggota']): ?><div><dt>Anggota</dt><dd><?= angka($l['anggota']) ?> orang</dd></div><?php endif; ?></dl>
-      </article>
+  <?php // 13e: dikelompokkan per jenis; tekan kelompok untuk melihat detail tiap lembaga
+  $grupLembaga = []; foreach ($lembaga as $l) $grupLembaga[$l['jenis'] ?: 'Lainnya'][] = $l; ?>
+  <div class="lembaga-grup-grid">
+    <?php foreach ($grupLembaga as $jenisL => $anggotaL): ?>
+      <details class="lembaga-grup">
+        <summary>
+          <span class="lg-judul"><b><?= e($jenisL) ?></b><small><?= count($anggotaL) ?> lembaga</small></span>
+          <span class="lg-nama"><?= e(implode(', ', array_map(fn($x) => $x['nama'], $anggotaL))) ?></span>
+          <svg class="lg-panah" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="lg-isi">
+          <?php foreach ($anggotaL as $l): ?>
+            <article class="lg-item">
+              <h3><?= e($l['nama']) ?> <?= tanda_ilustrasi((bool) $l['ilustrasi']) ?></h3>
+              <p><?= e($l['kegiatan']) ?></p>
+              <dl><div><dt>Jadwal</dt><dd><?= e($l['jadwal']) ?></dd></div><?php if ((int) $l['anggota']): ?><div><dt>Anggota</dt><dd><?= angka($l['anggota']) ?> orang</dd></div><?php endif; ?></dl>
+            </article>
+          <?php endforeach; ?>
+        </div>
+      </details>
     <?php endforeach; ?>
   </div>
 </div></section>

@@ -2034,3 +2034,25 @@ h3 .tanda-ilus{margin-left:6px;vertical-align:3px}
 .tab-info .tab-baris{display:block}
 .tab-info .tab-baris .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .tab-info .tab-baris .chip{flex:none;white-space:nowrap}
+/* 13e: lembaga per kelompok */
+.lembaga-grup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.lembaga-grup{background:#fff;border:1px solid var(--line);border-radius:var(--r-m)}
+.lembaga-grup>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:16px 18px;min-height:44px}
+.lembaga-grup>summary::-webkit-details-marker{display:none}
+.lg-judul{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lg-judul b{font:700 1.05rem var(--head);color:var(--navy,var(--leaf-d))}
+.lg-judul small{color:var(--muted)}
+.lg-nama{grid-column:1;color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.lg-panah{grid-column:2;grid-row:1/3;align-self:center;transition:transform .2s}
+.lembaga-grup[open] .lg-panah{transform:rotate(180deg)}
+.lembaga-grup[open]>summary{border-bottom:1px solid var(--line)}
+.lg-isi{padding:6px 18px 14px}
+.lg-item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.lg-item:last-child{border-bottom:0}
+.lg-item h3{font-size:1rem;margin:0 0 4px}
+.lg-item p{margin:0 0 6px;font-size:.95rem}
+.lg-item dl{margin:0;display:grid;gap:2px;font-size:.92rem}
+.lg-item dl div{display:flex;gap:10px}.lg-item dt{color:var(--muted);min-width:70px}.lg-item dd{margin:0;font-weight:600}
+.klem-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.klem-2.klem-buka{display:block;-webkit-line-clamp:unset;overflow:visible}
+.klem-tombol{background:none;border:0;padding:4px 0;margin:-2px 0 6px;color:var(--leaf-d);font:700 .92rem var(--head);text-decoration:underline;cursor:pointer;min-height:36px}

@@ -9,7 +9,7 @@
       'main .page-title > *', 'main .hero-teks > *', 'main h2', 'main .sec-head', 'main .kepala',
       'main .tiles > a', 'main .kartu-a', 'main .u-kartu', 'main .w-kartu', 'main .eko-kartu', 'main .angka-desa > div',
       'main .panel', 'main .card', 'main .perangkat-kartu', 'main .linimasa li', 'main .galeri-grid > *', 'main figure', 'main .stat',
-      'main .budaya-kartu', 'main .etik-kartu', 'main .lembaga-kartu', 'main .darurat-kartu', 'main .darurat-item', 'main .papan-kartu', 'main .posyandu-baris', 'main .prinsip', 'main .du-ulasan-grid > *'
+      'main .budaya-kartu', 'main .etik-kartu', 'main .lembaga-kartu', 'main .lembaga-grup', 'main .darurat-kartu', 'main .darurat-item', 'main .papan-kartu', 'main .posyandu-baris', 'main .prinsip', 'main .du-ulasan-grid > *'
     ].join(',');
     const target = Array.from(document.querySelectorAll(pilih)).filter(el => !el.closest('.siap-muncul') && !el.closest('dialog,[role=dialog],.asisten-panel'));
     const io = new IntersectionObserver(es => {
@@ -96,4 +96,25 @@
     if (en.target.matches('[data-asli]')) hitung(en.target);
   }), { threshold: 0.25 });
   wadah.forEach(w => io.observe(w));
+})();
+
+// 13e: deskripsi kartu maksimal 2 baris dengan "...". Tekan kartu atau "Selengkapnya" untuk membaca utuh.
+// Kartu yang berupa tautan (wisata, berita, produk) cukup dipotong; isi lengkapnya ada di halaman detail.
+(function () {
+  const bisaBuka = 'main .budaya-isi > p:last-of-type, main .card-body > p.small:not(.umkm-pemilik):not(.berita-meta), main .agd-teks, main .papan-isi, main .lg-item > p, main .etik-kartu p, main .du-ulasan-grid blockquote';
+  const potongSaja = 'main .w-isi > span:not(.chip-kecil):not(.w-harga), main .eko-kartu > span, main .kartu-isi b';
+  document.querySelectorAll(potongSaja).forEach(el => el.classList.add('klem-2'));
+  document.querySelectorAll(bisaBuka).forEach(el => {
+    if (el.closest('a')) { el.classList.add('klem-2'); return; }
+    el.classList.add('klem-2');
+    requestAnimationFrame(() => {
+      if (el.scrollHeight <= el.clientHeight + 2) { el.classList.remove('klem-2'); return; } // sudah pendek
+      const t = document.createElement('button');
+      t.type = 'button'; t.className = 'klem-tombol'; t.textContent = 'Selengkapnya'; t.setAttribute('aria-expanded', 'false');
+      const ubah = () => { const buka = el.classList.toggle('klem-buka'); t.textContent = buka ? 'Tutup' : 'Selengkapnya'; t.setAttribute('aria-expanded', String(buka)); };
+      t.addEventListener('click', e => { e.stopPropagation(); ubah(); });
+      el.addEventListener('click', ubah); el.style.cursor = 'pointer';
+      el.after(t);
+    });
+  });
 })();
