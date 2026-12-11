@@ -8,7 +8,8 @@
     const pilih = [
       'main .page-title > *', 'main .hero-teks > *', 'main h2', 'main .sec-head', 'main .kepala',
       'main .tiles > a', 'main .kartu-a', 'main .u-kartu', 'main .w-kartu', 'main .eko-kartu', 'main .angka-desa > div',
-      'main .panel', 'main .card', 'main .perangkat-kartu', 'main .linimasa li', 'main .galeri-grid > *', 'main figure', 'main .stat'
+      'main .panel', 'main .card', 'main .perangkat-kartu', 'main .linimasa li', 'main .galeri-grid > *', 'main figure', 'main .stat',
+      'main .budaya-kartu', 'main .etik-kartu', 'main .lembaga-kartu', 'main .darurat-kartu', 'main .darurat-item', 'main .papan-kartu', 'main .posyandu-baris', 'main .prinsip', 'main .du-ulasan-grid > *'
     ].join(',');
     const target = Array.from(document.querySelectorAll(pilih)).filter(el => !el.closest('.siap-muncul') && !el.closest('dialog,[role=dialog],.asisten-panel'));
     const io = new IntersectionObserver(es => {
@@ -22,7 +23,7 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     target.forEach(el => {
       el.classList.add('siap-muncul');
-      if (el.matches('img, figure, .kartu-a, .u-kartu, .w-kartu, .card, .perangkat-kartu')) el.classList.add('muncul-zoom');
+      if (el.matches('img, figure, .kartu-a, .u-kartu, .w-kartu, .card, .perangkat-kartu, .budaya-kartu, .lembaga-kartu, .etik-kartu')) el.classList.add('muncul-zoom');
       io.observe(el);
     });
     // Pengaman: kalau ada yang belum muncul (misalnya dicetak atau dilompati), tampilkan semua
