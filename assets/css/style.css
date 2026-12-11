@@ -2029,3 +2029,8 @@ h3 .tanda-ilus{margin-left:6px;vertical-align:3px}
 .saring-pilih select{flex:1;min-width:240px;min-height:44px}
 .asisten-btn{transition:transform .25s ease,opacity .25s ease}.asisten-btn.asisten-sembunyi{transform:translateY(140%);opacity:0;pointer-events:none}
 .bar-tumbuh{transition:width 1s cubic-bezier(.2,.7,.2,1)}
+/* 13c: baris tab Informasi desa = satu baris ramping (bisa digeser), tidak menumpuk saat menempel di atas */
+.tab-info{gap:0;margin-bottom:20px;padding-top:6px;padding-bottom:6px;box-shadow:0 1px 0 var(--line)}
+.tab-info .tab-baris{display:block}
+.tab-info .tab-baris .chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tab-info .tab-baris .chip{flex:none;white-space:nowrap}
