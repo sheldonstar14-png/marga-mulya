@@ -2,7 +2,7 @@
 // =========================================================
 // HALAMAN PROFIL DESA
 // =========================================================
-$aparat = q('SELECT jabatan, nama FROM aparat ORDER BY urutan, id');
+$aparat = q('SELECT * FROM aparat ORDER BY urutan, id');
 $batas = [
     'Utara'   => setting('batas_utara'),
     'Timur'   => setting('batas_timur'),
@@ -99,10 +99,12 @@ require __DIR__ . '/../inc/header.php';
   <h2 id="judul-perangkat">Perangkat desa</h2>
   <div class="perangkat-grid">
     <?php foreach ($aparat as $a): [$namaA] = pisah_ilustrasi((string) $a['nama']);
-      $inisial = mb_strtoupper(implode('', array_map(fn($k) => mb_substr($k, 0, 1), array_slice(preg_split('/\s+/', trim(preg_replace('/\(.*?\)/', '', $namaA))), 0, 2)))); ?>
+      $inisial = mb_strtoupper(implode('', array_map(fn($k) => mb_substr($k, 0, 1), array_slice(preg_split('/\s+/', trim(preg_replace('/\(.*?\)/', '', $namaA))), 0, 2))));
+      $namaAlt = trim(preg_replace('/\s*\(.*?\)\s*/', ' ', $namaA)); ?>
       <article class="perangkat-kartu">
-        <?php if (!empty($a['foto'])): ?><img src="<?= e($a['foto']) ?>" alt="Foto <?= e($namaA) ?>" loading="lazy"><?= tanda_foto((string) $a['foto']) ?><?php else: ?><span class="perangkat-inisial" aria-hidden="true"><?= e($inisial) ?></span><?php endif; ?>
-        <b><?= e($a['nama']) ?></b><span><?= e($a['jabatan']) ?></span>
+        <?php if (!empty($a['foto'])): ?><img src="<?= e($a['foto']) ?>" alt="Foto <?= e($namaAlt) ?>" loading="lazy"><?= tanda_foto((string) $a['foto']) ?><?php else: ?><span class="perangkat-inisial" aria-hidden="true"><?= e($inisial) ?></span><?php endif; ?>
+        <?php $namaBersih = trim(preg_replace('/\s*\((nama )?ilustrasi\)\s*/i', ' ', (string) $a['nama'])); $namaIlus = $namaBersih !== trim((string) $a['nama']); ?>
+        <b><?= e($namaBersih) ?></b><span><?= e($a['jabatan']) ?></span><?= tanda_ilustrasi($namaIlus, 'Nama ilustrasi') ?>
       </article>
     <?php endforeach; ?>
   </div>
