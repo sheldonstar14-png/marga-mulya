@@ -14,7 +14,7 @@ $etik = kode_etik_kelompok();
 // Lokasi untuk peta Google: wisata, UMKM, dan kantor desa
 $grupPeta = ['Wisata' => [], 'UMKM' => [], 'Kantor desa' => []];
 foreach ($wisata as $w) $grupPeta['Wisata'][] = ['nama' => $w['nama'], 'ket' => $w['jenis'] . ', ' . $w['jam_buka'], 'lat' => $w['lat'], 'lng' => $w['lng'], 'url' => '/wisata/' . $w['slug'], 'warna' => '#F08A3C'];
-foreach (q('SELECT id, nama_usaha, produk, lat, lng FROM umkm WHERE lat IS NOT NULL AND lng IS NOT NULL ORDER BY id') as $u) $grupPeta['UMKM'][] = ['nama' => $u['nama_usaha'], 'ket' => $u['produk'], 'lat' => $u['lat'], 'lng' => $u['lng'], 'url' => '/umkm#umkm-' . (int) $u['id'], 'warna' => '#15607F'];
+foreach (q('SELECT id, nama_usaha, produk, lat, lng FROM umkm WHERE lat IS NOT NULL AND lng IS NOT NULL ORDER BY id') as $u) $grupPeta['UMKM'][] = ['nama' => $u['nama_usaha'], 'ket' => $u['produk'], 'lat' => $u['lat'], 'lng' => $u['lng'], 'url' => '/umkm/' . (int) $u['id'], 'warna' => '#15607F'];
 $grupPeta['Kantor desa'][] = ['nama' => 'Kantor ' . setting('nama_desa'), 'ket' => setting('jam_layanan'), 'lat' => setting('lat'), 'lng' => setting('lng'), 'url' => '/kontak', 'warna' => '#0B3C5D'];
 
 $judul = 'Wisata dan Budaya - ' . setting('nama_desa');

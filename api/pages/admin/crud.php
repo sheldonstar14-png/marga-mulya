@@ -182,7 +182,7 @@ if (in_array($aksi, ['tambah', 'edit'], true)):
         <div class="field">
         <?php if ($jenis === 'textarea'): ?>
           <label for="f-<?= $nama ?>"><?= e($label) ?></label>
-          <textarea id="f-<?= $nama ?>" name="<?= $nama ?>" rows="5"<?= $wajib ?>><?= e($v) ?></textarea>
+          <textarea id="f-<?= $nama ?>" name="<?= $nama ?>" rows="<?= !empty($opsi['editor']) ? 12 : 5 ?>"<?= $wajib ?><?= !empty($opsi['editor']) ? ' data-editor' : '' ?>><?= e($v) ?></textarea>
         <?php elseif ($jenis === 'select'): ?>
           <label for="f-<?= $nama ?>"><?= e($label) ?></label>
           <select id="f-<?= $nama ?>" name="<?= $nama ?>" <?= !empty($opsi['bisaTambah']) ? 'class="bisa-tambah"' : '' ?>>
@@ -270,7 +270,7 @@ if (in_array($aksi, ['tambah', 'edit'], true)):
         <?php endif; ?>
         </div>
       <?php endforeach; ?>
-      <div class="actions aksi-lekat"><button class="btn btn-dark" type="submit">Simpan</button><a class="btn btn-ghost" href="<?= $alamat ?>">Batal</a></div>
+      <div class="actions aksi-lekat"><button class="btn btn-dark" type="submit">Simpan</button><?php if (in_array($kunciCrud, ['berita', 'wisata', 'umkm'], true)): ?><button class="btn btn-ghost" type="submit" formaction="/admin/pratinjau/<?= $kunciCrud ?>" formtarget="_blank" formnovalidate>Pratinjau</button><?php endif; ?><a class="btn btn-ghost" href="<?= $alamat ?>">Batal</a></div>
     </form>
     <?php if ($id): $namaBaris = $baris['nama'] ?? $baris['judul'] ?? $baris['produk'] ?? $baris['label'] ?? $baris['uraian'] ?? $baris['jenis'] ?? 'data ini'; ?>
       <details class="zona-hapus">

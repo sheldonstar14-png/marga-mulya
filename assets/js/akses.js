@@ -50,3 +50,10 @@
   };
   buka(); window.addEventListener('hashchange', buka);
 })();
+
+// 13: tinggi header untuk sub-menu yang lekat di bawahnya
+(function () {
+  const top = document.querySelector('.top'); if (!top) return;
+  const ukur = () => document.documentElement.style.setProperty('--tinggi-header', top.offsetHeight + 'px');
+  ukur(); addEventListener('resize', ukur);
+})();

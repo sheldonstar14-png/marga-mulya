@@ -94,7 +94,7 @@ function bar_list(array $rows): string
     $html = '';
     // Kalau semua baris ilustrasi, cukup satu tanda di atas (tidak diulang per baris)
     $semuaIlus = count(array_filter($rows, fn($r) => !empty($r['ilustrasi']))) === count($rows);
-    if ($semuaIlus) $html .= '<p class="ilus-semua"><span class="tanda-ilus">Ilustrasi</span> ' . e(teks('teks_angka_ilustrasi')) . '</p>';
+    if ($semuaIlus && aktif('tampil_label_ilustrasi')) $html .= '<p class="ilus-semua"><span class="tanda-ilus">Ilustrasi</span> ' . e(teks('teks_angka_ilustrasi')) . '</p>';
     if ($adaInduk) {
         $r = $rows[0];
         $html .= '<p class="bar-induk"><span>' . e($r['label']) . '</span><b>' . angka($r['nilai']) . ' ' . e($r['satuan']) . '</b><small>Rincian di bawah dihitung dari jumlah ini.</small></p>';
@@ -119,6 +119,25 @@ function bar_list(array $rows): string
 }
 
 // Ambil statistik satu kategori, urut sesuai kolom urutan
+// 13: data grafik (Chart.js) untuk satu kategori statistik. Hanya kategori berisi angka sejenis (bukan persen campuran).
+function grafik_statistik(string $kategori, array $rows): string
+{
+    if (!aktif('tampil_grafik') || count($rows) < 2) return '';
+    $satuan = array_values(array_unique(array_map(fn($r) => trim((string) $r['satuan']), $rows)));
+    if (count($satuan) !== 1) return '';
+    $data = ['jenis' => 'bar', 'judul' => $kategori, 'label' => array_map(fn($r) => (string) $r['label'], $rows),
+        'seri' => [['nama' => $kategori, 'data' => array_map(fn($r) => (float) $r['nilai'], $rows)]], 'satuan' => $satuan[0], 'mendatar' => count($rows) > 4];
+    return grafik_html($data, teks('sumber_grafik'));
+}
+
+// Kanvas grafik + keterangan sumber. Daftar angka di dekatnya tetap ada sebagai tampilan tabel (aksesibilitas).
+function grafik_html(array $data, string $sumber): string
+{
+    $tinggi = !empty($data['mendatar']) ? max(180, 34 * count($data['label']) + 40) : 260;
+    return '<figure class="grafik"><div class="grafik-kanvas" style="height:' . (int) $tinggi . 'px"><canvas role="img" aria-label="Grafik ' . e($data['judul'] ?? '') . '" data-grafik="' . e(json_encode($data, JSON_UNESCAPED_UNICODE)) . '"></canvas></div>'
+        . ($sumber !== '' ? '<figcaption>Sumber: ' . e($sumber) . '</figcaption>' : '') . '</figure>';
+}
+
 function statistik(string $kategori): array
 {
     try {
@@ -765,6 +784,26 @@ function sumber_foto(string $foto, string $sumber = ''): string
 // 12v: teks keterangan yang bisa diubah di CMS > Pengaturan > Teks keterangan.
 // Kalau kolomnya dikosongkan, website memakai teks bawaan di bawah ini.
 const TEKS_BAWAAN = [
+    // ---- 13: Tampilan website (saklar 1/0, warna, label menu) ----
+    'tampil_label_ilustrasi' => '1',
+    'tampil_animasi'      => '1',
+    'tampil_grafik'       => '1',
+    'tampil_tur'          => '1',
+    'beranda_akses'       => '1',
+    'beranda_pesisir'     => '1',
+    'beranda_berita'      => '1',
+    'beranda_umkm'        => '1',
+    'beranda_angka'       => '1',
+    'beranda_sambutan'    => '0',
+    'beranda_agenda'      => '0',
+    'beranda_wisata'      => '0',
+    'profil_prinsip'      => '0',
+    'warna_utama'         => '#0B3C5D',
+    'warna_aksen'         => '#F08A3C',
+    'tur_langkah'         => "Selamat datang | Ini website resmi {desa}. Tur singkat ini menunjukkan bagian yang paling sering dipakai.\nMenu utama | Semua halaman ada di menu ini: profil desa, layanan, informasi, wisata, ekonomi, kabar desa, dan kontak.\nAjukan surat | Urus surat dari rumah. Kamu mendapat kode lacak untuk memantau prosesnya.\nAkses cepat | Layanan yang paling sering dicari warga dan pengunjung, termasuk nomor darurat.\nTanya asisten | Punya pertanyaan? Asisten menjawab pertanyaan umum seputar desa kapan saja.",
+    'catatan_dummy'       => 'Data, nama, dan foto di website ini adalah contoh untuk lomba IIT EcoQuest 2026.',
+    'sejarah_linimasa'    => "1950-an | Permukiman nelayan tumbuh di pesisir utara Mauk.\n1980-an | Tambak bandeng dan udang mulai banyak dibuka warga.\n2000-an | Jalan desa diperkeras dan sekolah dasar bertambah.\n2015 | Penanaman mangrove bersama warga dan sekolah dimulai.\n2026 | Layanan surat dan informasi desa tersedia secara daring.",
+    'sumber_grafik'       => 'BPS, Kecamatan Mauk Dalam Angka 2025',
     'label_status'        => 'Konsep website desa untuk IIT EcoQuest 2026',
     'teks_kaki'           => 'Konsep portal layanan dan informasi publik {desa}, {kecamatan}, yang kami rancang untuk IIT EcoQuest 2026. Semua isinya siap diganti data resmi desa lewat CMS.',
     'teks_hak_cipta'      => 'Foto, gambar, dan angka bertanda ilustrasi dipakai sebagai gambaran.',
@@ -868,7 +907,32 @@ function sumber_kerja(): array
 // 12u: semua foto dianggap ilustrasi (tim tidak memiliki foto asli desa). Bisa dimatikan di Pengaturan.
 function semua_foto_ilustrasi(): bool
 {
-    return setting('semua_foto_ilustrasi', '1') === '1';
+    return aktif('tampil_label_ilustrasi') && setting('semua_foto_ilustrasi', '1') === '1';
+}
+
+// 13: saklar tampilan dari CMS (Pengaturan > Tampilan website). Nilai '1' = aktif.
+function aktif(string $kunci): bool
+{
+    return teks($kunci) === '1';
+}
+
+// Warna heks yang aman dipakai di CSS (selain itu memakai bawaan)
+function warna_aman(string $kunci): string
+{
+    $w = trim(teks($kunci));
+    return preg_match('/^#[0-9a-f]{6}$/i', $w) ? $w : (TEKS_BAWAAN[$kunci] ?? '#0B3C5D');
+}
+
+// Baris "Judul | Teks" dari CMS menjadi daftar
+function baris_berpipa(string $kunci): array
+{
+    $hasil = [];
+    foreach (preg_split('/\r?\n/', str_replace('\\n', "\n", teks($kunci))) as $b) {
+        if (trim($b) === '') continue;
+        [$a, $c] = array_pad(array_map('trim', explode('|', $b, 2)), 2, '');
+        $hasil[] = [$a, $c];
+    }
+    return $hasil;
 }
 
 // Foto (jpg/png dari internet atau unggahan), bukan gambar vektor buatan tim
@@ -936,7 +1000,33 @@ function pisah_ilustrasi(string $teks): array
 
 function tanda_ilustrasi(bool $ada, string $teks = 'Ilustrasi'): string
 {
+    if (!aktif('tampil_label_ilustrasi')) return '';
     return $ada ? '<span class="tanda-ilus" title="Gambaran, bukan dokumentasi resmi desa">' . e($teks) . '</span>' : '';
+}
+
+// 13: isi dari editor CMS (tebal, miring, daftar, subjudul, tautan) dipecah menjadi blok HTML yang aman.
+// Teks lama tanpa format tetap jalan: setiap paragraf menjadi <p>.
+function blok_kaya(string $isi): array
+{
+    $isi = trim($isi);
+    if ($isi === '') return [];
+    if (!preg_match('/<(p|ul|ol|h3|b|strong|i|em|a|br)\b/i', $isi)) {
+        return array_map(fn($p) => '<p>' . nl2br(e($p)) . '</p>', paragraf_teks($isi));
+    }
+    $aman = strip_tags($isi, '<p><br><b><strong><i><em><u><ul><ol><li><h3><a>');
+    // Buang semua atribut kecuali href yang aman pada tautan
+    $aman = preg_replace_callback('/<(\/?)([a-z0-9]+)([^>]*)>/i', function ($m) {
+        $tag = strtolower($m[2]);
+        if ($m[1] === '/' || $tag !== 'a') return '<' . $m[1] . $tag . '>';
+        if (preg_match('/href\s*=\s*"([^"]*)"/i', $m[3], $h) || preg_match("/href\\s*=\\s*'([^']*)'/i", $m[3], $h)) {
+            $url = html_entity_decode($h[1], ENT_QUOTES);
+            if (preg_match('#^(https?://|/|mailto:)#i', $url)) return '<a href="' . e($url) . '"' . (preg_match('#^https?://#i', $url) ? ' target="_blank" rel="noopener"' : '') . '>';
+        }
+        return '<a>';
+    }, $aman);
+    preg_match_all('#<(p|ul|ol|h3)>.*?</\1>#is', $aman, $m);
+    $blok = array_values(array_filter(array_map('trim', $m[0]), fn($b) => trim(strip_tags($b)) !== ''));
+    return $blok ?: ['<p>' . $aman . '</p>'];
 }
 
 // Paragraf dari teks CMS (mengenali baris kosong, baik baris baru asli maupun tulisan \n)
@@ -952,14 +1042,19 @@ function sambutan_html(bool $ringkas): string
     $par = paragraf_teks(setting('sambutan_kades'));
     if (!$par) return '';
     $nama = setting('sambutan_nama', 'Kepala ' . setting('nama_desa'));
-    $ilus = setting('sambutan_ilustrasi', '1') === '1';
+    $ilus = aktif('tampil_label_ilustrasi') && setting('sambutan_ilustrasi', '1') === '1';
     $foto = setting('foto_kades');
     $tampil = $ringkas ? array_slice($par, 1, 2) : $par;
     if (!$tampil) $tampil = [$par[0]];
     $h = '<article class="sambutan-a" id="sambutan">';
     $h .= '<div class="sambutan-foto">' . ($foto ? '<img src="' . e($foto) . '" alt="' . ($ilus ? 'Gambar ilustrasi kepala desa' : 'Foto ' . e($nama)) . '" loading="lazy" width="280" height="280">' : '') . ($ilus ? '<small>Gambar ilustrasi</small>' : '') . '</div>';
     $h .= '<div class="sambutan-isi"><span class="label-kecil">Sambutan Kepala Desa</span><blockquote>';
-    foreach ($tampil as $i => $p) $h .= '<p>' . ($i === 0 ? '&ldquo;' : '') . nl2br(e($p)) . ($i === count($tampil) - 1 ? '&rdquo;' : '') . '</p>';
+    foreach ($tampil as $i => $p) {
+        // 13: di halaman Profil, paragraf ketiga dan seterusnya dilipat supaya tidak terlalu panjang
+        if (!$ringkas && $i === 2 && count($tampil) > 3) $h .= '<details class="baca-lagi"><summary>Baca sambutan selengkapnya</summary>';
+        $h .= '<p>' . ($i === 0 ? '&ldquo;' : '') . nl2br(e($p)) . ($i === count($tampil) - 1 ? '&rdquo;' : '') . '</p>';
+    }
+    if (!$ringkas && count($tampil) > 3) $h .= '</details>';
     $h .= '</blockquote><p class="sambutan-nama"><b>' . e($nama) . '</b>' . ($ilus ? ' <span class="muted">(ilustrasi)</span>' : '') . '</p>';
     if ($ringkas) $h .= '<p class="sambutan-aksi"><a href="/profil#sambutan">Baca sambutan lengkap</a><a href="/profil#visi">Visi dan misi desa</a></p>';
     return $h . '</div></article>';

@@ -12,7 +12,9 @@ document.querySelectorAll('[data-qr]').forEach(el => {
 });
 </script>
 <?php endif; ?>
-<script src="/assets/js/admin.js?v=12z"></script>
+<script src="/assets/js/admin.js?v=13"></script>
+<script src="/assets/js/editor.js?v=13" defer></script>
+<script src="/assets/js/rupiah.js?v=13" defer></script>
 <?php if (function_exists('gerbang_aktif') && gerbang_aktif()): ?>
 <form method="post" action="/keluar-situs" class="gerbang-keluar"><button type="submit">Mode privat aktif. Keluar</button></form>
 <?php endif; ?>

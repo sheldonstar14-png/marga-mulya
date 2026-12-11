@@ -42,9 +42,17 @@ require __DIR__ . '/../inc/header.php';
 ?>
 <div class="wrap page-title">
   <h1>Profil desa</h1>
-  <p><?= e(setting('profil_ringkas')) ?></p>
+  <?php // 13: ringkas dulu (dua kalimat), sisanya bisa dibuka
+  $kalimatProfil = preg_split('/(?<=[.!?])\s+(?=[A-Z0-9])/u', trim(setting('profil_ringkas')));
+  $ringkasProfil = implode(' ', array_slice($kalimatProfil, 0, 2)); $sisaProfil = implode(' ', array_slice($kalimatProfil, 2)); ?>
+  <p><?= e($ringkasProfil) ?></p>
+  <?php if ($sisaProfil !== ''): ?><details class="baca-lagi baca-terang"><summary>Baca selengkapnya</summary><p><?= e($sisaProfil) ?></p></details><?php endif; ?>
 </div>
 
+
+<nav class="subnav-lekat" aria-label="Bagian halaman profil"><div class="wrap">
+  <a href="#sambutan">Sambutan</a><a href="#visi">Visi dan misi</a><a href="#sejarah">Sejarah</a><a href="#perangkat">Perangkat desa</a><?php if (lembaga_desa()): ?><a href="#lembaga">Lembaga</a><?php endif; ?><a href="#peta-desa">Peta desa</a>
+</div></nav>
 
 <div class="wrap sec" style="padding-top:28px">
   <?= sambutan_html(false) ?>
@@ -62,9 +70,14 @@ require __DIR__ . '/../inc/header.php';
       <?php foreach ($misiList as [$misi]): ?><li><?= e($misi) ?></li><?php endforeach; ?>
     </ol>
   </div>
-  <div class="panel">
+  <div class="panel" id="sejarah">
     <h2 style="font-size:1.5rem">Sejarah singkat</h2>
-    <?php foreach (paragraf_teks(setting('sejarah')) as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+    <?php $linimasa = baris_berpipa('sejarah_linimasa'); if ($linimasa): ?>
+      <ol class="linimasa"><?php foreach ($linimasa as [$thn, $peristiwa]): ?><li><b><?= e($thn) ?></b><span><?= e($peristiwa) ?></span></li><?php endforeach; ?></ol>
+    <?php endif; ?>
+    <?php $parSejarah = paragraf_teks(setting('sejarah')); if ($parSejarah): ?>
+      <details class="baca-lagi"><summary>Baca kisah lengkapnya</summary><?php foreach ($parSejarah as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></details>
+    <?php endif; ?>
     <h3 style="margin-top:18px">Batas wilayah</h3>
     <div class="table-wrap">
       <table>
@@ -82,21 +95,25 @@ require __DIR__ . '/../inc/header.php';
     <?= tautan_referensi() ?>
   </div>
 
-  <div class="panel" id="perangkat">
-    <h3>Perangkat desa</h3>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Jabatan</th><th>Nama</th></tr>
-        <?php foreach ($aparat as $a): ?>
-          <tr><td><?= e($a['jabatan']) ?></td><td><?= e($a['nama']) ?></td></tr>
-        <?php endforeach; ?>
-      </table>
-    </div>
-    <h3 style="margin-top:20px">Pemerintahan dan keamanan</h3>
+  <div class="panel">
+    <h3>Pemerintahan dan keamanan</h3>
     <div class="bars"><?= bar_list(statistik('Pemerintahan')) ?></div>
     <p class="small" style="margin:10px 0 0"><a href="/data-desa?grup=Pemerintahan">Data aparat desa dan kecamatan lengkap</a></p>
   </div>
 </div>
+
+<section class="wrap sec" id="perangkat" aria-labelledby="judul-perangkat" style="padding-top:0">
+  <h2 id="judul-perangkat">Perangkat desa</h2>
+  <div class="perangkat-grid">
+    <?php foreach ($aparat as $a): [$namaA] = pisah_ilustrasi((string) $a['nama']);
+      $inisial = mb_strtoupper(implode('', array_map(fn($k) => mb_substr($k, 0, 1), array_slice(preg_split('/\s+/', trim(preg_replace('/\(.*?\)/', '', $namaA))), 0, 2)))); ?>
+      <article class="perangkat-kartu">
+        <?php if (!empty($a['foto'])): ?><img src="<?= e($a['foto']) ?>" alt="Foto <?= e($namaA) ?>" loading="lazy"><?= tanda_foto((string) $a['foto']) ?><?php else: ?><span class="perangkat-inisial" aria-hidden="true"><?= e($inisial) ?></span><?php endif; ?>
+        <b><?= e($a['nama']) ?></b><span><?= e($a['jabatan']) ?></span>
+      </article>
+    <?php endforeach; ?>
+  </div>
+</section>
 
 <?php $lembaga = lembaga_desa(); if ($lembaga): ?>
 <section class="sec sec-putih" id="lembaga" aria-labelledby="judul-lembaga"><div class="wrap">
@@ -122,6 +139,7 @@ require __DIR__ . '/../inc/header.php';
   <?= peta_google('peta-desa-isi', $grupPeta, 'Peta Google ' . setting('nama_desa')) ?>
 </div></div>
 <?php endif; ?>
+<?php if (aktif('profil_prinsip')): ?>
 <section class="sec" aria-labelledby="judul-prinsip"><div class="wrap">
   <div class="sec-head"><h2 id="judul-prinsip">Prinsip website desa ini</h2><p>Dibuat supaya teknologi membantu semua warga, bukan hanya yang sudah terbiasa dengan internet.</p></div>
   <div class="prinsip-grid">
@@ -150,4 +168,5 @@ require __DIR__ . '/../inc/header.php';
     </ul>
   </div>
 </div></section>
+<?php endif; ?>
 <?php require __DIR__ . '/../inc/footer.php'; ?>

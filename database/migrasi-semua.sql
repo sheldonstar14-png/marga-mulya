@@ -776,3 +776,6 @@ INSERT IGNORE INTO kredit_foto (id, judul, pembuat, sumber_url, lisensi, lisensi
 (3, 'Data statistik desa', 'BPS Kabupaten Tangerang', 'https://tangerangkab.bps.go.id/id/publication', 'Publikasi resmi BPS', '', 'Kecamatan Mauk Dalam Angka 2025.', 3),
 (4, 'Peta dasar', 'Kontributor OpenStreetMap', 'https://www.openstreetmap.org/copyright', 'ODbL', 'https://opendatacommons.org/licenses/odbl/', 'Ditampilkan lewat Leaflet.', 4),
 (5, 'Prakiraan cuaca', 'Open-Meteo', 'https://open-meteo.com/', 'CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/', '', 5);
+
+-- 13: foto perangkat desa (opsional)
+ALTER TABLE aparat ADD COLUMN IF NOT EXISTS foto VARCHAR(255) NULL;

@@ -198,7 +198,7 @@ $CRUD = [
             ['judul', 'Judul berita', 'text', ['wajib' => true, 'maks' => 200]],
             ['kategori', 'Kategori', 'select', ['pilihan' => ['Pemerintahan', 'Pelayanan', 'Perikanan', 'Pertanian', 'Kesehatan', 'Lingkungan', 'Budaya', 'UMKM', 'Wisata', 'Siaga bencana'], 'bisaTambah' => true]],
             ['tanggal', 'Tanggal terbit', 'date', ['wajib' => true]],
-            ['isi', 'Isi berita', 'textarea', ['wajib' => true]],
+            ['isi', 'Isi berita', 'textarea', ['wajib' => true, 'editor' => true]],
             ['foto', 'Foto (opsional)', 'foto', []],
             ...$fieldSumber,
         ],
@@ -213,7 +213,7 @@ $CRUD = [
         'field' => [
             ['foto', 'File foto', 'foto', ['wajib' => true]],
             ['judul', 'Keterangan foto', 'text', ['wajib' => true, 'maks' => 200]],
-            ['kategori', 'Kategori', 'select', ['pilihan' => ['Alam', 'Budaya', 'Kegiatan'], 'bisaTambah' => true]],
+            ['kategori', 'Kategori', 'select', ['pilihan' => ['Alam', 'Wisata', 'Kegiatan', 'UMKM', 'Pembangunan', 'Budaya'], 'bisaTambah' => true]],
             ...$fieldSumber,
         ],
         'cekSimpan' => fn(array $data, ?int $id, array $admin) => $cekLink($data),
@@ -243,6 +243,7 @@ $CRUD = [
         'field' => [
             ['jabatan', 'Jabatan', 'text', ['wajib' => true, 'maks' => 100]],
             ['nama', 'Nama lengkap', 'text', ['wajib' => true, 'maks' => 150]],
+            ['foto', 'Foto (opsional). Kosongkan untuk memakai inisial nama', 'foto', []],
             ['urutan', 'Urutan tampil', 'number', ['min' => 0]],
         ],
         'baru' => ['urutan' => 10],

@@ -30,9 +30,10 @@ $halamanAdmin = [
     'antrean'     => 'antrean.php',
     'bansos'      => 'bansos.php',
     'pengajuanumkm' => 'pengajuan-umkm.php',
+    'pratinjau'   => 'pratinjau.php',
 ];
 // Halaman yang memakai hak akses menu lain
-$aksesDari = ['import-statistik' => 'statistik', 'antrean' => 'surat'];
+$aksesDari = ['import-statistik' => 'statistik', 'antrean' => 'surat', 'pratinjau' => in_array($parts[2] ?? '', ['berita', 'wisata', 'umkm'], true) ? $parts[2] : 'dashboard'];
 
 // Cek hak akses menu ini (upload foto boleh bagi yang mengelola konten berfoto)
 $bolehBuka = $sub === 'upload-sign'

@@ -339,6 +339,14 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       <div class="stat"><span>Belanja desa</span><b><?= rupiah_ringkas($belanja) ?></b><small>terealisasi <?= persen_id($realisasiBelanja, $belanja) ?>%</small></div>
       <div class="stat"><span><?= $pendapatan >= $belanja ? 'Surplus' : 'Defisit' ?> anggaran</span><b><?= rupiah_ringkas(abs($pendapatan - $belanja)) ?></b><small>pendapatan dikurangi belanja</small></div>
     </div>
+    <?php $belanjaG = array_values(array_filter($pos, fn($p) => $p['jenis'] === 'Belanja'));
+    if ($belanjaG && aktif('tampil_grafik')): ?>
+      <div class="panel"><h3>Anggaran dan realisasi belanja <?= $tahun ?></h3>
+      <?= grafik_html(['jenis' => 'bar', 'judul' => 'Anggaran dan realisasi belanja ' . $tahun, 'label' => array_column($belanjaG, 'uraian'),
+          'seri' => [['nama' => 'Anggaran', 'data' => array_map(fn($p) => (float) $p['anggaran'], $belanjaG)], ['nama' => 'Realisasi', 'data' => array_map(fn($p) => (float) $p['realisasi'], $belanjaG)]],
+          'satuan' => 'Rp', 'mendatar' => true], 'APBDes ' . setting('nama_desa') . ' tahun ' . $tahun . ', diisi petugas desa lewat CMS') ?>
+      </div>
+    <?php endif; ?>
     <div class="grid g2">
       <?php foreach (['Pendapatan', 'Belanja', 'Pembiayaan'] as $jenis):
         $baris = array_filter($pos, fn($p) => $p['jenis'] === $jenis); if (!$baris) continue; ?>
@@ -359,6 +367,12 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
 
 <?php elseif ($grup === 'Pembangunan'): ?>
   <h2 class="sub-judul">Pembangunan desa</h2>
+  <?php if ($proyek && aktif('tampil_grafik')): $proyekG = array_slice($proyek, 0, 10); ?>
+    <div class="panel"><h3>Progres pekerjaan</h3>
+    <?= grafik_html(['jenis' => 'bar', 'judul' => 'Progres pembangunan', 'label' => array_map(fn($p) => $p['nama'] . ' (' . $p['tahun'] . ')', $proyekG),
+        'seri' => [['nama' => 'Progres', 'data' => array_map(fn($p) => (int) $p['progres'], $proyekG)]], 'satuan' => '%', 'maks' => 100, 'mendatar' => true], 'Laporan pembangunan ' . setting('nama_desa') . ', diisi petugas desa lewat CMS') ?>
+    </div>
+  <?php endif; ?>
   <?php if ($proyek): ?>
     <p class="muted"><?= count($proyek) ?> proyek dengan total anggaran <?= rupiah_ringkas($totalProyek) ?>. Progres diperbarui petugas desa.</p>
   <?php endif; ?>
@@ -496,7 +510,9 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
     <?php foreach ($grupData[$grup] as $kategori): ?>
       <div class="panel">
         <div class="panel-head"><h3><?= e($kategori) ?></h3><a class="unduh" href="/unduh-data?kategori=<?= urlencode($kategori) ?>" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>CSV<span class="sr-only"> data <?= e($kategori) ?></span></a></div>
-        <div class="bars"><?= bar_list(statistik($kategori)) ?></div>
+        <?php $rowsK = statistik($kategori); $grafikK = grafik_statistik($kategori, $rowsK); ?>
+        <?= $grafikK ?>
+        <div class="bars<?= $grafikK ? ' bars-cadangan' : '' ?>"><?= bar_list($rowsK) ?></div>
       </div>
     <?php endforeach; ?>
   </div>
@@ -510,6 +526,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
 </div>
 <?php
 $scriptHalaman = ($tiketAntre && $tiketAntre['status'] === 'Menunggu' ? '<script>setTimeout(function(){location.reload()},30000)</script>' : '')
+    . (aktif('tampil_grafik') && !in_array($grup, ['Layanan surat', 'Aspirasi', 'Pantau bansos', 'Cuaca'], true) ? '<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script><script src="/assets/js/grafik.js?v=13" defer></script>' : '')
     . ($grup === 'Aspirasi' ? '<script src="/assets/js/foto-lapor.js" defer></script><script>(function(){const c=document.getElementById("a-anonim"),k=document.getElementById("a-identitas");if(!c||!k)return;const a=()=>{k.hidden=c.checked};c.addEventListener("change",a);a();})();</script>' : '') . <<<'JS'
 <script>
 // Pemandu layanan: tampilkan satu layanan yang dipilih, hitung dokumen yang sudah siap

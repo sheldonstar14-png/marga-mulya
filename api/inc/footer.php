@@ -5,7 +5,7 @@
       <div class="kaki-identitas">
         <a class="brand brand-kaki" href="/"><span class="brand-kotak"><img class="brand-logo" src="/assets/img/logo-mark.png?v=2" alt="" width="64" height="35" loading="lazy"></span><span class="brand-teks"><b><?= e(str_replace('Desa ', '', setting('nama_desa'))) ?></b><small><?= e(nama_kabupaten()) ?></small></span></a>
         <p><?= e(teks('teks_kaki')) ?></p>
-        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M12 8v8M8 12h8"/></svg>Buat pintasan di HP</button>
+        <button type="button" class="btn btn-sm pasang-btn" id="pasangBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M12 8v8M8 12h8"/></svg>Buat pintasan di HP</button><?php if (aktif('tampil_tur')): ?> <button type="button" class="btn btn-sm pasang-btn" id="turUlang">Lihat tur panduan</button><?php endif; ?>
       </div>
       <div>
         <h3>Layanan warga</h3>
@@ -34,7 +34,7 @@
       </div>
     </div>
     <div class="wrap footer-bawah">
-      <p>&copy; <?= date('Y') ?> Tim EcoQuest <?= e(setting('nama_desa')) ?>. <?= e(teks('teks_hak_cipta')) ?></p>
+      <p>&copy; <?= date('Y') ?> Tim EcoQuest <?= e(setting('nama_desa')) ?>. <?= e(teks('teks_hak_cipta')) ?><?php if (trim(teks('catatan_dummy')) !== ''): ?> <?= e(teks('catatan_dummy')) ?><?php endif; ?></p>
       <p class="kaki-kecil"><a href="/kontak#privasi">Privasi</a><button type="button" class="kaki-kredit" id="kreditBtn" aria-haspopup="dialog">Sumber dan kredit foto</button><?php if (setting('referensi_data_url') !== ''): ?><a href="<?= e(setting('referensi_data_url')) ?>" target="_blank" rel="noopener">Referensi data BPS</a><?php endif; ?></p>
     </div>
   </div>
@@ -125,7 +125,9 @@
     <button type="button" id="asistenAwal">Menu awal</button>
   </div>
 </section>
-<script src="/assets/js/akses.js?v=12z"></script>
+<script src="/assets/js/akses.js?v=13"></script>
+<?php if (aktif('tampil_tur')): ?><script>window.turDesa = <?= json_encode(baris_berpipa('tur_langkah'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>;</script><?php endif; ?>
+<script src="/assets/js/tur.js?v=13" defer></script>
 <script src="/assets/js/asisten.js?v=12s"></script>
 <script src="/assets/js/peta.js?v=12s3" defer></script>
 <?php if (!empty($pakaiCuaca)):

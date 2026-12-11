@@ -504,3 +504,27 @@ UPDATE pengaturan SET nilai = 'Data kependudukan, pemerintahan, pendidikan, kese
 UPDATE asisten_menu SET tautan = REPLACE(tautan, '/kontak?kategori=', '/data-desa?grup=Aspirasi&kategori=') WHERE tautan LIKE '/kontak?kategori=%';
 UPDATE asisten_menu SET tautan = '/data-desa?grup=Aspirasi#aspirasi' WHERE tautan = '/kontak#aspirasi';
 UPDATE asisten_menu SET tautan = '/data-desa?grup=Aspirasi#papan' WHERE tautan = '/kontak#papan';
+
+-- =========================================================
+-- 13: persiapan final (aman dijalankan ulang, tidak menimpa isi tim)
+-- =========================================================
+-- Foto perangkat desa (kolom baru, opsional)
+ALTER TABLE aparat ADD COLUMN IF NOT EXISTS foto VARCHAR(255) NULL;
+
+-- Berita yang bertentangan dengan catatan footer (website contoh untuk lomba) disembunyikan dari daftar
+DELETE FROM berita WHERE judul LIKE 'Website desa kini%bisa dipakai%';
+
+-- Galeri dilengkapi dari foto yang sudah ada di website (wisata, UMKM, berita, pembangunan),
+-- lengkap dengan sumber fotonya. Foto yang sudah ada di galeri tidak dimasukkan dua kali.
+INSERT INTO galeri (judul, kategori, foto, sumber_foto, sumber_url)
+SELECT CONCAT(w.nama, ''), 'Wisata', w.foto, w.sumber_foto, w.sumber_url FROM wisata w
+WHERE w.aktif = 1 AND w.foto IS NOT NULL AND w.foto <> '' AND NOT EXISTS (SELECT 1 FROM galeri g WHERE g.foto = w.foto);
+INSERT INTO galeri (judul, kategori, foto, sumber_foto, sumber_url)
+SELECT CONCAT(u.produk, ', ', u.nama_usaha), 'UMKM', u.foto, u.sumber_foto, u.sumber_url FROM umkm u
+WHERE u.foto IS NOT NULL AND u.foto <> '' AND u.foto NOT LIKE '/foto%' AND NOT EXISTS (SELECT 1 FROM galeri g WHERE g.foto = u.foto);
+INSERT INTO galeri (judul, kategori, foto, sumber_foto, sumber_url)
+SELECT b.judul, 'Kegiatan', b.foto, b.sumber_foto, b.sumber_url FROM berita b
+WHERE b.foto IS NOT NULL AND b.foto <> '' AND NOT EXISTS (SELECT 1 FROM galeri g WHERE g.foto = b.foto);
+INSERT INTO galeri (judul, kategori, foto, sumber_foto, sumber_url)
+SELECT p.nama, 'Pembangunan', p.foto, p.sumber_foto, p.sumber_url FROM pembangunan p
+WHERE p.foto IS NOT NULL AND p.foto <> '' AND NOT EXISTS (SELECT 1 FROM galeri g WHERE g.foto = p.foto);

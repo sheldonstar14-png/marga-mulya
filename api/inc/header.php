@@ -46,6 +46,8 @@ $daftarMenu = [
 ];
 // Menu aktif: tab layanan dan bansos di halaman Informasi dihitung sebagai "Layanan"
 $grupBuka = (string) ($_GET['grup'] ?? '');
+// 13: nama menu bisa diganti dari CMS (Pengaturan > Nama menu); Beranda cukup lewat logo di layar lebar
+foreach ($daftarMenu as $kunciM => $isiM) { $lbl = trim(setting('menu_' . $kunciM)); if ($lbl !== '') $daftarMenu[$kunciM][0] = $lbl; }
 $menuAktif = match (true) {
     $menu === 'data-desa' && in_array($grupBuka, ['Layanan surat', 'Pantau bansos', 'Aspirasi'], true) => 'layanan',
     $menu === 'galeri' => 'agenda',
@@ -80,9 +82,12 @@ $panah = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=12z">
+  <link rel="stylesheet" href="/assets/css/style.css?v=13">
+  <?php $wU = warna_aman('warna_utama'); $wA = warna_aman('warna_aksen'); if (strcasecmp($wU, '#0B3C5D') || strcasecmp($wA, '#F08A3C')): ?>
+  <style>:root:root{--navy:<?= $wU ?>;--leaf-d:<?= $wU ?>;--navy-d:color-mix(in srgb,<?= $wU ?> 70%,#000);--leaf:color-mix(in srgb,<?= $wU ?> 78%,#fff);--air:color-mix(in srgb,<?= $wU ?> 85%,#fff);--turmeric:<?= $wA ?>;--oranye:<?= $wA ?>}</style>
+  <?php endif; ?>
 </head>
-<body class="publik">
+<body class="publik<?= aktif('tampil_animasi') ? ' boleh-animasi' : '' ?>">
 <a class="skip" href="#isi">Langsung ke isi halaman</a>
 <div class="util">
   <div class="util-in">
@@ -100,7 +105,7 @@ $panah = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="cu
     </a>
     <nav class="nav" id="nav" aria-label="Menu utama">
       <?php foreach ($daftarMenu as $kunci => [$label, $alamat, $sub]): $aktif = $menuAktif === $kunci; ?>
-        <div class="nav-item<?= $sub ? ' punya-sub' : '' ?>">
+        <div class="nav-item<?= $sub ? ' punya-sub' : '' ?><?= $kunci === '' ? ' nav-beranda' : '' ?>">
           <a class="nav-link<?= $aktif ? ' on' : '' ?>" href="<?= e($alamat) ?>"<?= $aktif ? ' aria-current="page"' : '' ?>><?= e($label) ?><?= $sub ? $panah : '' ?></a>
           <?php if ($sub): ?>
             <div class="nav-sub">

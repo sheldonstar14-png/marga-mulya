@@ -100,11 +100,11 @@ require __DIR__ . '/../inc/header.php';
       $pesan = 'Halo ' . $u['nama_usaha'] . ', saya lihat di website ' . setting('nama_desa') . '. Saya ingin pesan ' . $u['produk'] . ' (' . rupiah((int) $u['harga']) . ' / ' . $u['satuan'] . '). Apakah masih tersedia?'; ?>
       <div class="card" id="umkm-<?= (int) $u['id'] ?>">
         <?php [$usahaU, $ilusU] = pisah_ilustrasi($u['nama_usaha']); $fotoLain = array_filter(explode(',', (string) ($u['foto_lain'] ?? ''))); ?>
-        <div class="art" style="position:relative"><img src="<?= e($u['foto'] ?: '/assets/img/ikan.svg') ?>" alt="<?= e($u['produk']) ?>" loading="lazy"><?= tanda_foto((string) $u['foto'], $ilusU) ?></div>
+        <a class="art" href="/umkm/<?= (int) $u['id'] ?>" style="position:relative;display:block"><img src="<?= e($u['foto'] ?: '/assets/img/ikan.svg') ?>" alt="<?= e($u['produk']) ?>" loading="lazy"><?= tanda_foto((string) $u['foto'], $ilusU) ?></a>
         <?php if ($fotoLain): ?><div class="foto-lain"><?php foreach (array_merge([$u['foto']], $fotoLain) as $fl): ?><button type="button" data-ganti-foto="<?= e($fl) ?>" aria-label="Lihat foto lain <?= e($u['produk']) ?>"><img src="<?= e($fl) ?>" alt="" loading="lazy" width="56" height="42"></button><?php endforeach; ?></div><?php endif; ?>
         <div class="card-body">
           <span class="tag"><?= e($u['kategori']) ?></span>
-          <h3 style="margin:4px 0 0"><?= e($u['produk']) ?></h3>
+          <h3 style="margin:4px 0 0"><a class="tautan-judul" href="/umkm/<?= (int) $u['id'] ?>"><?= e($u['produk']) ?></a></h3>
           <p class="umkm-pemilik"><?= e($usahaU) ?>, <?= e(pisah_ilustrasi($u['pemilik'])[0]) ?></p>
           <?php $nu = $nilaiUmkm[(int) $u['id']] ?? null; ?>
           <p class="small" style="margin:0 0 8px"><?php if ($nu): ?><span class="bintang" aria-hidden="true"><?= bintang((int) round($nu['rata'])) ?></span> <b><?= str_replace('.', ',', (string) round((float) $nu['rata'], 1)) ?></b> <span class="muted">dari <?= (int) $nu['n'] ?> ulasan</span><span class="sr-only">Nilai <?= round((float) $nu['rata'], 1) ?> dari 5</span><?php else: ?><span class="muted">Belum ada ulasan</span><?php endif; ?></p>

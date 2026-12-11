@@ -62,7 +62,7 @@ $indeksCari = [
 ];
 try { foreach (q('SELECT id, nama FROM layanan WHERE aktif = 1 ORDER BY urutan, id') as $l) $indeksCari[] = [$l['nama'], 'surat syarat ' . $l['nama'], '/data-desa?grup=Layanan+surat&l=' . (int) $l['id'] . '#surat']; } catch (Throwable $e) {}
 foreach ($wisata as $w) $indeksCari[] = [$w['nama'], 'wisata harga tiket jam buka ' . $w['jenis'] . ' ' . $w['ringkas'], '/wisata/' . $w['slug']];
-foreach (q('SELECT id, nama_usaha, produk, kategori FROM umkm') as $u) $indeksCari[] = [$u['produk'] . ' (' . preg_replace('/\s*\(ilustrasi\)/', '', $u['nama_usaha']) . ')', 'umkm beli pesan ' . $u['kategori'], '/umkm#umkm-' . (int) $u['id']];
+foreach (q('SELECT id, nama_usaha, produk, kategori FROM umkm') as $u) $indeksCari[] = [$u['produk'] . ' (' . preg_replace('/\s*\(ilustrasi\)/', '', $u['nama_usaha']) . ')', 'umkm beli pesan ' . $u['kategori'], '/umkm/' . (int) $u['id']];
 try { foreach (q("SELECT judul, jawaban, tautan FROM asisten_menu WHERE aktif = 1 AND tautan <> ''") as $a) $indeksCari[] = [$a['judul'], (string) $a['jawaban'], $a['tautan']]; } catch (Throwable $e) {}
 
 $judul = setting('nama_desa');
@@ -78,28 +78,24 @@ $namaDesa = setting('nama_desa');
 $posNama = mb_stripos($judulHero, $namaDesa);
 // Akses cepat: satu kotak untuk warga dan pengunjung (12s4)
 $aksesCepat = [
+    // 13: cukup 6 akses cepat; halaman lain ada di menu utama
     ['Ajukan surat', '/data-desa?grup=Layanan+surat#surat', '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'],
     ['Bantuan sosial', '/data-desa?grup=Pantau+bansos', '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>'],
     ['Aspirasi dan pertanyaan', '/data-desa?grup=Aspirasi#aspirasi', '<path d="M4 5h16v11H9l-5 4z"/>'],
-    ['Anggaran desa', '/data-desa?grup=Transparansi', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
-    ['Kerja dan pelatihan', '/umkm?bagian=kerja', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'],
     ['Nomor darurat', '/kontak#darurat', '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>', 'tile-darurat'],
     ['Wisata dan budaya', '/wisata', '<path d="M3 16h18l-2.5 4H5.5z"/><path d="M12 16V3l6 9h-6"/>'],
     ['Produk UMKM', '/umkm', '<path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>'],
-    ['Peta dan rute', '/profil#peta-desa', '<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/>'],
-    ['Agenda dan relawan', '/agenda', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'],
-    ['Cuaca darat dan laut', '/data-desa?grup=Cuaca', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>'],
-    ['Kode etik pengunjung', '/wisata#kode-etik', '<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'],
 ];
 $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
 ?>
 <section class="hero-a" aria-labelledby="judul-hero">
   <div class="wrap">
-    <div class="hero-panel<?= $fotoHero ? ' hero-berfoto' : '' ?>"<?= $fotoHero ? ' style="--foto-hero:url(\'' . e($fotoHero) . '\')"' : '' ?>>
+    <div data-tur="1" class="hero-panel<?= $fotoHero ? ' hero-berfoto' : '' ?>"<?= $fotoHero ? ' style="--foto-hero:url(\'' . e($fotoHero) . '\')"' : '' ?>>
       <div class="hero-teks">
-        <span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><?= e(teks('label_status')) ?></span>
+        <?php if (aktif('tampil_label_ilustrasi') && teks('label_status') !== ''): ?><span class="pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><?= e(teks('label_status')) ?></span><?php endif; ?>
         <h1 id="judul-hero"><?php if ($posNama !== false && $posNama > 0): ?><?= e(rtrim(mb_substr($judulHero, 0, $posNama))) ?> <em><?= e(mb_substr($judulHero, $posNama)) ?></em><?php else: ?><?= e($judulHero) ?><?php endif; ?></h1>
         <p class="hero-sub"><?= e(setting('hero_teks')) ?></p>
+        <div class="hero-aksi"><a class="btn btn-main" href="/data-desa?grup=Layanan+surat#surat">Ajukan surat online</a></div>
         <form class="cari" id="cariForm" role="search" action="/data-desa" method="get">
           <label class="sr-only" for="cariCepat">Cari di website desa</label>
           <input id="cariCepat" name="q" type="search" autocomplete="off" maxlength="100" placeholder="Cari layanan, misalnya syarat SKTM">
@@ -128,15 +124,24 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
   </div>
 </section>
 
-<section class="sec sec-akses" aria-labelledby="judul-akses"><div class="wrap">
+<?php if (aktif('beranda_akses')): ?>
+<section class="sec sec-akses" aria-labelledby="judul-akses" data-tur="4"><div class="wrap">
   <div class="akses-satu">
     <div class="akses-kepala"><h2 id="judul-akses">Akses cepat</h2><p>Layanan dan informasi yang paling sering dicari warga dan pengunjung.</p></div>
     <div class="tiles tiles-12"><?php foreach ($aksesCepat as $t): [$l, $u, $d] = $t; ?><a href="<?= e($u) ?>"<?= !empty($t[3]) ? ' class="' . $t[3] . '"' : '' ?>><?= $ikon($d) ?><span><?= e($l) ?></span></a><?php endforeach; ?></div>
   </div>
 </div></section>
 
+<?php endif; ?>
+
+<?php if (aktif('beranda_sambutan')): ?>
 <section class="sec sec-tipis" aria-label="Sambutan kepala desa"><div class="wrap">
   <?= sambutan_html(true) ?>
+</div></section>
+<?php endif; ?>
+
+<?php if (aktif('beranda_angka')): ?>
+<section class="sec sec-tipis sec-angka" aria-label="Desa dalam angka"><div class="wrap">
   <div class="angka-desa">
     <div><b><?= angka($penduduk) ?></b><span>jiwa penduduk</span></div>
     <div><b><?= str_replace('.', ',', (string) $luasKm) ?> km²</b><span>luas wilayah</span></div>
@@ -145,8 +150,9 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
     <?= tautan_referensi() ?>
   </div>
 </div></section>
+<?php endif; ?>
 
-<?php if ($kartuEko): ?>
+<?php if ($kartuEko && aktif('beranda_pesisir')): ?>
 <section class="sec eko" aria-labelledby="judul-eko"><div class="wrap">
   <div class="eko-kepala">
     <div>
@@ -169,7 +175,9 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
 </div></section>
 <?php endif; ?>
 
-<section class="sec sec-putih" aria-labelledby="judul-kabar"><div class="wrap kabar-agenda">
+<?php if (aktif('beranda_berita') || aktif('beranda_agenda')): ?>
+<section class="sec sec-putih" aria-labelledby="<?= aktif('beranda_berita') ? 'judul-kabar' : 'judul-agenda' ?>"><div class="wrap <?= aktif('beranda_berita') && aktif('beranda_agenda') ? 'kabar-agenda' : 'kabar-tunggal' ?>">
+  <?php if (aktif('beranda_berita')): ?>
   <div>
     <div class="kepala"><h2 id="judul-kabar">Kabar desa terbaru</h2><a href="/agenda#berita">Lihat semua</a></div>
     <div class="kabar-a">
@@ -181,6 +189,8 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
       <?php endforeach; ?>
     </div>
   </div>
+  <?php endif; ?>
+  <?php if (aktif('beranda_agenda')): ?>
   <aside class="agenda-a" aria-labelledby="judul-agenda">
     <h2 id="judul-agenda">Agenda desa</h2>
     <?php foreach ($agenda as $a): $t = strtotime($a['tanggal']); [$jdlA, $ilusA] = pisah_ilustrasi($a['judul']); ?>
@@ -193,8 +203,11 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
     <?php if (!$agenda): ?><p class="muted" style="padding:0 22px">Belum ada agenda dalam waktu dekat.</p><?php endif; ?>
     <a class="agenda-semua" href="/agenda">Lihat semua agenda</a>
   </aside>
+  <?php endif; ?>
 </div></section>
+<?php endif; ?>
 
+<?php if (aktif('beranda_wisata')): ?>
 <section class="sec" aria-labelledby="judul-wisata"><div class="wrap">
   <div class="kepala"><div><h2 id="judul-wisata">Wisata dan budaya <?= e(str_replace('Desa ', '', $namaDesa)) ?></h2><p><?= e(teks('intro_wisata_beranda')) ?></p></div><a href="/wisata">Semua destinasi</a></div>
   <div class="wisata-grid">
@@ -216,12 +229,14 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
   </div>
   <?php endif; ?>
 </div></section>
+<?php endif; ?>
 
+<?php if (aktif('beranda_umkm')): ?>
 <section class="sec sec-putih" aria-labelledby="judul-produk"><div class="wrap">
   <div class="kepala"><div><h2 id="judul-produk">Produk buatan warga</h2><p><?= e(teks('intro_umkm_beranda')) ?></p></div><a href="/umkm">Lihat semua produk</a></div>
   <div class="produk-grid">
     <?php foreach ($umkm as $u): [$usaha, $ilusU] = pisah_ilustrasi($u['nama_usaha']); ?>
-      <a class="u-kartu" href="/umkm#umkm-<?= (int) $u['id'] ?>">
+      <a class="u-kartu" href="/umkm/<?= (int) $u['id'] ?>">
         <span class="u-foto"><img src="<?= e($u['foto'] ?: '/assets/img/ikan.svg') ?>" alt="" loading="lazy"><?= tanda_foto((string) $u['foto'], $ilusU) ?></span>
         <span class="u-isi"><b><?= e($u['produk']) ?></b><span><?= e($usaha) ?></span><span><b class="u-harga"><?= rupiah($u['harga']) ?></b> / <?= e($u['satuan']) ?></span></span>
       </a>
@@ -229,6 +244,7 @@ $bulanPendek = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP
   </div>
   <p class="ajak-umkm">Punya usaha di <?= e(str_replace('Desa ', '', $namaDesa)) ?>? <a href="/umkm#ajukan">Titipkan produkmu di website desa, gratis</a>.</p>
 </div></section>
+<?php endif; ?>
 <?php
 $scriptHalaman = '<script>window.indeksCari = ' . json_encode($indeksCari, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';</script>' . <<<'JS'
 <script>

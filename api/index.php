@@ -82,6 +82,9 @@ if ($depan === 'admin') {
 } elseif ($depan === 'wisata' && isset($parts[1])) {
     $halaman = 'wisata-detail';
     $slug = $parts[1];
+} elseif ($depan === 'umkm' && isset($parts[1]) && ctype_digit($parts[1])) {
+    $halaman = 'umkm-detail'; // 13: detail produk UMKM, satu template untuk semua produk
+    $idUmkm = (int) $parts[1];
 } elseif (isset($rute[$depan]) && count($parts) <= 1) {
     $halaman = $rute[$depan];
 } else {

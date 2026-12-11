@@ -68,6 +68,32 @@ $grup = [
             'eko_catatan' => ['Catatan kecil di bawah kartu lingkungan', 'text'],
             'eko_sdg' => ['Nomor SDGs bagian lingkungan (pisahkan koma, misalnya 13, 14, 15)', 'text'],
             'eko_kata_agenda' => ['Kata kunci agenda lingkungan (pisahkan koma)', 'text'],
+            'tampil_label_ilustrasi' => ['Tampilkan semua label "ilustrasi" di website (foto, angka, sambutan). Lepas centang untuk menyembunyikan semuanya sekaligus', 'cek'],
+            'catatan_dummy' => ['Catatan kecil di footer tentang data contoh (kosongkan bila sudah memakai data asli)', 'text'],
+            'warna_utama' => ['Warna utama website (judul, tombol, header)', 'warna'],
+            'warna_aksen' => ['Warna aksen (tombol penting dan sorotan)', 'warna'],
+            'tampil_animasi' => ['Animasi halus saat halaman digulir', 'cek'],
+            'tampil_grafik' => ['Tampilkan grafik di Data desa dan Anggaran', 'cek'],
+            'sumber_grafik' => ['Sumber data yang ditulis di bawah grafik', 'text'],
+            'tampil_tur' => ['Tur panduan singkat untuk pengunjung pertama', 'cek'],
+            'tur_langkah' => ['Isi tur, satu baris satu langkah: Judul | Penjelasan (urutan: sambutan, menu, ajukan surat, akses cepat, asisten)', 'area'],
+            'beranda_akses' => ['Beranda: kartu akses cepat', 'cek'],
+            'beranda_pesisir' => ['Beranda: sorotan program pesisir', 'cek'],
+            'beranda_berita' => ['Beranda: 3 berita terbaru', 'cek'],
+            'beranda_umkm' => ['Beranda: 4 produk UMKM', 'cek'],
+            'beranda_angka' => ['Beranda: ringkasan angka desa', 'cek'],
+            'beranda_sambutan' => ['Beranda: sambutan kepala desa', 'cek'],
+            'beranda_agenda' => ['Beranda: agenda desa', 'cek'],
+            'beranda_wisata' => ['Beranda: wisata dan budaya', 'cek'],
+            'menu_profil' => ['Nama menu Profil Desa', 'text'],
+            'menu_layanan' => ['Nama menu Layanan', 'text'],
+            'menu_data-desa' => ['Nama menu Informasi', 'text'],
+            'menu_wisata' => ['Nama menu Wisata dan Budaya', 'text'],
+            'menu_umkm' => ['Nama menu Ekonomi', 'text'],
+            'menu_agenda' => ['Nama menu Kabar Desa', 'text'],
+            'menu_kontak' => ['Nama menu Kontak', 'text'],
+            'profil_prinsip' => ['Profil: tampilkan bagian "Prinsip website desa ini" dan SDGs', 'cek'],
+            'sejarah_linimasa' => ['Linimasa sejarah desa (halaman Profil), satu baris satu peristiwa: Tahun | Peristiwa', 'area'],
             'semua_foto_ilustrasi' => ['Tandai semua foto sebagai foto ilustrasi (centang selama belum memakai foto asli desa)', 'cek'],
             'hero_judul'  => ['Judul di beranda', 'text'],
             'hero_teks'   => ['Teks pembuka beranda', 'area'],
@@ -99,7 +125,10 @@ $grup = [
 // Pengaturan dibagi per bagian yang bisa dibuka-tutup supaya tidak panjang di HP
 $bagianPengaturan = [
     'Status website'       => ['mode_privat'],
-    'Identitas desa'       => ['nama_desa', 'kecamatan', 'kabupaten'],
+    'Tampilan website'     => ['warna_utama', 'warna_aksen', 'tampil_label_ilustrasi', 'catatan_dummy', 'tampil_animasi', 'tampil_grafik', 'sumber_grafik', 'tampil_tur', 'tur_langkah'],
+    'Bagian beranda'       => ['beranda_akses', 'beranda_pesisir', 'beranda_berita', 'beranda_umkm', 'beranda_angka', 'beranda_sambutan', 'beranda_agenda', 'beranda_wisata', 'profil_prinsip'],
+    'Nama menu'            => ['menu_profil', 'menu_layanan', 'menu_data-desa', 'menu_wisata', 'menu_umkm', 'menu_agenda', 'menu_kontak'],
+    'Identitas desa'       => ['nama_desa', 'kecamatan', 'kabupaten', 'sejarah_linimasa'],
     'Beranda'              => ['hero_judul', 'hero_teks', 'foto_hero', 'foto_hero_sumber', 'foto_hero_url'],
     'Kontak dan lokasi'    => ['alamat', 'jam_layanan', 'email', 'wa', 'lat', 'lng', 'gmaps_mymaps'],
     'Wisata dan pengunjung' => ['kode_etik_lengkap', 'kode_etik_umum', 'waktu_kunjung'],
@@ -117,11 +146,12 @@ $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     cek_csrf();
     $baru = [];
-    foreach ($g['kunci'] as $kunci => [$label]) {
+    foreach ($g['kunci'] as $kunci => [$label, $jenisWajib]) {
         $baru[$kunci] = trim((string) ($_POST[$kunci] ?? ''));
-        if ($baru[$kunci] === '' && !in_array($kunci, ['kredit_foto', 'email_laporan', 'foto_hero', 'foto_kades', 'referensi_data_url', 'referensi_data_nama', 'foto_hero_sumber', 'foto_hero_url', 'foto_kades_sumber', 'catatan_logo', 'gmaps_mymaps', 'label_status', 'kode_etik_umum', 'waktu_kunjung', 'sambutan_kades', 'sambutan_ilustrasi', 'teks_foto_beranda', 'label_foto', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'teks_rombongan', 'teks_izin_khusus', 'wa_rombongan', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'], true)) $errors[] = "\"$label\" wajib diisi.";
+        if ($baru[$kunci] === '' && $jenisWajib !== 'cek' && !preg_match('/^(profil_|tampil_|beranda_|tur_|warna_|menu_|catatan_dummy|sejarah_|sumber_grafik)/', $kunci) && !in_array($kunci, ['kredit_foto', 'email_laporan', 'foto_hero', 'foto_kades', 'referensi_data_url', 'referensi_data_nama', 'foto_hero_sumber', 'foto_hero_url', 'foto_kades_sumber', 'catatan_logo', 'gmaps_mymaps', 'label_status', 'kode_etik_umum', 'waktu_kunjung', 'sambutan_kades', 'sambutan_ilustrasi', 'teks_foto_beranda', 'label_foto', 'teks_foto_ilustrasi', 'teks_angka_ilustrasi', 'teks_kaki', 'teks_hak_cipta', 'intro_data', 'intro_surat', 'intro_bansos', 'intro_cuaca', 'intro_cuaca_darat', 'intro_cuaca_laut', 'intro_wisata', 'intro_budaya', 'intro_wisata_beranda', 'intro_umkm', 'intro_umkm_beranda', 'intro_umkm_ajukan', 'intro_kerja', 'intro_kerja_pasang', 'kerja_sumber', 'intro_agenda', 'intro_galeri', 'intro_kontak', 'profil_ajakan', 'batas_utara', 'teks_rombongan', 'teks_izin_khusus', 'wa_rombongan', 'eko_judul', 'eko_teks', 'eko_catatan', 'eko_sdg', 'eko_kata_agenda'], true)) $errors[] = "\"$label\" wajib diisi.";
     }
     if (isset($baru['wa'])) $baru['wa'] = nomor_wa($baru['wa']);
+    foreach (['warna_utama', 'warna_aksen'] as $kw) if (!empty($baru[$kw]) && !preg_match('/^#[0-9a-f]{6}$/i', $baru[$kw])) $errors[] = 'Warna ditulis dalam format #RRGGBB, misalnya #0B3C5D.';
     foreach ($g['kunci'] as $kunci => [, $jenisK]) if ($jenisK === 'cek') $baru[$kunci] = !empty($_POST[$kunci]) ? '1' : '0';
     if (!empty($baru['gmaps_mymaps']) && !preg_match('#^https://(www\.)?google\.com/maps/d/#', $baru['gmaps_mymaps'])) $errors[] = 'Link Google My Maps harus diawali https://www.google.com/maps/d/.';
     if (!empty($baru['foto_hero_url']) && !preg_match('#^https?://#', $baru['foto_hero_url'])) $errors[] = 'Link sumber foto beranda harus diawali https://.';
@@ -186,6 +216,8 @@ $adaError = (bool) $errors;
         <input type="file" accept="image/jpeg,image/png,image/webp" class="unggah-foto" data-target="k-<?= $kunci ?>" data-preview="prev-<?= $kunci ?>" style="margin-top:10px" aria-label="Pilih file foto">
         <div class="hint unggah-status" id="status-k-<?= $kunci ?>">Format JPG, PNG, atau WebP, maksimal 5 MB.</div>
         <input id="k-<?= $kunci ?>" name="<?= $kunci ?>" value="<?= e($nilai) ?>" placeholder="Atau tempel alamat gambar (https://...)" style="margin-top:8px">
+      <?php elseif ($jenis === 'warna'): ?>
+        <div class="pilih-warna"><input type="color" id="k-<?= $kunci ?>" name="<?= $kunci ?>" value="<?= e(preg_match('/^#[0-9a-f]{6}$/i', $nilai) ? $nilai : '#0B3C5D') ?>"><code><?= e($nilai) ?></code></div>
       <?php elseif ($jenis === 'area'): ?>
         <textarea id="k-<?= $kunci ?>" name="<?= $kunci ?>" rows="<?= in_array($kunci, ['misi', 'kode_etik_umum', 'kode_etik_lengkap'], true) ? 8 : ($kunci === 'sambutan_kades' ? 12 : 3) ?>"><?= e($nilai) ?></textarea>
       <?php else: ?>
