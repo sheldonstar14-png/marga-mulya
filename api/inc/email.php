@@ -149,7 +149,7 @@ function email_surat(string $kode): true|string
     $kalimat = [
         'Diterima'     => 'Pengajuan surat Anda sudah kami terima. Petugas akan memeriksanya pada jam layanan.',
         'Diproses'     => 'Surat Anda sedang <b>disiapkan</b> oleh petugas desa.',
-        'Siap diambil' => 'Surat Anda <b>sudah siap diambil</b> di kantor desa. Bawa KTP dan KK asli, lalu ambil nomor antrean di meja layanan.',
+        'Siap diambil' => 'Surat Anda <b>sudah siap diambil</b> di kantor desa. Bawa KTP dan KK asli, lalu tunjukkan kode pengajuan kepada petugas di meja layanan. Anda tidak perlu mengambil nomor antrean.',
         'Selesai'      => 'Surat sudah Anda ambil. Terima kasih.',
         'Ditolak'      => 'Mohon maaf, pengajuan surat Anda <b>belum dapat diproses</b>. Lihat catatan petugas di bawah.',
     ];

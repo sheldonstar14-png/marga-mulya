@@ -191,7 +191,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
       <li><b>Pilih surat dan siapkan dokumen</b><span>Pilih keperluan Anda di bawah, lalu centang dokumen yang sudah siap.</span></li>
       <li><b>Isi form online</b><span>Nama, WhatsApp, dan keperluan. Tanpa unggah KTP atau KK. Anda mendapat kode SRT-.</span></li>
       <li><b>Petugas menyiapkan surat</b><span>Biasanya 1 hari kerja. Kabar perkembangan dikirim ke WhatsApp atau email.</span></li>
-      <li><b>Status "Siap diambil"</b><span>Datang di jam layanan membawa dokumen asli. Pindai QR antrean di meja layanan.</span></li>
+      <li><b>Status "Siap diambil"</b><span>Datang pada jam layanan dengan membawa dokumen asli, lalu tunjukkan kode pengajuan kepada petugas. Tidak perlu mengambil nomor antrean.</span></li>
       <li><b>Tanda tangan dan selesai</b><span>Surat diserahkan. Beri penilaian agar layanan desa makin baik.</span></li>
     </ol>
   </section>
@@ -268,7 +268,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
             <ol class="steps"><?php foreach ($tahapSrt as $i2 => $t): ?><li class="<?= $i2 <= $posSrt ? 'done' : '' ?> <?= $t === 'Ditolak' ? 'bad' : '' ?>"><?= $t ?></li><?php endforeach; ?></ol>
             <?php if ($hasilSrt['catatan']): ?><div class="tanggapan"><b>Catatan petugas</b><p><?= nl2br(e($hasilSrt['catatan'])) ?></p></div><?php endif; ?>
             <?php if ($hasilSrt['status'] === 'Selesai'): ?><?= survei_form('surat', $hasilSrt['kode'], '/data-desa?grup=Layanan+surat#surat', $errorSurvei) ?><?php endif; ?>
-            <?php if ($hasilSrt['status'] === 'Siap diambil'): ?><p class="small" style="margin:10px 0 0"><b>Surat siap.</b> Datang di jam layanan (<?= e(setting('jam_layanan')) ?>) dengan membawa dokumen asli, lalu ambil nomor antrean di meja layanan.</p><?php endif; ?>
+            <?php if ($hasilSrt['status'] === 'Siap diambil'): ?><p class="small" style="margin:10px 0 0"><b>Surat siap.</b> Silakan datang pada jam layanan (<?= e(setting('jam_layanan')) ?>) dengan membawa dokumen asli, lalu tunjukkan kode pengajuan kepada petugas di meja layanan. Anda tidak perlu mengambil nomor antrean.</p><?php endif; ?>
           </div>
         <?php else: ?>
           <div class="alert alert-err" role="alert" style="margin-top:14px">Kode <?= e($kodeSrt) ?> tidak ditemukan. Kode diawali SRT-.</div>
@@ -297,7 +297,7 @@ $warnaStatus = ['Selesai' => 'Dikonfirmasi', 'Berjalan' => 'Menunggu', 'Perencan
           <input type="hidden" name="aksi" value="antre"><input type="hidden" name="antre" value="<?= e($kodeQr) ?>">
           <?php if ($errorAntre): ?><div class="alert alert-err" role="alert"><?= e($errorAntre) ?></div><?php endif; ?>
           <div class="grid g2" style="gap:12px">
-            <div class="field"><label for="a-perlu">Keperluan</label><select id="a-perlu" name="keperluan"><?php foreach ($layanan ?? [] as $l): ?><option><?= e($l['nama']) ?></option><?php endforeach; ?><option>Mengambil surat yang sudah siap</option><option>Konsultasi atau keperluan lain</option></select></div>
+            <div class="field"><label for="a-perlu">Keperluan</label><select id="a-perlu" name="keperluan"><?php foreach ($layanan ?? [] as $l): ?><option><?= e($l['nama']) ?></option><?php endforeach; ?><option>Konsultasi atau keperluan lain</option></select></div>
             <div class="field"><label for="a-nama">Nama panggilan (opsional)</label><input id="a-nama" name="nama" maxlength="60"></div>
           </div>
           <button class="btn btn-main" type="submit">Ambil nomor antrean</button>

@@ -33,7 +33,7 @@ Kelompok tani yang menerima bantuan tahun lalu diminta melaporkan jumlah bibit y
 INSERT IGNORE INTO berita (id, judul, tanggal, isi, foto) VALUES
 (101, 'Website desa kini bisa dipakai mengajukan surat dari rumah', DATE_SUB(CURDATE(), INTERVAL 1 DAY), 'Mulai bulan ini, warga Marga Mulya bisa mengajukan surat keterangan dari rumah lewat menu Informasi Desa, bagian Layanan surat. Warga cukup memilih jenis surat dan menulis keperluannya, lalu mendapat kode pengajuan yang diawali SRT.
 
-Petugas menyiapkan surat lebih dulu. Saat status berubah menjadi Siap diambil, warga datang ke kantor desa membawa KTP dan KK asli, lalu mengambil nomor antrean lewat QR di meja layanan. Dengan cara ini warga cukup datang sekali.
+Petugas menyiapkan surat lebih dulu. Saat status berubah menjadi Siap diambil, warga datang ke kantor desa membawa KTP dan KK asli, lalu menunjukkan kode pengajuan kepada petugas tanpa perlu mengambil nomor antrean. Dengan cara ini warga cukup datang sekali.
 
 Pemerintah desa sengaja tidak meminta NIK atau foto KTP lewat website untuk menjaga keamanan data kependudukan warga.', '/assets/img/kegiatan.svg'),
 (102, 'Panen raya jeruk diperkirakan lebih awal', DATE_SUB(CURDATE(), INTERVAL 4 DAY), 'Kelompok Tani Mulya Sejahtera memperkirakan panen raya jeruk tahun depan bisa dimulai lebih awal, sekitar akhir Mei, karena pembungaan serempak setelah kemarau.
